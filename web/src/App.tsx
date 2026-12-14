@@ -1,4 +1,4 @@
-import { LayoutGrid, Lightbulb, Loader2, MessageCircle, Newspaper, SquareCheckBig, WifiOff } from "lucide-react";
+import { KeyRound, LayoutGrid, Lightbulb, Loader2, MessageCircle, Newspaper, SquareCheckBig, WifiOff } from "lucide-react";
 import { lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from "react";
 import { api, setToken } from "./api";
 import { BrandMark } from "./components/BrandMark";
@@ -242,7 +242,26 @@ function Connecting({ error }: { error: string | null }) {
 
 function TokenGate() {
   const [value, setValue] = useState("");
+  const [quantIdEnabled, setQuantIdEnabled] = useState(false);
   const t = useT();
+
+  useEffect(() => {
+    let active = true;
+    void (async () => {
+      try {
+        const res = await fetch("/api/health");
+        if (!res.ok) return;
+        const data = (await res.json()) as { quantid_oidc?: boolean } | null;
+        if (active && data?.quantid_oidc) setQuantIdEnabled(true);
+      } catch {
+        // Ignore network errors while checking optional QuantID SSO
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <div className="mx-auto flex h-[100dvh] max-w-md flex-col items-center justify-center px-6 text-center">
       <BrandMark size={88} />
@@ -251,8 +270,25 @@ function TokenGate() {
         {t("This app talks to the Quanti server you run yourself. Scan the QR code printed by")}{" "}
         <code className="rounded bg-surface-2 px-1">nanomuse serve</code>{t(", or paste the access token below.")}
       </p>
+      {quantIdEnabled && (
+        <div className="mt-6 w-full">
+          <a
+            href="/auth/quantid/login"
+            className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl bg-accent px-5 py-3 text-[15px] font-semibold text-accent-fg shadow-sm transition hover:opacity-95"
+          >
+            <KeyRound size={17} />
+            {t("Continue with QuantID")}
+          </a>
+          <p className="mt-2 text-[12.5px] text-muted">{t("Sign in with Passkey or QuantMail SSO")}</p>
+          <div className="my-5 flex w-full items-center gap-3 text-[12px] text-muted">
+            <span className="h-px flex-1 bg-border" />
+            <span>{t("or use access token")}</span>
+            <span className="h-px flex-1 bg-border" />
+          </div>
+        </div>
+      )}
       <form
-        className="mt-5 w-full flex gap-2"
+        className={cx("w-full flex gap-2", quantIdEnabled ? "mt-0" : "mt-5")}
         onSubmit={(e) => {
           e.preventDefault();
           if (!value.trim()) return;

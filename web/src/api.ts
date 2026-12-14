@@ -247,7 +247,7 @@ export const api = {
   openHold: (thread: string, tool: "browser" | "computer" | "phone", reason = "") =>
     request<HoldEvent>("/api/holds", json({ thread, tool, reason })),
   doneHold: (id: string) => request<HoldEvent>(`/api/holds/${encodeURIComponent(id)}/done`, json({})),
-  health: () => request<{ ok: boolean; version: string; auth: boolean }>("/api/health"),
+  health: () => request<{ ok: boolean; version: string; auth: boolean; quantid_oidc?: boolean }>("/api/health"),
   threads: () => request<ThreadMeta[]>("/api/threads"),
   createThread: (title: string) => request<ThreadMeta>("/api/threads", json({ title })),
   renameThread: (id: string, title: string) =>

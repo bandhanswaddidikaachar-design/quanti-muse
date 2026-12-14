@@ -65,18 +65,24 @@ still carries one gets a 401 with a message saying where the token goes now.
 from __future__ import annotations
 
 import asyncio
+import base64
 import contextlib
+import hashlib
+import html
 import mimetypes
 import os
 import secrets
+import time
 import uuid
 from collections.abc import AsyncIterator, Awaitable, Callable
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal
+from urllib.parse import quote, urlencode
 
+import httpx
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response
 from pydantic import BaseModel, Field
 
 from nanomuse.avatar.studio import StudioError
@@ -131,6 +137,103 @@ LEGACY_TOKEN_MESSAGE = (
     "the token no longer travels in the URL: send it as 'Authorization: Bearer …' "
     "(or as the socket's first frame); update the app, or pair again with a #token= link"
 )
+
+OIDC_STATE_COOKIE = "quanti_oidc_state"
+OIDC_STATE_TTL_S = 600.0
+OIDC_MAX_PENDING_STATES = 128
+
+
+def _parse_allowed_emails(raw: str) -> set[str]:
+    return {item.strip().lower() for item in raw.split(",") if item.strip()}
+
+
+def _oidc_error_page(title: str, detail: str, status_code: int) -> HTMLResponse:
+    safe_title = html.escape(title)
+    safe_detail = html.escape(detail)
+    body = f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{safe_title} · Quanti AI</title>
+  <style>
+    :root {{ color-scheme: dark; }}
+    body {{
+      margin: 0; min-height: 100dvh; display: grid; place-items: center;
+      padding: 24px; background: #0B0D12; color: #F8FAFC;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }}
+    main {{
+      width: 100%; max-width: 420px; background: #141821;
+      border: 1px solid #232836; border-radius: 20px; padding: 28px;
+      box-sizing: border-box; text-align: center;
+    }}
+    h1 {{ margin: 0 0 10px; font-size: 20px; font-weight: 700; }}
+    p {{ margin: 0 0 22px; font-size: 14px; line-height: 1.5; color: #94A3B8; }}
+    a {{
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: 0 20px; border-radius: 14px;
+      background: #3B82F6; color: #FFFFFF; font-size: 14px; font-weight: 600;
+      text-decoration: none;
+    }}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>{safe_title}</h1>
+    <p>{safe_detail}</p>
+    <a href="/">Back to Quanti AI</a>
+  </main>
+</body>
+</html>"""
+    return HTMLResponse(
+        content=body,
+        status_code=status_code,
+        headers={
+            "Cache-Control": "no-store",
+            "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'",
+        },
+    )
+
+
+async def _oidc_exchange_and_userinfo(
+    issuer: str,
+    client_id: str,
+    redirect_uri: str,
+    code: str,
+    code_verifier: str,
+) -> dict[str, Any]:
+    async with httpx.AsyncClient(timeout=15.0) as client:
+        token_resp = await client.post(
+            f"{issuer}/token",
+            data={
+                "grant_type": "authorization_code",
+                "client_id": client_id,
+                "code": code,
+                "redirect_uri": redirect_uri,
+                "code_verifier": code_verifier,
+            },
+            headers={"Accept": "application/json"},
+        )
+        if token_resp.status_code != 200:
+            raise ValueError(f"token endpoint returned {token_resp.status_code}")
+        token_data = token_resp.json()
+        if not isinstance(token_data, dict):
+            raise ValueError("invalid token response")
+        access_token = str(token_data.get("access_token") or "").strip()
+        if not access_token:
+            raise ValueError("missing access token")
+
+        me_resp = await client.get(
+            f"{issuer}/me",
+            headers={"Authorization": f"Bearer {access_token}", "Accept": "application/json"},
+        )
+        if me_resp.status_code != 200:
+            raise ValueError(f"userinfo endpoint returned {me_resp.status_code}")
+        userinfo = me_resp.json()
+        if not isinstance(userinfo, dict):
+            raise ValueError("invalid userinfo response")
+        return userinfo
 
 
 # ----------------------------------------------------------------------------- request models
@@ -646,12 +749,171 @@ def create_app(settings: Settings, service: MuseService | None = None) -> FastAP
     async def get_state() -> dict[str, Any]:
         return svc.state()
 
+    oidc_issuer = os.environ.get("QUANTI_OIDC_ISSUER", "").strip().rstrip("/")
+    oidc_client_id = os.environ.get("QUANTI_OIDC_CLIENT_ID", "").strip()
+    oidc_redirect_uri = os.environ.get("QUANTI_OIDC_REDIRECT_URI", "").strip()
+    oidc_allowed = _parse_allowed_emails(os.environ.get("QUANTI_OIDC_ALLOWED_EMAILS", ""))
+    oidc_enabled = bool(oidc_issuer and oidc_client_id and oidc_redirect_uri and svc.token)
+    oidc_states: dict[str, tuple[str, float]] = {}
+
+    def _request_is_https(request: Request) -> bool:
+        proto = request.headers.get("x-forwarded-proto", "").split(",")[0].strip().lower()
+        return request.url.scheme == "https" or proto == "https"
+
+    def _clear_oidc_cookie(response: Response, secure: bool) -> None:
+        response.delete_cookie(
+            key=OIDC_STATE_COOKIE,
+            path="/auth/quantid",
+            httponly=True,
+            samesite="lax",
+            secure=secure,
+        )
+
     @app.get("/api/health")
     async def health() -> dict[str, Any]:
-        out = {"ok": True, "version": svc.settings_view()["version"], "auth": bool(svc.token)}
+        out: dict[str, Any] = {
+            "ok": True,
+            "version": svc.settings_view()["version"],
+            "auth": bool(svc.token),
+            "quantid_oidc": oidc_enabled,
+        }
         if svc.starting:
             out["starting"] = svc.starting
         return out
+
+    @app.get("/auth/quantid/login", include_in_schema=False)
+    async def quantid_login(request: Request) -> Response:
+        if not oidc_enabled:
+            return _oidc_error_page(
+                "QuantID sign-in unavailable",
+                "QuantID SSO is not configured on this Quanti instance.",
+                503,
+            )
+        now = time.monotonic()
+        for key in [k for k, (_, exp) in oidc_states.items() if exp <= now]:
+            oidc_states.pop(key, None)
+        while len(oidc_states) >= OIDC_MAX_PENDING_STATES:
+            oidc_states.pop(next(iter(oidc_states)), None)
+
+        state = secrets.token_urlsafe(32)
+        verifier = secrets.token_urlsafe(64)
+        challenge = (
+            base64.urlsafe_b64encode(hashlib.sha256(verifier.encode("ascii")).digest())
+            .rstrip(b"=")
+            .decode("ascii")
+        )
+        oidc_states[state] = (verifier, now + OIDC_STATE_TTL_S)
+
+        query = urlencode(
+            {
+                "response_type": "code",
+                "client_id": oidc_client_id,
+                "redirect_uri": oidc_redirect_uri,
+                "scope": "openid email profile",
+                "state": state,
+                "code_challenge": challenge,
+                "code_challenge_method": "S256",
+            }
+        )
+        resp = RedirectResponse(
+            url=f"{oidc_issuer}/auth?{query}",
+            status_code=302,
+            headers={"Cache-Control": "no-store"},
+        )
+        resp.set_cookie(
+            key=OIDC_STATE_COOKIE,
+            value=state,
+            max_age=int(OIDC_STATE_TTL_S),
+            path="/auth/quantid",
+            httponly=True,
+            samesite="lax",
+            secure=_request_is_https(request),
+        )
+        return resp
+
+    @app.get("/auth/quantid/callback", include_in_schema=False)
+    async def quantid_callback(request: Request) -> Response:
+        secure_cookie = _request_is_https(request)
+        if not oidc_enabled:
+            return _oidc_error_page(
+                "QuantID sign-in unavailable",
+                "QuantID SSO is not configured on this Quanti instance.",
+                503,
+            )
+
+        err = request.query_params.get("error", "").strip()
+        if err:
+            desc = request.query_params.get("error_description", "").strip() or err
+            resp = _oidc_error_page("QuantID sign-in cancelled", desc, 400)
+            _clear_oidc_cookie(resp, secure_cookie)
+            return resp
+
+        code = request.query_params.get("code", "").strip()
+        state = request.query_params.get("state", "").strip()
+        cookie_state = request.cookies.get(OIDC_STATE_COOKIE, "")
+        pending = oidc_states.pop(state, None) if state else None
+        state_valid = (
+            bool(code)
+            and bool(state)
+            and bool(cookie_state)
+            and secrets.compare_digest(state, cookie_state)
+            and pending is not None
+            and pending[1] >= time.monotonic()
+        )
+        if not state_valid:
+            resp = _oidc_error_page(
+                "Sign-in session expired",
+                "Please start QuantID sign-in again.",
+                400,
+            )
+            _clear_oidc_cookie(resp, secure_cookie)
+            return resp
+
+        verifier = pending[0]
+        try:
+            userinfo = await _oidc_exchange_and_userinfo(
+                oidc_issuer,
+                oidc_client_id,
+                oidc_redirect_uri,
+                code,
+                verifier,
+            )
+        except Exception as exc:
+            logger.warning("quantid oidc verification failed: {}", type(exc).__name__)
+            resp = _oidc_error_page(
+                "QuantID verification failed",
+                "Could not verify your QuantID session. Please try again.",
+                502,
+            )
+            _clear_oidc_cookie(resp, secure_cookie)
+            return resp
+
+        email = str(userinfo.get("email") or "").strip().lower()
+        handle = str(userinfo.get("preferred_username") or "").strip().lower()
+        candidates = {
+            c
+            for c in (
+                email,
+                f"{handle}@quantmail.in" if handle and "@" not in handle else handle,
+            )
+            if c
+        }
+        if not oidc_allowed or not (candidates & oidc_allowed):
+            resp = _oidc_error_page(
+                "Access denied",
+                "This QuantID account is not authorized to access this Quanti instance.",
+                403,
+            )
+            _clear_oidc_cookie(resp, secure_cookie)
+            return resp
+
+        resp = RedirectResponse(
+            url=f"/#token={quote(svc.token, safe='')}",
+            status_code=303,
+            headers={"Cache-Control": "no-store"},
+        )
+        _clear_oidc_cookie(resp, secure_cookie)
+        return resp
 
     update_check = UpdateCheck(svc.settings.server.update_check)
 

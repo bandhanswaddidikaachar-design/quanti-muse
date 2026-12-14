@@ -2138,6 +2138,9 @@ const zhCN: Record<string, string> = {
     "Cursor、Codex、Claude Code、OpenCode 和 Kilo Code：随时看它们在做什么，在任何地方给它们发消息。",
   "No coding agent found on this computer. Install Cursor, Codex, Claude Code, OpenCode or Kilo Code and their chats appear here.":
     "这台电脑上没有找到编程助手。安装 Cursor、Codex、Claude Code、OpenCode 或 Kilo Code 后，它们的对话会出现在这里。",
+  "Continue with QuantID": "使用 QuantID 登录",
+  "Sign in with Passkey or QuantMail SSO": "通过通行密钥或 QuantMail 单点登录",
+  "or use access token": "或使用访问令牌",
 };
 
 export default zhCN;
