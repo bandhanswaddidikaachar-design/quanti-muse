@@ -717,7 +717,7 @@
     <string name="nm_cloud_server_bad_url">Enter the relay\'s address, like https://relay.example.org.</string>
     <string name="nm_cloud_server_https">Use https for a server outside your own network. http is fine for a private address (10.x, 192.168.x, 172.16-31.x, localhost, a .local or .ts.net name).</string>
     <string name="nm_lan_only_https">Plain http:// only works for addresses on your own network (10.x, 172.16-31.x, 192.168.x, .local names); use https:// for %1$s.</string>
-    <string name="nm_cloud_server_unreachable">No relay answered at %1$s. Check the address and that the relay is running.</string>
+    <string name="nm_cloud_server_unreachable">No Quanti server answered at %1$s. Check the address (it should serve https), and that the server is running.</string>
     <string name="nm_cloud_server_default">Back to nanoMuse Cloud</string>
     <string name="nm_cloud_server_row">Server</string>
     <string name="nm_cloud_server_change">Change</string>
@@ -1165,6 +1165,7 @@
     <string name="nm_chat_no_model">No model can answer right now. Choose one under Settings › Models.</string>
     <string name="nm_cloud_provider_no_delete">This provider is your nanoMuse Cloud account. Switch it off above to stop using its models; to sign out, open Settings › nanoMuse Cloud.</string>
     <string name="nm_welcome_own_key">Use your own API key instead</string>
+    <string name="nm_welcome_server_link">Connect to your server</string>
     <string name="nm_useit_title">Use it for</string>
     <string name="nm_useit_body_signed_out">Pick what this key should handle.</string>
     <string name="nm_useit_use">Use it</string>

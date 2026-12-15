@@ -706,7 +706,7 @@
     <string name="nm_cloud_server_bad_url">請填寫伺服器位址，例如 https://relay.example.org。</string>
     <string name="nm_cloud_server_https">自家網路之外的伺服器請用 https。內網位址（10.x、192.168.x、172.16-31.x、localhost、.local 或 .ts.net 網域）可以用 http。</string>
     <string name="nm_lan_only_https">明文 http:// 只能用於你自己網路裡的位址（10.x、172.16-31.x、192.168.x、.local 名字）；%1$s 請用 https://。</string>
-    <string name="nm_cloud_server_unreachable">%1$s 沒有中繼服務回應。請檢查位址，並確認服務已在執行。</string>
+    <string name="nm_cloud_server_unreachable">%1$s 沒有 Quanti 伺服器回應。請檢查位址（應提供 https），並確認伺服器已在執行。</string>
     <string name="nm_cloud_server_default">改回 nanoMuse Cloud</string>
     <string name="nm_cloud_server_row">伺服器</string>
     <string name="nm_cloud_server_change">更換</string>

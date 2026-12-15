@@ -598,6 +598,7 @@ fun NanoMuseHome(
                 hasGroups = hasGroups,
                 hasProviders = hasProviders,
                 onSignIn = { navController.safeNavigate(io.github.nanomuse.ui.cloud.ROUTE_CLOUD_SIGN_IN) },
+                onConnectServer = { navController.safeNavigate(io.github.nanomuse.ui.cloud.cloudSignInRoute(serverOpen = true)) },
                 onAddProvider = { navController.safeNavigate(Routes.ADD_PROVIDER) },
                 onSelectModels = { navController.safeNavigate(Routes.ONBOARDING_MODELS) },
                 onStart = { FirstRunSetup.markDone(context); setupDone = true },

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -65,11 +66,18 @@ import io.github.nanomuse.cloud.RelayAddress
 import io.github.nanomuse.cloud.SignInIdentifier
 import io.github.nanomuse.ui.home.MuseTones
 import io.github.nanomuse.ui.muse.MuseTopAppBar
+import com.openminis.app.ui.util.bringIntoViewOnFocus
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 const val ROUTE_CLOUD_SIGN_IN = "nanomuse/cloud/sign-in"
+const val ROUTE_CLOUD_SIGN_IN_PATTERN = "nanomuse/cloud/sign-in?serverOpen={serverOpen}"
+
+/** The sign-in route, optionally with the relay form ("Use a different server") already open. */
+fun cloudSignInRoute(serverOpen: Boolean = false): String =
+    if (serverOpen) "nanomuse/cloud/sign-in?serverOpen=true" else ROUTE_CLOUD_SIGN_IN
+
 const val ROUTE_CLOUD_ACCOUNT = "nanomuse/cloud/account"
 
 private const val CLOUD_DOC_URL = "https://github.com/nano-muse/nanoMuse/blob/main/docs/cloud.md"
@@ -89,6 +97,7 @@ const val QUANTID_LOGIN_URL = "https://ai.quantrinity.in/api/auth/quantid/login"
 fun CloudSignInScreen(
     onBack: () -> Unit,
     onSignedIn: () -> Unit,
+    initialServerOpen: Boolean = false,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -106,8 +115,9 @@ fun CloudSignInScreen(
     var countdown by remember { mutableIntStateOf(0) }
     var error by remember { mutableStateOf<String?>(null) }
     // Someone's own relay (0.1.38): the address lives in NanoMuseCloud once "Use this server"
-    // is tapped; the form opens by itself when the phone is already pointed away from the default.
-    var serverOpen by remember { mutableStateOf(!RelayAddress.isDefault(NanoMuseCloud.baseUrl(context))) }
+    // is tapped; the form opens by itself when the phone is already pointed away from the default,
+    // or when the caller asked for it (the Welcome screen's "Connect to your server" link).
+    var serverOpen by remember { mutableStateOf(initialServerOpen || !RelayAddress.isDefault(NanoMuseCloud.baseUrl(context))) }
     val onSurface = MaterialTheme.colorScheme.onSurface
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     // a number the relay cannot text: said here, before the code is asked for (item 8)
@@ -200,6 +210,10 @@ fun CloudSignInScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
+                // D-024: shrink the scroll viewport by the IME height so the relay form's
+                // Check / "Use this server" row scrolls above the keyboard instead of
+                // hiding under it (same idiom as SettingsComponents' scrollable column).
+                .imePadding()
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -505,7 +519,11 @@ private fun RelayServerForm(enabled: Boolean, onClose: () -> Unit) {
         }
     }
 
-    Column(Modifier.fillMaxWidth()) {
+    // While a custom address is being typed, the "Server:" line names the typed host, not the
+    // saved one: D-024 showed the stale default label confusing people mid-typing.
+    val shownServer = RelayAddress.normalize(text)?.let { RelayAddress.display(it) } ?: RelayAddress.display(inUse)
+
+    Column(Modifier.fillMaxWidth().imePadding()) {
         OutlinedTextField(
             value = text,
             onValueChange = { text = it; line = null },
@@ -521,11 +539,11 @@ private fun RelayServerForm(enabled: Boolean, onClose: () -> Unit) {
                 cursorColor = MuseTones.action,
                 focusedLabelColor = MuseTones.action,
             ),
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().bringIntoViewOnFocus(),
         )
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(
-                text = stringResource(R.string.nm_cloud_server_now, RelayAddress.display(inUse)),
+                text = stringResource(R.string.nm_cloud_server_now, shownServer),
                 fontSize = 12.sp,
                 color = muted,
                 modifier = Modifier.weight(1f).padding(start = 4.dp),

@@ -182,6 +182,7 @@ fun FirstRunSetupScreen(
     signedIn: Boolean,
     hasGroups: Boolean,
     onSignIn: () -> Unit,
+    onConnectServer: () -> Unit = {},
     onAddProvider: () -> Unit,
     onSelectModels: () -> Unit,
     onStart: () -> Unit,
@@ -239,6 +240,8 @@ fun FirstRunSetupScreen(
                             }
                         },
                         onOwnKey = { FirstRunSetup.markSourceChosen(context); sourceChosen = true; onAddProvider() },
+                        // D-024: the self-host door, said on Welcome itself instead of 4 taps deep
+                        onConnectServer = onConnectServer,
                     )
                     FirstRunSetup.Stage.PASSWORD -> PasswordPage(
                         onDone = { NanoMuseCloud.clearFreshAccount(context); passwordAnswered = true; fresh = false },
@@ -265,7 +268,7 @@ fun FirstRunSetupScreen(
  * account, or a key of one's own (the provider screen; the sign-in can come later).
  */
 @Composable
-private fun WelcomePage(onSignIn: () -> Unit, onOwnKey: () -> Unit) {
+private fun WelcomePage(onSignIn: () -> Unit, onOwnKey: () -> Unit, onConnectServer: () -> Unit = {}) {
     val context = LocalContext.current
     Page(
         hero = { io.github.nanomuse.ui.muse.NmBrandMark(size = 104.dp) }, // the face comes with the conversation, on the last page
@@ -275,6 +278,8 @@ private fun WelcomePage(onSignIn: () -> Unit, onOwnKey: () -> Unit) {
         onPrimary = onSignIn,
         secondaryLabel = stringResource(R.string.nm_welcome_own_key),
         onSecondary = onOwnKey,
+        tertiaryLabel = stringResource(R.string.nm_welcome_server_link),
+        onTertiary = onConnectServer,
         finePrint = stringResource(R.string.nm_welcome_fine_print),
         onLearnMore = { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(PRIVACY_URL))) } },
     ) {
@@ -489,6 +494,8 @@ private fun Page(
     onPrimary: () -> Unit,
     secondaryLabel: String? = null,
     onSecondary: () -> Unit = {},
+    tertiaryLabel: String? = null,
+    onTertiary: () -> Unit = {},
     finePrint: String? = null,
     onLearnMore: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit = {},
@@ -547,6 +554,15 @@ private fun Page(
                 TextButton(onClick = onSecondary) { Text(secondaryLabel, color = MuseTones.action, fontSize = 14.sp) }
             } else {
                 Spacer(Modifier.height(12.dp))
+            }
+            if (tertiaryLabel != null) {
+                TextButton(
+                    onClick = onTertiary,
+                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
+                    modifier = Modifier.height(28.dp),
+                ) {
+                    Text(tertiaryLabel, color = MuseTones.action, fontSize = 12.sp)
+                }
             }
             if (finePrint != null) {
                 Text(

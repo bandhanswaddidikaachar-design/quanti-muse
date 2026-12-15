@@ -690,10 +690,14 @@ fun AppNavigation(
         }
         // nanoMuse: nanoMuse Cloud — sign in with a phone/e-mail code for a starter allowance,
         // and the account page (balance, sign out) behind Settings.
-        composable(io.github.nanomuse.ui.cloud.ROUTE_CLOUD_SIGN_IN) {
+        composable(
+            route = io.github.nanomuse.ui.cloud.ROUTE_CLOUD_SIGN_IN_PATTERN,
+            arguments = listOf(navArgument("serverOpen") { type = NavType.BoolType; defaultValue = false }),
+        ) { backStackEntry ->
             io.github.nanomuse.ui.cloud.CloudSignInScreen(
                 onBack = { navController.safePopBackStack() },
                 onSignedIn = { navController.safePopBackStack() },
+                initialServerOpen = backStackEntry.arguments?.getBoolean("serverOpen") ?: false,
             )
         }
         composable(io.github.nanomuse.ui.cloud.ROUTE_CLOUD_ACCOUNT) {
