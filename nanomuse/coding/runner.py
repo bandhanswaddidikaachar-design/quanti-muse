@@ -54,6 +54,11 @@ _CLAUDE_CLOUD = {
 }
 
 
+def _as_dict(value: Any) -> dict[Any, Any]:
+    """`value` when it is a dict, else an empty one (mypy-safe narrowing)."""
+    return value if isinstance(value, dict) else {}
+
+
 def agent_env(agent: str, source: dict[str, str] | None = None) -> dict[str, str]:
     """The environment a coding CLI runs with: scrubbed, plus the variables it needs."""
     parent = dict(os.environ if source is None else source)
@@ -425,7 +430,7 @@ def _normalise_opencode_kilo(obj: dict[str, Any], run: Run) -> list[RunEvent]:
     t = str(obj.get("type") or "")
     out: list[RunEvent] = []
     sid = str(obj.get("sessionID") or obj.get("session_id") or obj.get("taskId") or "")
-    part = obj.get("part") if isinstance(obj.get("part"), dict) else {}
+    part = _as_dict(obj.get("part"))
     if sid and not run.result_session_id:
         run.result_session_id = sid
         if t in ("step_start", "session", "init"):
@@ -443,7 +448,7 @@ def _normalise_opencode_kilo(obj: dict[str, Any], run: Run) -> list[RunEvent]:
             out.append(RunEvent("text", text))
     elif t in ("tool_use", "tool"):
         src = part or obj
-        state = src.get("state") if isinstance(src.get("state"), dict) else {}
+        state = _as_dict(src.get("state"))
         tool_name = str(src.get("tool") or src.get("name") or obj.get("tool") or "tool")
         tool_input = state.get("input", src.get("input", obj.get("input") or {}))
         status = str(state.get("status") or obj.get("status") or "")
@@ -502,7 +507,7 @@ def _normalise_opencode_kilo(obj: dict[str, Any], run: Run) -> list[RunEvent]:
     elif t == "error":
         err = obj.get("error")
         if isinstance(err, dict):
-            data = err.get("data") if isinstance(err.get("data"), dict) else {}
+            data = _as_dict(err.get("data"))
             msg = str(err.get("message") or data.get("message") or err.get("name") or "")
         else:
             msg = str(err or obj.get("message") or "")

@@ -66,6 +66,7 @@ from __future__ import annotations
 
 import asyncio
 import base64
+import binascii
 import contextlib
 import hashlib
 import hmac
@@ -1001,7 +1002,7 @@ def create_app(settings: Settings, service: MuseService | None = None) -> FastAP
             if int(exp) < int(time.time()) or not owner:
                 return None
             return owner
-        except (ValueError, UnicodeDecodeError, base64.binascii.Error):
+        except (ValueError, UnicodeDecodeError, binascii.Error):
             return None
 
     def _check_token(token: str | None) -> None:
@@ -1150,7 +1151,7 @@ def create_app(settings: Settings, service: MuseService | None = None) -> FastAP
         err = request.query_params.get("error", "").strip()
         if err:
             desc = request.query_params.get("error_description", "").strip() or err
-            resp = _oidc_error_page("QuantID sign-in cancelled", desc, 400)
+            resp: Response = _oidc_error_page("QuantID sign-in cancelled", desc, 400)
             _clear_oidc_cookie(resp, secure_cookie)
             return resp
 
@@ -1175,7 +1176,7 @@ def create_app(settings: Settings, service: MuseService | None = None) -> FastAP
             _clear_oidc_cookie(resp, secure_cookie)
             return resp
 
-        verifier = pending[0]
+        verifier = pending[0] if pending is not None else ""
         try:
             userinfo = await _oidc_exchange_and_userinfo(
                 oidc_issuer,

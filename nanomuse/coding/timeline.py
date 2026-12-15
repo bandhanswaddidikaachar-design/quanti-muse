@@ -372,8 +372,10 @@ class Timeline:
                 return
             if kind == "text":
                 part = obj(row.get("part"))
-                msg = part.get("text") if part else row.get("text")
-                self.message("assistant", msg, str(part.get("id") or row.get("id") or fallback))
+                text_msg = part.get("text") if part else row.get("text")
+                self.message(
+                    "assistant", text_msg, str(part.get("id") or row.get("id") or fallback)
+                )
                 return
             if kind in ("tool_use", "tool"):
                 part = obj(row.get("part")) or row

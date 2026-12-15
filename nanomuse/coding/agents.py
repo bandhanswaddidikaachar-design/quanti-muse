@@ -142,6 +142,13 @@ class Session:
 
 
 # ---------------------------------------------------------------------- detection
+
+
+def _as_dict(value: Any) -> dict[Any, Any]:
+    """`value` when it is a dict, else an empty one (mypy-safe narrowing)."""
+    return value if isinstance(value, dict) else {}
+
+
 def home() -> Path:
     return Path(os.environ.get("NANOMUSE_CODING_HOME") or Path.home())
 
@@ -1252,7 +1259,7 @@ def _sqlite_sessions(
             if workspace and os.path.realpath(ws or "") != os.path.realpath(workspace):
                 continue
 
-            time_obj = sdata.get("time") if isinstance(sdata.get("time"), dict) else {}
+            time_obj = _as_dict(sdata.get("time"))
             created_at = _ts_seconds(
                 sdict.get("time_created")
                 or sdict.get("created_at")
@@ -1414,7 +1421,7 @@ def _opencode_legacy_session(
     ws = str(
         meta.get("directory") or meta.get("cwd") or meta.get("workspace") or projects.get(pid) or ""
     )
-    time_obj = meta.get("time") if isinstance(meta.get("time"), dict) else {}
+    time_obj = _as_dict(meta.get("time"))
     created_at = _ts_seconds(time_obj.get("created") or meta.get("createdAt"), st.st_ctime)
     updated_at = _ts_seconds(time_obj.get("updated") or meta.get("updatedAt"), st.st_mtime)
 
@@ -1426,7 +1433,7 @@ def _opencode_legacy_session(
             mdata = _safe_json(mf)
             if not isinstance(mdata, dict):
                 continue
-            mtime_obj = mdata.get("time") if isinstance(mdata.get("time"), dict) else {}
+            mtime_obj = _as_dict(mdata.get("time"))
             ts = _ts_seconds(mtime_obj.get("created") or mdata.get("createdAt"), mf.stat().st_mtime)
             msg_files.append((ts, mf, mdata))
         msg_files.sort(key=lambda t: (t[0], t[1].name))
@@ -1563,7 +1570,7 @@ def _json_or_jsonl_session(f: Path, agent: str, full: bool) -> Session | None:
         t = str(obj.get("type") or "")
         role = str(obj.get("role") or "")
         if role == "user" or t == "user":
-            msg = obj.get("message") if isinstance(obj.get("message"), dict) else {}
+            msg = _as_dict(obj.get("message"))
             raw_txt = _content_text(
                 obj.get("text")
                 if obj.get("text") is not None
@@ -1581,7 +1588,7 @@ def _json_or_jsonl_session(f: Path, agent: str, full: bool) -> Session | None:
             if full:
                 transcript.append({"role": "user", "text": txt})
         elif role == "assistant" or t == "assistant":
-            msg = obj.get("message") if isinstance(obj.get("message"), dict) else {}
+            msg = _as_dict(obj.get("message"))
             txt = _content_text(
                 obj.get("text")
                 if obj.get("text") is not None
@@ -1595,7 +1602,7 @@ def _json_or_jsonl_session(f: Path, agent: str, full: bool) -> Session | None:
             if full:
                 transcript.append({"role": "assistant", "text": txt})
         elif t == "text":
-            part = obj.get("part") if isinstance(obj.get("part"), dict) else {}
+            part = _as_dict(obj.get("part"))
             txt = str(part.get("text") or obj.get("text") or "").strip()
             if not txt:
                 continue

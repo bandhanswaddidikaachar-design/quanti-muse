@@ -2152,6 +2152,14 @@ const zhCN: Record<string, string> = {
   "Continue with QuantID": "使用 QuantID 登录",
   "Sign in with Passkey or QuantMail SSO": "通过通行密钥或 QuantMail 单点登录",
   "or use access token": "或使用访问令牌",
+  "QuantID signs you in at id.quantmail.in; model calls route through https://ai.quantrinity.in/v1, with no provider key to manage.":
+    "QuantID 会在 id.quantmail.in 为你登录；模型调用经 https://ai.quantrinity.in/v1 路由，无需管理任何供应商密钥。",
+  "QuantID signs you in at id.quantmail.in; model calls route through https://ai.quantrinity.in/v1. Direct provider keys are optional and stay on this device.":
+    "QuantID 会在 id.quantmail.in 为你登录；模型调用经 https://ai.quantrinity.in/v1 路由。直接供应商密钥是可选的，且只保存在本设备上。",
+  "Sign in with QuantID at id.quantmail.in. Your session stays with your devices and model calls route through https://ai.quantrinity.in/v1.":
+    "在 id.quantmail.in 使用 QuantID 登录。你的会话留在你的设备上，模型调用经 https://ai.quantrinity.in/v1 路由。",
+  "Your QuantID session routes model calls through https://ai.quantrinity.in/v1. There is nothing to configure; direct provider keys remain an advanced option.":
+    "你的 QuantID 会话经 https://ai.quantrinity.in/v1 路由模型调用。无需任何配置；直接供应商密钥仍是高级选项。",
 };
 
 export default zhCN;
