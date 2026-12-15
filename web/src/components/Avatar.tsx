@@ -49,7 +49,7 @@ export function Avatar({
 
   const mood = useMood(status);
   const state = status?.state ?? "idle";
-  const color = profile?.color ?? "#6366F1";
+  const color = profile?.color ?? "#FF7A1A";
   // the dragon is the default: no profile yet, or a profile that names it (or a retired face)
   const dragon = !profile || isDragon(profile.avatar);
   // a face from the studio: anything else that is not the emoji

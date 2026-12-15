@@ -8,6 +8,7 @@ import { MuseSheet } from "../screens/MuseSheet";
 import { useStore, type Tab } from "../store";
 import { cx } from "../util";
 import { Avatar } from "./Avatar";
+import { BrandMark } from "./BrandMark";
 import { useMenuKeys } from "./useMenuKeys";
 
 /** Where a bug goes, with what the page knows filled in. */
@@ -71,8 +72,10 @@ export function Sidebar() {
 
   const railButton = (active: boolean) =>
     cx(
-      "relative flex w-[60px] flex-col items-center gap-[3px] rounded-xl py-1.5 text-[10.5px] font-medium leading-none transition",
-      active ? "bg-surface-2 text-fg" : "text-fg/65 hover:bg-surface-2/60 hover:text-fg",
+      "relative flex w-[60px] flex-col items-center gap-[3px] rounded-2xl py-1.5 text-[10.5px] font-medium leading-none transition",
+      active
+        ? "bg-accent-soft font-semibold text-fg shadow-[inset_0_0_0_1px_rgb(255_122_26/0.28)]"
+        : "text-fg/65 hover:bg-surface-2/60 hover:text-fg",
     );
 
   return (
@@ -80,10 +83,14 @@ export function Sidebar() {
       {/* the rail */}
       <aside className="relative flex h-full w-[76px] shrink-0 flex-col items-center border-r border-border bg-surface/70">
         <div className="titlebar-room" />
+        <div className="mt-3 flex items-center gap-1.5" aria-hidden="true">
+          <BrandMark size={20} />
+          <span className="text-[12px] font-extrabold tracking-tight">Quanti</span>
+        </div>
         <button
           type="button"
           onClick={() => setActivityOpen(true)}
-          className="relative mt-3 rounded-full transition hover:scale-[1.04]"
+          className="relative mt-2.5 rounded-full transition hover:scale-[1.04]"
           aria-label={t("Activity")}
           title={`${name} · ${statusLine}`}
         >
@@ -95,7 +102,7 @@ export function Sidebar() {
           )}
         </button>
         <span className="mt-1.5 max-w-[68px] truncate px-1 text-[11px] font-semibold leading-tight">{name}</span>
-        <span className="text-[9.5px] font-semibold tracking-wider text-cyan uppercase">QuantAI</span>
+        <span className="text-[9.5px] font-semibold uppercase tracking-[0.18em] text-muted">QuantAI</span>
 
         <nav className="mt-3 flex w-full flex-1 flex-col items-center gap-0.5 overflow-y-auto overflow-x-hidden px-2">
           {rail.map((item) => {
@@ -179,7 +186,7 @@ export function Sidebar() {
           <div className="titlebar-room" />
           <div className="px-3 pb-2 pt-4">
             <h2 className="px-1 text-[15px] font-semibold tracking-tight">{t("Chats")}</h2>
-            <label className="mt-2 flex items-center gap-2 rounded-xl bg-surface-2 px-2.5 py-1.5 text-muted focus-within:ring-2 focus-within:ring-accent/40">
+            <label className="mt-2 flex items-center gap-2 rounded-full border border-transparent bg-surface-2 px-3 py-1.5 text-muted transition focus-within:border-accent/40 focus-within:ring-2 focus-within:ring-accent/20">
               <Search size={14} className="shrink-0" />
               <input
                 value={query}

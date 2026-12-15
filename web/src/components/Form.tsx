@@ -24,7 +24,7 @@ export function Card({
 }) {
   const head = (
     <>
-      <span className="text-accent mt-0.5">{icon}</span>
+      <span className="bg-accent-soft text-accent mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl">{icon}</span>
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-2">
           <span className="text-[15px] font-semibold">{title}</span>
@@ -56,7 +56,7 @@ export function Card({
     </>
   );
   return (
-    <section className="rounded-3xl bg-surface border border-border/70 shadow-sm">
+    <section className="rounded-[20px] border border-border bg-surface shadow-[0_2px_16px_-10px_rgba(0,0,0,0.18)]">
       {onToggle ? (
         <button
           type="button"
@@ -76,11 +76,11 @@ export function Card({
 }
 
 export const inputCls =
-  "w-full rounded-2xl bg-surface-2 px-3.5 py-2.5 text-[14.5px] outline-none focus:ring-2 focus:ring-accent/40";
+  "w-full rounded-[14px] border border-transparent bg-surface-2 px-3.5 py-2.5 text-[14.5px] outline-none placeholder:text-muted focus:border-accent/40 focus:ring-2 focus:ring-accent/25";
 export const primaryBtn =
-  "flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl bg-accent text-accent-fg px-4 py-2.5 text-[14px] font-medium disabled:opacity-40";
+  "flex min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-accent px-4 py-2.5 text-[14px] font-semibold text-accent-fg transition hover:brightness-105 disabled:opacity-40";
 export const secondaryBtn =
-  "flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl border border-border px-4 py-2.5 text-[14px] font-medium text-muted disabled:opacity-40";
+  "flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-border px-4 py-2.5 text-[14px] font-medium text-muted transition hover:bg-surface-2 disabled:opacity-40";
 
 /** A labelled switch with an optional hint under the label. */
 export function Toggle({

@@ -513,7 +513,7 @@ function UserBubble({ event, onOpenFile }: { event: UserEvent; onOpenFile: (path
         </button>
       ))}
       {event.text && (
-        <div className="bubble-user max-w-full rounded-[20px] bg-bubble-user px-4 py-2.5 text-bubble-user-fg">
+        <div className="bubble-user max-w-full rounded-[20px] bg-bubble-user px-4 py-2.5 text-bubble-user-fg dark:ring-1 dark:ring-accent/25">
           <div className="md text-[15px] leading-[1.45] whitespace-pre-wrap break-words">{event.text}</div>
         </div>
       )}
@@ -1019,7 +1019,7 @@ export function Composer({
           ))}
         </div>
       )}
-      <div className="flex items-end gap-2 rounded-[26px] border border-border bg-surface px-1.5 py-1.5 shadow-[0_2px_12px_-6px_rgba(0,0,0,0.12)] focus-within:border-fg/20">
+      <div className="flex items-end gap-2 rounded-[28px] border border-border bg-surface/90 px-1.5 py-1.5 shadow-[0_10px_36px_-16px_rgba(0,0,0,0.4)] backdrop-blur transition focus-within:border-accent/40 focus-within:ring-2 focus-within:ring-accent/20">
         <input
           ref={fileRef}
           type="file"
@@ -1078,7 +1078,7 @@ export function Composer({
             onClick={stop}
             disabled={stopping}
             aria-label={t("Stop")}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ink text-ink-fg transition active:scale-95 disabled:opacity-60"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ink text-ink-fg shadow-[0_6px_18px_-6px_rgb(255_122_26/0.55)] transition active:scale-95 disabled:opacity-60"
           >
             <Square size={15} fill="currentColor" strokeWidth={0} />
           </button>
@@ -1089,9 +1089,9 @@ export function Composer({
             disabled={(!text.trim() && attached.length === 0) || uploading}
             aria-label={t("Send")}
             className={cx(
-              // the ink disc: Quanti indigo when ready, elevated surface while empty
+              // the ink disc: ember when ready, elevated surface while empty
               "flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition active:scale-95",
-              text.trim() || attached.length > 0 ? "bg-ink text-ink-fg" : "bg-surface-2 text-muted",
+              text.trim() || attached.length > 0 ? "bg-ink text-ink-fg shadow-[0_6px_18px_-6px_rgb(255_122_26/0.55)]" : "bg-surface-2 text-muted",
               "disabled:opacity-60",
             )}
           >

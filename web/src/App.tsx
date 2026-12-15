@@ -190,7 +190,7 @@ export default function App() {
                     aria-current={active ? "page" : undefined}
                     className={cx("flex h-[46px] w-full items-center justify-center", active ? "text-ink-fg" : "text-muted hover:text-fg")}
                   >
-                    <span className={cx("relative flex h-[46px] w-full max-w-[60px] items-center justify-center rounded-full transition-colors duration-300", active && "bg-ink")}>
+                    <span className={cx("relative flex h-[46px] w-full max-w-[60px] items-center justify-center rounded-full transition-colors duration-300", active && "bg-ink dark:shadow-[0_6px_20px_-6px_rgb(255_122_26/0.55)]")}>
                       {tab.icon(active)}
                       {badge > 0 && (
                         <span className="absolute right-2.5 top-1 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white">
@@ -225,6 +225,7 @@ function Connecting({ error }: { error: string | null }) {
     <div className="mx-auto flex h-[100dvh] max-w-sm flex-col items-center justify-center px-6 text-center">
       {/* the web's splash: the app's mark, no face (the face is the Muse, who is not here yet) */}
       <BrandMark size={72} />
+      <p className="mt-4 text-[22px] font-extrabold leading-none tracking-tight">Quanti</p>
       {error ? (
         <>
           <p className="mt-6 text-[15px] font-medium">{t("Could not reach your Quanti.")}</p>
@@ -267,10 +268,13 @@ function TokenGate() {
   }, []);
 
   return (
-    <div className="mx-auto flex h-[100dvh] max-w-md flex-col items-center justify-center px-6 text-center">
-      <BrandMark size={88} />
-      <h1 className="mt-4 text-[22px] font-bold">{t("Connect to your Quanti")}</h1>
-      <p className="mt-2 text-[14px] text-muted">
+    <div className="relative mx-auto flex h-[100dvh] max-w-md flex-col items-center justify-center overflow-y-auto px-6 py-10 text-center">
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[42vh] bg-[radial-gradient(ellipse_at_top,rgb(255_122_26/0.12),transparent_65%)]" />
+      <div className="relative flex w-full flex-col items-center">
+      <BrandMark size={96} className="drop-shadow-[0_16px_36px_rgb(255_122_26/0.25)]" />
+      <h1 className="mt-5 text-[38px] font-extrabold leading-none tracking-tight">Quanti</h1>
+      <p className="mt-2.5 text-[14.5px] text-muted">{t("Your personal AI agent — on every device you own")}</p>
+      <p className="mt-5 max-w-[340px] text-[13px] leading-relaxed text-muted">
         {t("This app talks to the Quanti server you run yourself. Scan the QR code printed by")}{" "}
         <code className="rounded bg-surface-2 px-1">quanti serve</code>{t(", or paste the access token below.")}
       </p>
@@ -278,7 +282,7 @@ function TokenGate() {
         <div className="mt-6 w-full">
           <a
             href="/auth/quantid/login"
-            className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl bg-accent px-5 py-3 text-[15px] font-semibold text-accent-fg shadow-sm transition hover:opacity-95"
+            className="ember-cta inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-[15px] font-semibold transition"
           >
             <KeyRound size={17} />
             {t("Continue with QuantID")}
@@ -286,13 +290,16 @@ function TokenGate() {
           <p className="mt-2 text-[12.5px] text-muted">{t("Sign in with Passkey or QuantMail SSO")}</p>
           <div className="my-5 flex w-full items-center gap-3 text-[12px] text-muted">
             <span className="h-px flex-1 bg-border" />
-            <span>{t("or use access token")}</span>
+            <span>{t("or continue with your server")}</span>
             <span className="h-px flex-1 bg-border" />
           </div>
         </div>
       )}
       <form
-        className={cx("w-full flex gap-2", quantIdEnabled ? "mt-0" : "mt-5")}
+        className={cx(
+          "flex w-full items-center gap-1.5 rounded-full border border-border bg-surface-2 p-1.5 transition focus-within:border-accent/50 focus-within:ring-2 focus-within:ring-accent/25",
+          quantIdEnabled ? "" : "mt-5",
+        )}
         onSubmit={async (e) => {
           e.preventDefault();
           const token = value.trim();
@@ -337,33 +344,50 @@ function TokenGate() {
           type="password"
           autoComplete="off"
           spellCheck={false}
-          className="min-h-11 min-w-0 flex-1 rounded-2xl bg-surface-2 px-4 py-2.5 text-[15px] outline-none focus:ring-2 focus:ring-accent/40"
+          className="min-h-11 min-w-0 flex-1 bg-transparent px-3.5 text-[15px] outline-none placeholder:text-muted"
         />
-        <button type="submit" disabled={busy} className="min-h-11 rounded-2xl bg-accent px-4 font-medium text-accent-fg disabled:opacity-60">
+        <button type="submit" disabled={busy} className="min-h-11 shrink-0 rounded-full bg-accent px-5 text-[14.5px] font-semibold text-accent-fg transition hover:brightness-105 disabled:opacity-60">
           {t("Connect")}
         </button>
       </form>
-      {error && <p className="mt-2 w-full text-[12.5px] text-red-400">{error}</p>}
+      {error && (
+        <p role="alert" className="mt-2.5 w-full text-[12.5px] text-red-400">
+          {error}
+        </p>
+      )}
 
       <div className="mt-10 w-full">
-        <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted">{t("Get the apps")}</p>
-        <div className="mt-2.5 grid grid-cols-2 gap-2">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">{t("Get the apps")}</p>
+        <div className="mt-3 grid grid-cols-2 gap-2.5">
           <a
             href="https://github.com/bandhanswaddidikaachar-design/quanti-muse/releases/latest/download/quanti-debug.apk"
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl border border-border bg-surface-2 px-3 text-[13px] font-medium transition hover:border-accent/50 hover:text-fg"
+            className="flex items-center gap-3 rounded-[20px] border border-border bg-surface px-3.5 py-3 text-left shadow-[0_2px_16px_-8px_rgba(0,0,0,0.25)] transition hover:border-accent/40"
           >
-            <Smartphone size={15} /> {t("Android APK")}
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-accent-soft text-accent">
+              <Smartphone size={18} />
+            </span>
+            <span className="min-w-0">
+              <span className="block truncate text-[13.5px] font-semibold">{t("Android APK")}</span>
+              <span className="block truncate text-[11.5px] text-muted">{t("Phones and tablets")}</span>
+            </span>
           </a>
           <a
             href="https://github.com/bandhanswaddidikaachar-design/quanti-muse/releases"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl border border-border bg-surface-2 px-3 text-[13px] font-medium transition hover:border-accent/50 hover:text-fg"
+            className="flex items-center gap-3 rounded-[20px] border border-border bg-surface px-3.5 py-3 text-left shadow-[0_2px_16px_-8px_rgba(0,0,0,0.25)] transition hover:border-accent/40"
           >
-            <Download size={15} /> {t("All downloads")}
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-accent-soft text-accent">
+              <Download size={18} />
+            </span>
+            <span className="min-w-0">
+              <span className="block truncate text-[13.5px] font-semibold">{t("All downloads")}</span>
+              <span className="block truncate text-[11.5px] text-muted">{t("Desktop, iOS and more")}</span>
+            </span>
           </a>
         </div>
-        <p className="mt-2 text-[11.5px] text-muted">{t("Desktop and iOS builds ship from the same repository.")}</p>
+        <p className="mt-3 text-[11.5px] text-muted">{t("Desktop and iOS builds ship from the same repository.")}</p>
+      </div>
       </div>
     </div>
   );

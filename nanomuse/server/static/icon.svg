@@ -1,12 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Quanti">
   <defs>
-    <linearGradient id="qg" x1="22" y1="16" x2="80" y2="86" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#FF8A1E"/>
-      <stop offset="1" stop-color="#FF5A1F"/>
+    <linearGradient id="tile" x1="8" y1="4" x2="92" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF9A2E"/>
+      <stop offset="0.5" stop-color="#FF6A1F"/>
+      <stop offset="1" stop-color="#F0306A"/>
     </linearGradient>
+    <radialGradient id="glow" cx="28%" cy="18%" r="80%">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.10"/>
+    </radialGradient>
   </defs>
-  <circle cx="47" cy="45" r="29" fill="none" stroke="url(#qg)" stroke-width="9"
-          stroke-linecap="round" stroke-dasharray="152 29" transform="rotate(45 47 45)"/>
-  <path d="M67 65 L84 82" fill="none" stroke="url(#qg)" stroke-width="9" stroke-linecap="round"/>
-  <path d="M47 31 L50.6 41.4 L61 45 L50.6 48.6 L47 59 L43.4 48.6 L33 45 L43.4 41.4 Z" fill="#FFC08A"/>
+  <rect x="2" y="2" width="96" height="96" rx="26" fill="url(#tile)"/>
+  <rect x="2" y="2" width="96" height="96" rx="26" fill="url(#glow)"/>
+  <circle cx="47" cy="46" r="21.5" fill="none" stroke="#FFFFFF" stroke-width="10.5"/>
+  <path d="M63.5 62.5 L78 77" stroke="#FFFFFF" stroke-width="10.5" stroke-linecap="round"/>
 </svg>

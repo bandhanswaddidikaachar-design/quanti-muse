@@ -9,7 +9,7 @@ export type ThemeSetting = "light" | "dark" | "system";
 export type Theme = "light" | "dark";
 
 const STORAGE_KEY = "nanomuse_theme";
-const COLORS: Record<Theme, string> = { light: "#ffffff", dark: "#0B0D12" };
+const COLORS: Record<Theme, string> = { light: "#FBFAF7", dark: "#0A0B10" };
 
 function load(): ThemeSetting {
   try {

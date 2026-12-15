@@ -40,7 +40,7 @@
   --color-fg: var(--om-fg);
   --color-muted: var(--om-muted);
   --color-accent: var(--om-accent);
-  --color-accent-fg: #ffffff;
+  --color-accent-fg: var(--om-accent-fg);
   --color-accent-soft: var(--om-accent-soft);
   --color-accent-soft-fg: var(--om-accent-soft-fg);
   --color-cyan: var(--om-cyan);
@@ -58,46 +58,49 @@
    Obsidian Dark is the default everywhere (src/theme.ts). */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* Obsidian Dark flagship palette (Quanti / QuantAI) with crisp 1px hairlines and
-   explicit light mode preserved under html[data-theme="light"]. */
+/* Quanti identity: calm ink with a blue undertone, layered surfaces a step apart,
+   hairline borders, and one warm ember reserved for the moments that act — the
+   primary call to action, the thing you sent, the tab you are on. Never neon. */
 :root,
 html[data-theme="dark"] {
-  --om-bg: #0B0D12;
-  --om-surface: #11141B;
-  --om-surface-2: #161B26;
-  --om-border: #232836;
-  --om-fg: #F3F4F6;
-  --om-muted: #9CA3AF;
-  --om-accent: #6366F1;
-  --om-cyan: #38BDF8;
-  --om-accent-soft: rgb(99 102 241 / 0.18);
-  --om-accent-soft-fg: #E0E7FF;
-  --om-ink: #6366F1;
-  --om-ink-fg: #FFFFFF;
-  --om-bubble-user: #4F46E5;
-  --om-bubble-user-fg: #FFFFFF;
-  --om-bubble-user-selection: rgb(255 255 255 / 0.28);
-  --om-bubble-agent: #161B26;
+  --om-bg: #0a0b10;
+  --om-surface: #11131b;
+  --om-surface-2: #181b25;
+  --om-border: rgba(255, 255, 255, 0.08);
+  --om-fg: #f5f6fa;
+  --om-muted: #9ba3b4;
+  --om-accent: #ff7a1a;
+  --om-accent-fg: #1c0e02;
+  --om-cyan: #38bdf8;
+  --om-accent-soft: rgb(255 122 26 / 0.14);
+  --om-accent-soft-fg: #ffb37a;
+  --om-ink: #ff7a1a;
+  --om-ink-fg: #1c0e02;
+  --om-bubble-user: rgb(255 122 26 / 0.18);
+  --om-bubble-user-fg: #f5f6fa;
+  --om-bubble-user-selection: rgb(255 122 26 / 0.35);
+  --om-bubble-agent: #11131b;
   color-scheme: dark;
 }
 
 html[data-theme="light"] {
-  --om-bg: #ffffff;
+  --om-bg: #fbfaf7;
   --om-surface: #ffffff;
-  --om-surface-2: #f2f2f4;
-  --om-border: #e7e7ea;
-  --om-fg: #111112;
-  --om-muted: #6b6b71;
-  --om-accent: #4F46E5;
-  --om-cyan: #0284C7;
-  --om-accent-soft: #EEF2FF;
-  --om-accent-soft-fg: #312E81;
-  --om-ink: #000000;
+  --om-surface-2: #f3f1ea;
+  --om-border: rgba(23, 20, 28, 0.09);
+  --om-fg: #17141c;
+  --om-muted: #6e6a75;
+  --om-accent: #c05621;
+  --om-accent-fg: #ffffff;
+  --om-cyan: #0284c7;
+  --om-accent-soft: #fff0e0;
+  --om-accent-soft-fg: #8a3a08;
+  --om-ink: #17141c;
   --om-ink-fg: #ffffff;
-  --om-bubble-user: #000000;
-  --om-bubble-user-fg: #ffffff;
-  --om-bubble-user-selection: rgb(255 255 255 / 0.3);
-  --om-bubble-agent: #f2f2f7;
+  --om-bubble-user: rgb(255 122 26 / 0.16);
+  --om-bubble-user-fg: #2a1602;
+  --om-bubble-user-selection: rgb(255 122 26 / 0.3);
+  --om-bubble-agent: #f3f1ea;
   color-scheme: light;
 }
 
@@ -124,6 +127,38 @@ body {
 .nm-settings-hit {
   background: color-mix(in srgb, var(--om-accent) 26%, transparent);
   border-radius: 3px;
+}
+
+/* The one loud thing: the primary call to action (sign in with QuantID). Ember
+   gradient, ink text on it, a whisper of glow — used sparingly, never as decoration. */
+.ember-cta {
+  background-image: linear-gradient(135deg, #ff7a1a, #ff9d4d);
+  color: #1c0e02;
+  box-shadow: 0 10px 28px -10px rgb(255 122 26 / 0.5);
+}
+.ember-cta:hover {
+  filter: brightness(1.06);
+}
+html[data-theme="light"] .ember-cta {
+  background-image: linear-gradient(135deg, #e85d04, #ff7a1a);
+  color: #ffffff;
+}
+
+::selection {
+  background: rgb(255 122 26 / 0.32);
+}
+
+/* Keyboard focus you can see, in the brand ember. Inputs keep their own ring
+   utilities; buttons and links get a clear outline that follows their radius. */
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+[role="button"]:focus-visible,
+[role="menuitem"]:focus-visible,
+[role="switch"]:focus-visible {
+  outline: 2px solid rgb(255 122 26 / 0.7);
+  outline-offset: 2px;
 }
 
 .safe-top {
@@ -285,7 +320,7 @@ html.desktop[data-platform="darwin"] .titlebar-room {
   border-radius: 6px;
 }
 .md pre {
-  background: rgba(11, 13, 18, 0.94);
+  background: rgba(10, 11, 16, 0.96);
   border: 1px solid var(--om-border);
   color: #f3f4f6;
   padding: 0.7em 0.85em;
