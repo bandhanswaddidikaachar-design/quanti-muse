@@ -1,6 +1,6 @@
 import { Download, Smartphone, KeyRound, LayoutGrid, Lightbulb, Loader2, MessageCircle, Newspaper, SquareCheckBig, WifiOff } from "lucide-react";
 import { lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from "react";
-import { api, setToken } from "./api";
+import { api } from "./api";
 import { BrandMark } from "./components/BrandMark";
 import { QuantiLiveVoice } from "./components/QuantiLiveVoice";
 import { DesktopRemoteHint } from "./components/DesktopRemoteHint";
@@ -245,6 +245,8 @@ function Connecting({ error }: { error: string | null }) {
 function TokenGate() {
   const [value, setValue] = useState("");
   const [quantIdEnabled, setQuantIdEnabled] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
   const t = useT();
 
   useEffect(() => {
@@ -291,11 +293,31 @@ function TokenGate() {
       )}
       <form
         className={cx("w-full flex gap-2", quantIdEnabled ? "mt-0" : "mt-5")}
-        onSubmit={(e) => {
+        onSubmit={async (e) => {
           e.preventDefault();
-          if (!value.trim()) return;
-          setToken(value.trim());
-          window.location.reload();
+          const token = value.trim();
+          if (!token || busy) return;
+          setBusy(true);
+          setError(null);
+          try {
+            // Trade the token once for an HttpOnly session cookie; the browser
+            // never keeps the long-lived token. The reload then signs us in.
+            const res = await fetch("/api/auth/token", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              credentials: "include",
+              body: JSON.stringify({ token }),
+            });
+            if (!res.ok) {
+              setError(t("That token was not accepted. Check it and try again."));
+              return;
+            }
+            window.location.reload();
+          } catch {
+            setError(t("Could not reach the Quanti server. Is it running?"));
+          } finally {
+            setBusy(false);
+          }
         }}
       >
         <input
@@ -303,12 +325,17 @@ function TokenGate() {
           onChange={(e) => setValue(e.target.value)}
           aria-label={t("Access token")}
           placeholder={t("Access token")}
+          name="access-token"
+          type="password"
+          autoComplete="off"
+          spellCheck={false}
           className="min-h-11 min-w-0 flex-1 rounded-2xl bg-surface-2 px-4 py-2.5 text-[15px] outline-none focus:ring-2 focus:ring-accent/40"
         />
-        <button type="submit" className="min-h-11 rounded-2xl bg-accent px-4 font-medium text-accent-fg">
+        <button type="submit" disabled={busy} className="min-h-11 rounded-2xl bg-accent px-4 font-medium text-accent-fg disabled:opacity-60">
           {t("Connect")}
         </button>
       </form>
+      {error && <p className="mt-2 w-full text-[12.5px] text-red-400">{error}</p>}
 
       <div className="mt-10 w-full">
         <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted">{t("Get the apps")}</p>

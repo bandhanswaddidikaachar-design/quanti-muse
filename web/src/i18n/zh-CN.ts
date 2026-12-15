@@ -2166,6 +2166,10 @@ const zhCN: Record<string, string> = {
     "全部下载",
   "Desktop and iOS builds ship from the same repository.":
     "桌面版和 iOS 版可在同一代码仓库构建。",
+  "That token was not accepted. Check it and try again.":
+    "这个访问令牌未被接受，请检查后重试。",
+  "Could not reach the Quanti server. Is it running?":
+    "无法连接 Quanti 服务器，它正在运行吗？",
 };
 
 export default zhCN;

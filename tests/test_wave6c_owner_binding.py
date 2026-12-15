@@ -93,3 +93,21 @@ def test_malformed_session_cookie_is_401_not_500(quanti_client: TestClient) -> N
         "/api/threads", cookies={"quanti_session": "!!!not-base64!!!.deadbeef"}, headers={}
     )
     assert resp.status_code == 401
+
+
+def test_token_exchange_sets_session_cookie(quanti_client: TestClient) -> None:
+    resp = quanti_client.post("/api/auth/token", json={"token": TOKEN})
+    assert resp.status_code == 200, resp.text
+    assert resp.json().get("ok") is True
+    set_cookie = resp.headers.get("set-cookie", "")
+    assert "quanti_session=" in set_cookie
+    assert "HttpOnly" in set_cookie
+    # The cookie alone authenticates the next request (no Authorization header).
+    threads = quanti_client.get("/api/threads")
+    assert threads.status_code == 200, threads.text
+
+
+def test_token_exchange_rejects_wrong_token(quanti_client: TestClient) -> None:
+    resp = quanti_client.post("/api/auth/token", json={"token": "wrong-token"})
+    assert resp.status_code == 401
+    assert "quanti_session=" not in resp.headers.get("set-cookie", "")

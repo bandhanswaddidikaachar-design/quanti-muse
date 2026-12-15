@@ -703,6 +703,12 @@ class QuantiOpenClawEmitBody(BaseModel):
     flush: bool = False
 
 
+class AuthTokenBody(BaseModel):
+    """The sign-in door's token exchange (POST /api/auth/token)."""
+
+    token: str = Field(min_length=1, max_length=512)
+
+
 # The Phase-2 license replacement matrix, mirrored from LICENSE_REPLACEMENT_ROADMAP.md so
 # the app can show it without reading the repository at runtime.
 QUANTI_LICENSE_ROADMAP: tuple[dict[str, Any], ...] = (
@@ -1232,6 +1238,30 @@ def create_app(settings: Settings, service: MuseService | None = None) -> FastAP
             secure=secure_cookie,
         )
         _clear_oidc_cookie(resp, secure_cookie)
+        return resp
+
+    @app.post("/api/auth/token", include_in_schema=False)
+    async def auth_token(request: Request, body: AuthTokenBody) -> Response:
+        """Exchange the instance access token for an HttpOnly session cookie.
+
+        The sign-in door no longer persists the long-lived token in the browser
+        (no localStorage); it trades it once for the same HMAC session cookie the
+        QuantID callback issues, which then authenticates every request.
+        """
+        _check_token(body.token)
+        owner_id = _derived_owner_id()
+        exp_unix = int(time.time()) + QUANTI_SESSION_MAX_AGE
+        resp = JSONResponse({"ok": True, "owner_id": owner_id})
+        resp.set_cookie(
+            key=QUANTI_SESSION_COOKIE,
+            value=_session_cookie_value(owner_id, exp_unix),
+            max_age=QUANTI_SESSION_MAX_AGE,
+            expires=exp_unix,
+            path="/",
+            httponly=True,
+            samesite="lax",
+            secure=_request_is_https(request),
+        )
         return resp
 
     update_check = UpdateCheck(svc.settings.server.update_check)
