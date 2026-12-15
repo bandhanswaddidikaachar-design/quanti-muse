@@ -382,7 +382,7 @@ function TokenGate() {
             </span>
             <span className="min-w-0">
               <span className="block truncate text-[13.5px] font-semibold">{t("All downloads")}</span>
-              <span className="block truncate text-[11.5px] text-muted">{t("Desktop, iOS and more")}</span>
+              <span className="block truncate text-[11.5px] text-muted">{t("Desktop & iOS")}</span>
             </span>
           </a>
         </div>

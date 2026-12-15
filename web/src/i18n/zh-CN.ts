@@ -2100,7 +2100,7 @@ const zhCN: Record<string, string> = {
   "Your personal AI agent — on every device you own": "你的个人 AI 智能体——在你拥有的每台设备上。",
   "or continue with your server": "或继续使用你的服务器",
   "Phones and tablets": "手机和平板",
-  "Desktop, iOS and more": "桌面、iOS 等",
+  "Desktop & iOS": "桌面版与 iOS",
 };
 
 export default zhCN;
