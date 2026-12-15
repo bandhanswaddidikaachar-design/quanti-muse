@@ -312,6 +312,14 @@ function TokenGate() {
               setError(t("That token was not accepted. Check it and try again."));
               return;
             }
+            // A self-hosted sign-in answers the question the cloud door asks, so
+            // mark it skipped (the same marker "Use your own API key instead"
+            // writes) and land straight in the app.
+            try {
+              localStorage.setItem("nanomuse_sign_in_skipped", "1");
+            } catch {
+              /* private mode */
+            }
             window.location.reload();
           } catch {
             setError(t("Could not reach the Quanti server. Is it running?"));
