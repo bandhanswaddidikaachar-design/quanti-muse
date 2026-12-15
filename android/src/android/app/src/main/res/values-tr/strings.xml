@@ -350,8 +350,8 @@
     <string name="common_close">Kapat</string>
     <string name="common_skip">Atla</string>
     <string name="common_next">İleri</string>
-    <string name="onboarding_welcome_title">nanoMuse\'e hoş geldiniz</string>
-    <string name="onboarding_welcome_subtitle">Terminal, tarayıcı ve doğrudan cihaz erişimine sahip nanoMuse Agent\'ınız.</string>
+    <string name="onboarding_welcome_title">Quanti\'e hoş geldiniz</string>
+    <string name="onboarding_welcome_subtitle">Terminal, tarayıcı ve doğrudan cihaz erişimine sahip Quanti Agent\'ınız.</string>
     <string name="onboarding_get_started">Başla</string>
     <string name="onboarding_provider_title">Sağlayıcı Ekle</string>
     <string name="onboarding_provider_subtitle">Başlamak için en az bir sağlayıcının API anahtarını girin.</string>

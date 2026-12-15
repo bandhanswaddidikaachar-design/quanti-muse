@@ -388,7 +388,7 @@
     <string name="nm_a11y_own_clip_preview">自分の動画のプレビュー</string>
 
     <!-- First run (Muse-style welcome; the steps are OpenMinis' provider and model screens) -->
-    <string name="nm_setup_title">nanoMuse へようこそ</string>
+    <string name="nm_setup_title">Quanti へようこそ</string>
     <string name="nm_setup_step_models">モデルを選ぶ</string>
     <string name="nm_setup_step_models_sub">プロバイダが提供するモデルを一覧にします。最大 3 つ選べます</string>
     <string name="nm_setup_step_start">%1$s に会う</string>
@@ -678,11 +678,11 @@
 
     <!-- nanoMuse: the first-run pages -->
     <string name="nm_welcome_tagline">あなたのすべてのデバイスのための、オープンソースのパーソナルエージェント。</string>
-    <string name="nm_welcome_email">サインイン（無料）</string>
+    <string name="nm_welcome_email">QuantIDでサインイン</string>
     <string name="nm_welcome_fine_print">1 つのアカウントでデバイスがつながり、無料のモデル利用も付いてきます。料金はかかりません。自分の API キーはすぐあとで追加できます。</string>
     <string name="nm_setup_source_title">どのモデルが答えますか？</string>
     <string name="nm_setup_source_sub">アカウントにはすでにモデルが付いています。自分の API キーも追加でき、いつでも切り替えられます。</string>
-    <string name="nm_setup_source_cloud">nanoMuse Cloud のモデルを使う</string>
+    <string name="nm_setup_source_cloud">Quanti のモデルを使う</string>
     <string name="nm_setup_source_cloud_sub">チャットは DeepSeek、ハンズは Qwen。開発者が負担する無料枠がアカウントごとに付きます。設定は不要です。</string>
     <string name="nm_setup_source_own_sub">OpenAI、Anthropic、DeepSeek、百煉、その他の OpenAI 互換エンドポイント。キーはこの端末に残ります。</string>
     <string name="nm_setup_source_fine_print">両者は競合しません: Cloud のモデルはそのまま使え、モデルグループごとに選べます。</string>
@@ -695,21 +695,21 @@
     <string name="nm_welcome_feat_hands">ハンズ: スマートフォンを使います</string>
     <string name="nm_welcome_feat_hands_sub">列車の予約、食事の注文、アプリ内での調べもの。あなたは見守り、いつでも止められます</string>
     <string name="nm_welcome_feat_reach">リーチ: ここからコンピューターへ</string>
-    <string name="nm_welcome_feat_reach_sub">Mac、Windows、Linux のマシンに nanoMuse Desktop を入れて同じアカウントでサインインすれば、スマートフォンから仕事を任せられます</string>
-    <string name="nm_welcome_notice">nanoMuse は非営利のオープンソースコミュニティプロジェクトです：ずっと無料です。モデルには開発者が負担する無料枠が付き、その後は自分のキーを使います。何も売りません。リレーが保持するものはプライバシーポリシーに書かれ、設定 → データ管理はあなたのものです。</string>
+    <string name="nm_welcome_feat_reach_sub">Mac、Windows、Linux のマシンに Quanti Desktop を入れて同じアカウントでサインインすれば、スマートフォンから仕事を任せられます</string>
+    <string name="nm_welcome_notice">Quanti は非営利のオープンソースコミュニティプロジェクトです：ずっと無料です。モデルには開発者が負担する無料枠が付き、その後は自分のキーを使います。何も売りません。リレーが保持するものはプライバシーポリシーに書かれ、設定 → データ管理はあなたのものです。</string>
     <string name="nm_welcome_hands_title">スマートフォンを使わせる</string>
     <string name="nm_welcome_hands_sub">2 つの権限で、アプリを開き、タップし、入力を代わりに行えます。各ステップと停止ボタンの付いたカプセルが画面に残ります。ログイン、パスワード、コードは常にあなたのものです。</string>
     <string name="nm_welcome_hands_turn_on">オンにする</string>
     <string name="nm_welcome_skip">今はスキップ</string>
     <string name="nm_welcome_hands_fine_print">これらがなくてもほかの機能はすべて使えます。必要になったら設定 → ハンズにあります。</string>
     <string name="nm_welcome_meet_fine_print">取り消せない操作（削除、送信、支払い）の前には、立ち止まってまずあなたに確認します。</string>
-    <string name="nm_cloud_signin_title">nanoMuse Cloud で始める</string>
+    <string name="nm_cloud_signin_title">QuantID で始める</string>
     <string name="nm_cloud_signin_subtitle">スマートフォンかメールにコードを送ります。パスワードを設定済みならそれでも。</string>
     <string name="nm_cloud_mode_code">コードで</string>
     <string name="nm_cloud_mode_password">パスワードで</string>
     <string name="nm_cloud_password">パスワード</string>
     <string name="nm_cloud_forgot_password">パスワードを忘れた場合はコードでサインイン</string>
-    <string name="nm_cloud_identifier">中国本土の電話番号またはメールアドレス</string>
+    <string name="nm_cloud_identifier">電話番号またはメールアドレス</string>
     <string name="nm_cloud_identifier_hint">you@example.com</string>
     <string name="nm_cloud_code">コード</string>
     <string name="nm_cloud_send_code">コードを送信</string>

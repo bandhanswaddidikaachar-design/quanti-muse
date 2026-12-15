@@ -394,7 +394,7 @@
     <string name="nm_a11y_own_clip_preview">Previzualizarea clipului tău</string>
 
     <!-- First run (Muse-style welcome; the steps are OpenMinis' provider and model screens) -->
-    <string name="nm_setup_title">Bine ai venit la nanoMuse</string>
+    <string name="nm_setup_title">Bine ai venit la Quanti</string>
     <string name="nm_setup_step_models">Alege modelele</string>
     <string name="nm_setup_step_models_sub">Modelele oferite de furnizorul tău sunt listate pentru tine; alege până la trei</string>
     <string name="nm_setup_step_start">Fă cunoștință cu %1$s</string>
@@ -684,11 +684,11 @@
 
     <!-- nanoMuse: the first-run pages -->
     <string name="nm_welcome_tagline">Un agent personal open source pentru fiecare dispozitiv pe care îl ai.</string>
-    <string name="nm_welcome_email">Conectează-te (gratuit)</string>
+    <string name="nm_welcome_email">Conectează-te cu QuantID</string>
     <string name="nm_welcome_fine_print">Un singur cont îți ține dispozitivele împreună și poartă utilizarea gratuită a modelului; nu se percepe nimic. Propria cheie API poate fi adăugată imediat după.</string>
     <string name="nm_setup_source_title">Care model răspunde?</string>
     <string name="nm_setup_source_sub">Contul tău aduce deja unul. Poți adăuga și propria cheie API și poți comuta oricând.</string>
-    <string name="nm_setup_source_cloud">Folosește modelul nanoMuse Cloud</string>
+    <string name="nm_setup_source_cloud">Folosește modelul Quanti</string>
     <string name="nm_setup_source_cloud_sub">DeepSeek pentru chat și Qwen pentru mâini, cu un credit gratuit per cont plătit de dezvoltator. Nimic de configurat.</string>
     <string name="nm_setup_source_own_sub">OpenAI, Anthropic, DeepSeek, Bailian și alte endpointuri compatibile OpenAI. Cheia rămâne pe acest telefon.</string>
     <string name="nm_setup_source_fine_print">Cele două nu concurează: modelul Cloud rămâne disponibil, iar fiecare grup de modele își alege propriul.</string>
@@ -701,21 +701,21 @@
     <string name="nm_welcome_feat_hands">Mâini: îți folosește telefonul</string>
     <string name="nm_welcome_feat_hands_sub">Rezervă trenul, comandă masa, caută ceva într-o aplicație; tu privești și îl poți opri oricând</string>
     <string name="nm_welcome_feat_reach">Acces: computerele tale, de aici</string>
-    <string name="nm_welcome_feat_reach_sub">Instalează nanoMuse Desktop pe un Mac, un Windows sau un Linux, conectează-te cu același cont și dă-i de lucru de pe telefon</string>
-    <string name="nm_welcome_notice">nanoMuse este un proiect comunitar open source, nonprofit: gratuit, pentru totdeauna. Modelul vine cu un credit gratuit plătit de dezvoltator; după aceea, propria ta cheie. Nimic nu se vinde; ce păstrează relay-ul e în politica de confidențialitate, iar Setări → Controlul datelor e al tău.</string>
+    <string name="nm_welcome_feat_reach_sub">Instalează Quanti Desktop pe un Mac, un Windows sau un Linux, conectează-te cu același cont și dă-i de lucru de pe telefon</string>
+    <string name="nm_welcome_notice">Quanti este un proiect comunitar open source, nonprofit: gratuit, pentru totdeauna. Modelul vine cu un credit gratuit plătit de dezvoltator; după aceea, propria ta cheie. Nimic nu se vinde; ce păstrează relay-ul e în politica de confidențialitate, iar Setări → Controlul datelor e al tău.</string>
     <string name="nm_welcome_hands_title">Lasă-l să-ți folosească telefonul</string>
     <string name="nm_welcome_hands_sub">Cu două permisiuni poate deschide aplicații, atinge și tasta pentru tine. O capsulă cu fiecare pas și un buton Stop rămâne pe ecran; autentificările, parolele și codurile sunt întotdeauna ale tale.</string>
     <string name="nm_welcome_hands_turn_on">Pornește</string>
     <string name="nm_welcome_skip">Sari peste deocamdată</string>
     <string name="nm_welcome_hands_fine_print">Tot restul merge și fără ele. Le găsești sub Setări → Mâini oricând le vrei.</string>
     <string name="nm_welcome_meet_fine_print">Înainte de orice nu poate fi anulat (ștergere, trimitere, plată) se oprește și te întreabă mai întâi.</string>
-    <string name="nm_cloud_signin_title">Începe cu nanoMuse Cloud</string>
+    <string name="nm_cloud_signin_title">Începe cu QuantID</string>
     <string name="nm_cloud_signin_subtitle">Un cod pe telefon sau în inbox, sau parola ta, odată ce ai setat una.</string>
     <string name="nm_cloud_mode_code">Cu un cod</string>
     <string name="nm_cloud_mode_password">Cu o parolă</string>
     <string name="nm_cloud_password">Parolă</string>
     <string name="nm_cloud_forgot_password">Ai uitat parola? Conectează-te cu un cod</string>
-    <string name="nm_cloud_identifier">Număr de telefon din China continentală sau e-mail</string>
+    <string name="nm_cloud_identifier">Număr de telefon sau e-mail</string>
     <string name="nm_cloud_identifier_hint">tu@example.com</string>
     <string name="nm_cloud_code">Cod</string>
     <string name="nm_cloud_send_code">Trimite codul</string>

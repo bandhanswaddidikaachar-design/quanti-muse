@@ -388,7 +388,7 @@
     <string name="nm_a11y_own_clip_preview">내 동영상 미리보기</string>
 
     <!-- First run (Muse-style welcome; the steps are OpenMinis' provider and model screens) -->
-    <string name="nm_setup_title">nanoMuse에 오신 것을 환영합니다</string>
+    <string name="nm_setup_title">Quanti에 오신 것을 환영합니다</string>
     <string name="nm_setup_step_models">모델 선택</string>
     <string name="nm_setup_step_models_sub">제공자가 서비스하는 모델이 나열됩니다. 최대 세 개를 고르세요</string>
     <string name="nm_setup_step_start">%1$s 만나기</string>
@@ -678,11 +678,11 @@
 
     <!-- nanoMuse: the first-run pages -->
     <string name="nm_welcome_tagline">내가 가진 모든 기기를 위한 오픈 소스 개인 에이전트.</string>
-    <string name="nm_welcome_email">로그인(무료)</string>
+    <string name="nm_welcome_email">QuantID로 로그인</string>
     <string name="nm_welcome_fine_print">계정 하나가 기기들을 묶어 주고 무료 모델 사용량을 담습니다. 요금은 없습니다. 내 API 키는 바로 다음에 추가할 수 있습니다.</string>
     <string name="nm_setup_source_title">어떤 모델이 답할까요?</string>
     <string name="nm_setup_source_sub">계정에 이미 하나가 딸려 있습니다. 내 API 키도 추가하고 언제든 바꿀 수 있습니다.</string>
-    <string name="nm_setup_source_cloud">nanoMuse Cloud 모델 사용</string>
+    <string name="nm_setup_source_cloud">Quanti 모델 사용</string>
     <string name="nm_setup_source_cloud_sub">채팅은 DeepSeek, 손은 Qwen. 개발자가 부담하는 계정당 무료 사용량이 있습니다. 설정할 것이 없습니다.</string>
     <string name="nm_setup_source_own_sub">OpenAI, Anthropic, DeepSeek, 바이롄(Bailian) 및 기타 OpenAI 호환 엔드포인트. 키는 이 휴대전화에 머뭅니다.</string>
     <string name="nm_setup_source_fine_print">둘은 서로 경쟁하지 않습니다. Cloud 모델은 계속 쓸 수 있고, 모델 그룹마다 각자 고릅니다.</string>
@@ -695,21 +695,21 @@
     <string name="nm_welcome_feat_hands">손: 휴대전화를 직접 씁니다</string>
     <string name="nm_welcome_feat_hands_sub">기차표를 예매하고, 식사를 주문하고, 앱에서 무언가를 찾아봅니다. 지켜보다가 언제든 멈출 수 있습니다</string>
     <string name="nm_welcome_feat_reach">원격: 내 컴퓨터를 여기서</string>
-    <string name="nm_welcome_feat_reach_sub">Mac, Windows, Linux 컴퓨터에 nanoMuse Desktop을 설치하고 같은 계정으로 로그인하면 휴대전화에서 일을 맡길 수 있습니다</string>
-    <string name="nm_welcome_notice">nanoMuse는 비영리 오픈 소스 커뮤니티 프로젝트입니다: 영원히 무료. 모델에는 개발자가 부담하는 무료 사용량이 딸려 있고, 그다음은 내 키입니다. 아무것도 팔지 않습니다. 릴레이가 보관하는 것은 개인정보 처리방침에 있고, 설정 → 데이터 관리는 내 것입니다.</string>
+    <string name="nm_welcome_feat_reach_sub">Mac, Windows, Linux 컴퓨터에 Quanti Desktop을 설치하고 같은 계정으로 로그인하면 휴대전화에서 일을 맡길 수 있습니다</string>
+    <string name="nm_welcome_notice">Quanti는 비영리 오픈 소스 커뮤니티 프로젝트입니다: 영원히 무료. 모델에는 개발자가 부담하는 무료 사용량이 딸려 있고, 그다음은 내 키입니다. 아무것도 팔지 않습니다. 릴레이가 보관하는 것은 개인정보 처리방침에 있고, 설정 → 데이터 관리는 내 것입니다.</string>
     <string name="nm_welcome_hands_title">휴대전화를 쓰게 허용</string>
     <string name="nm_welcome_hands_sub">권한 두 개만 있으면 앱을 열고, 탭하고, 대신 입력할 수 있습니다. 각 단계와 중지 버튼이 있는 캡슐이 화면에 머뭅니다. 로그인, 비밀번호, 인증 코드는 항상 직접 합니다.</string>
     <string name="nm_welcome_hands_turn_on">켜기</string>
     <string name="nm_welcome_skip">지금은 건너뛰기</string>
     <string name="nm_welcome_hands_fine_print">나머지는 이것 없이도 모두 작동합니다. 원할 때 설정 → 손에서 켤 수 있습니다.</string>
     <string name="nm_welcome_meet_fine_print">되돌릴 수 없는 일(삭제, 전송, 결제) 앞에서는 멈추고 먼저 묻습니다.</string>
-    <string name="nm_cloud_signin_title">nanoMuse Cloud로 시작</string>
+    <string name="nm_cloud_signin_title">QuantID로 시작</string>
     <string name="nm_cloud_signin_subtitle">휴대전화나 받은 편지함으로 코드를 받거나, 설정해 둔 비밀번호로.</string>
     <string name="nm_cloud_mode_code">코드로</string>
     <string name="nm_cloud_mode_password">비밀번호로</string>
     <string name="nm_cloud_password">비밀번호</string>
     <string name="nm_cloud_forgot_password">비밀번호를 잊으셨나요? 코드로 로그인</string>
-    <string name="nm_cloud_identifier">중국 본토 휴대전화 번호 또는 이메일</string>
+    <string name="nm_cloud_identifier">휴대전화 번호 또는 이메일</string>
     <string name="nm_cloud_identifier_hint">you@example.com</string>
     <string name="nm_cloud_code">코드</string>
     <string name="nm_cloud_send_code">코드 보내기</string>

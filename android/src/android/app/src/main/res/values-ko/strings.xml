@@ -350,8 +350,8 @@
     <string name="common_close">닫기</string>
     <string name="common_skip">건너뛰기</string>
     <string name="common_next">다음</string>
-    <string name="onboarding_welcome_title">nanoMuse에 오신 것을 환영합니다</string>
-    <string name="onboarding_welcome_subtitle">터미널, 브라우저, 네이티브 장치 액세스를 갖춘 nanoMuse Agent 입니다.</string>
+    <string name="onboarding_welcome_title">Quanti에 오신 것을 환영합니다</string>
+    <string name="onboarding_welcome_subtitle">터미널, 브라우저, 네이티브 장치 액세스를 갖춘 Quanti Agent 입니다.</string>
     <string name="onboarding_get_started">시작하기</string>
     <string name="onboarding_provider_title">제공자 추가</string>
     <string name="onboarding_provider_subtitle">시작하려면 최소 한 제공자의 API 키를 입력하세요.</string>

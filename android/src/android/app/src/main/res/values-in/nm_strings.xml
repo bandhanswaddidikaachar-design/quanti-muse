@@ -388,7 +388,7 @@
     <string name="nm_a11y_own_clip_preview">Pratinjau klip Anda</string>
 
     <!-- First run (Muse-style welcome; the steps are OpenMinis' provider and model screens) -->
-    <string name="nm_setup_title">Selamat datang di nanoMuse</string>
+    <string name="nm_setup_title">Selamat datang di Quanti</string>
     <string name="nm_setup_step_models">Pilih model</string>
     <string name="nm_setup_step_models_sub">Model yang disediakan penyediamu ditampilkan untukmu; pilih paling banyak tiga</string>
     <string name="nm_setup_step_start">Berkenalan dengan %1$s</string>
@@ -678,11 +678,11 @@
 
     <!-- nanoMuse: the first-run pages -->
     <string name="nm_welcome_tagline">Agen pribadi open source untuk setiap perangkat yang kamu miliki.</string>
-    <string name="nm_welcome_email">Masuk (gratis)</string>
+    <string name="nm_welcome_email">Masuk dengan QuantID</string>
     <string name="nm_welcome_fine_print">Satu akun menyatukan perangkatmu dan membawa pemakaian model gratis; tidak ada tagihan. Kunci API-mu sendiri bisa ditambahkan setelahnya.</string>
     <string name="nm_setup_source_title">Model mana yang menjawab?</string>
     <string name="nm_setup_source_sub">Akunmu sudah membawa satu. Kamu juga bisa menambahkan kunci API sendiri dan berpindah kapan saja.</string>
-    <string name="nm_setup_source_cloud">Pakai model nanoMuse Cloud</string>
+    <string name="nm_setup_source_cloud">Pakai model Quanti</string>
     <string name="nm_setup_source_cloud_sub">DeepSeek untuk chat dan Qwen untuk tangan, dengan kuota gratis per akun yang dibayar pengembang. Tidak perlu diatur apa-apa.</string>
     <string name="nm_setup_source_own_sub">OpenAI, Anthropic, DeepSeek, Bailian dan endpoint lain yang kompatibel dengan OpenAI. Kuncinya tetap di ponsel ini.</string>
     <string name="nm_setup_source_fine_print">Keduanya tidak saling bersaing: model Cloud tetap tersedia, dan setiap grup model memilih modelnya sendiri.</string>
@@ -695,21 +695,21 @@
     <string name="nm_welcome_feat_hands">Tangan: ia memakai ponselmu</string>
     <string name="nm_welcome_feat_hands_sub">Memesan kereta, memesan makanan, mencari sesuatu di aplikasi; kamu mengawasi, dan bisa menghentikannya kapan saja</string>
     <string name="nm_welcome_feat_reach">Jangkauan: komputermu, dari sini</string>
-    <string name="nm_welcome_feat_reach_sub">Pasang nanoMuse Desktop di mesin Mac, Windows atau Linux, masuk dengan akun yang sama, lalu beri pekerjaan dari ponsel</string>
-    <string name="nm_welcome_notice">nanoMuse adalah proyek komunitas open source nirlaba: gratis, selamanya. Modelnya datang dengan kuota gratis yang dibayar pengembang; setelah itu, kuncimu sendiri. Tidak ada yang dijual; apa yang disimpan relay ada di kebijakan privasi, dan Pengaturan → Kontrol data ada di tanganmu.</string>
+    <string name="nm_welcome_feat_reach_sub">Pasang Quanti Desktop di mesin Mac, Windows atau Linux, masuk dengan akun yang sama, lalu beri pekerjaan dari ponsel</string>
+    <string name="nm_welcome_notice">Quanti adalah proyek komunitas open source nirlaba: gratis, selamanya. Modelnya datang dengan kuota gratis yang dibayar pengembang; setelah itu, kuncimu sendiri. Tidak ada yang dijual; apa yang disimpan relay ada di kebijakan privasi, dan Pengaturan → Kontrol data ada di tanganmu.</string>
     <string name="nm_welcome_hands_title">Izinkan ia memakai ponselmu</string>
     <string name="nm_welcome_hands_sub">Dengan dua izin ia bisa membuka aplikasi, mengetuk dan mengetik untukmu. Kapsul dengan setiap langkah dan tombol Berhenti tetap ada di layar; login, kata sandi dan kode selalu milikmu.</string>
     <string name="nm_welcome_hands_turn_on">Nyalakan</string>
     <string name="nm_welcome_skip">Lewati dulu</string>
     <string name="nm_welcome_hands_fine_print">Yang lain tetap berfungsi tanpa ini. Keduanya ada di Pengaturan → Tangan kapan pun kamu mau.</string>
     <string name="nm_welcome_meet_fine_print">Sebelum hal yang tidak bisa ditarik kembali (menghapus, mengirim, membayar) ia berhenti dan bertanya dulu padamu.</string>
-    <string name="nm_cloud_signin_title">Mulai dengan nanoMuse Cloud</string>
+    <string name="nm_cloud_signin_title">Mulai dengan QuantID</string>
     <string name="nm_cloud_signin_subtitle">Kode ke ponsel atau kotak masukmu, atau kata sandimu, setelah kamu mengaturnya.</string>
     <string name="nm_cloud_mode_code">Dengan kode</string>
     <string name="nm_cloud_mode_password">Dengan kata sandi</string>
     <string name="nm_cloud_password">Kata sandi</string>
     <string name="nm_cloud_forgot_password">Lupa kata sandi? Masuk dengan kode</string>
-    <string name="nm_cloud_identifier">Nomor ponsel Tiongkok daratan atau e-mail</string>
+    <string name="nm_cloud_identifier">Nomor ponsel atau e-mail</string>
     <string name="nm_cloud_identifier_hint">kamu@example.com</string>
     <string name="nm_cloud_code">Kode</string>
     <string name="nm_cloud_send_code">Kirim kode</string>

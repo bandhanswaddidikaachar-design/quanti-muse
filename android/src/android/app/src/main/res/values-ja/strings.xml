@@ -350,8 +350,8 @@
     <string name="common_close">閉じる</string>
     <string name="common_skip">スキップ</string>
     <string name="common_next">次へ</string>
-    <string name="onboarding_welcome_title">nanoMuse へようこそ</string>
-    <string name="onboarding_welcome_subtitle">ターミナル、ブラウザ、ネイティブデバイスへのアクセスを備えた nanoMuse Agent。</string>
+    <string name="onboarding_welcome_title">Quanti へようこそ</string>
+    <string name="onboarding_welcome_subtitle">ターミナル、ブラウザ、ネイティブデバイスへのアクセスを備えた Quanti Agent。</string>
     <string name="onboarding_get_started">はじめる</string>
     <string name="onboarding_provider_title">プロバイダーを追加</string>
     <string name="onboarding_provider_subtitle">少なくとも 1 つのプロバイダーの API キーを入力して開始します。</string>

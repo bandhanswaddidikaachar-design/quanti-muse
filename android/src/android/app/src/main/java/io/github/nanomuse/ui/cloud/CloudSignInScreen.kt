@@ -74,6 +74,9 @@ const val ROUTE_CLOUD_ACCOUNT = "nanomuse/cloud/account"
 
 private const val CLOUD_DOC_URL = "https://github.com/nano-muse/nanoMuse/blob/main/docs/cloud.md"
 
+/** QuantID OIDC entry (302 → id.quantmail.in, PKCE S256); the live-verified web flow, opened in the browser. */
+const val QUANTID_LOGIN_URL = "https://ai.quantrinity.in/api/auth/quantid/login"
+
 /**
  * Sign in to nanoMuse Cloud: a mainland phone number (the code comes by SMS) or an e-mail
  * address, then the code it receives — or the account's password. The code box is marked as a
@@ -238,6 +241,18 @@ fun CloudSignInScreen(
                 )
             }
             Spacer(Modifier.height(24.dp))
+
+            // QuantID first: the primary sign-in opens the real OIDC flow in the browser.
+            // The code/password form below stays for self-hosted relays.
+            Button(
+                onClick = { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(QUANTID_LOGIN_URL))) } },
+                shape = RoundedCornerShape(50),
+                colors = ButtonDefaults.buttonColors(containerColor = MuseTones.action, contentColor = Color.White),
+                modifier = Modifier.fillMaxWidth().height(50.dp),
+            ) {
+                Text(stringResource(R.string.nm_welcome_email), fontSize = 16.sp, fontWeight = FontWeight.Medium)
+            }
+            Spacer(Modifier.height(16.dp))
 
             // Two ways in: a code to the address, or the password set under Account.
             Row(

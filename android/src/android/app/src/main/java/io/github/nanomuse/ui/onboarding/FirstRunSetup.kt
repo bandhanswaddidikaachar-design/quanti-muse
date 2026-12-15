@@ -228,7 +228,16 @@ fun FirstRunSetupScreen(
             ) { current ->
                 when (current) {
                     FirstRunSetup.Stage.WELCOME -> WelcomePage(
-                        onSignIn = onSignIn,
+                        // QuantID is the primary sign-in: open the real OIDC flow in the browser
+                        // (302 -> id.quantmail.in, PKCE S256) instead of the in-app code screen.
+                        // The onSignIn callback stays in the API for the legacy relay sign-in.
+                        onSignIn = {
+                            runCatching {
+                                context.startActivity(
+                                    Intent(Intent.ACTION_VIEW, Uri.parse(io.github.nanomuse.ui.cloud.QUANTID_LOGIN_URL)),
+                                )
+                            }
+                        },
                         onOwnKey = { FirstRunSetup.markSourceChosen(context); sourceChosen = true; onAddProvider() },
                     )
                     FirstRunSetup.Stage.PASSWORD -> PasswordPage(

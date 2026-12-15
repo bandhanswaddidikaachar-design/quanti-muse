@@ -350,8 +350,8 @@
     <string name="common_close">Tutup</string>
     <string name="common_skip">Langkau</string>
     <string name="common_next">Seterusnya</string>
-    <string name="onboarding_welcome_title">Selamat datang ke nanoMuse</string>
-    <string name="onboarding_welcome_subtitle">Ejen nanoMuse anda dengan terminal, pelayar, dan capaian terus kepada peranti.</string>
+    <string name="onboarding_welcome_title">Selamat datang ke Quanti</string>
+    <string name="onboarding_welcome_subtitle">Ejen Quanti anda dengan terminal, pelayar, dan capaian terus kepada peranti.</string>
     <string name="onboarding_get_started">Mulakan</string>
     <string name="onboarding_provider_title">Tambah Pembekal</string>
     <string name="onboarding_provider_subtitle">Masukkan kunci API bagi sekurang-kurangnya satu pembekal untuk bermula.</string>

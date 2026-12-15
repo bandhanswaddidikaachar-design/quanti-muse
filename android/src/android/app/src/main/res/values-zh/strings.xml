@@ -350,7 +350,7 @@
     <string name="common_close">关闭</string>
     <string name="common_skip">跳过</string>
     <string name="common_next">下一步</string>
-    <string name="onboarding_welcome_title">欢迎使用 nanoMuse</string>
+    <string name="onboarding_welcome_title">欢迎使用 Quanti</string>
     <string name="onboarding_welcome_subtitle">有自己的终端和浏览器、能用这台手机的 AI 助理。</string>
     <string name="onboarding_get_started">开始使用</string>
     <string name="onboarding_provider_title">添加服务商</string>

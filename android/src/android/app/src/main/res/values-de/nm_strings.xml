@@ -391,7 +391,7 @@
     <string name="nm_a11y_own_clip_preview">Vorschau deines Clips</string>
 
     <!-- First run (Muse-style welcome; the steps are OpenMinis' provider and model screens) -->
-    <string name="nm_setup_title">Willkommen bei nanoMuse</string>
+    <string name="nm_setup_title">Willkommen bei Quanti</string>
     <string name="nm_setup_step_models">Modelle wählen</string>
     <string name="nm_setup_step_models_sub">Die Modelle deines Anbieters werden für dich aufgelistet; wähle bis zu drei</string>
     <string name="nm_setup_step_start">Lerne %1$s kennen</string>
@@ -681,11 +681,11 @@
 
     <!-- nanoMuse: the first-run pages -->
     <string name="nm_welcome_tagline">Ein quelloffener persönlicher Agent für jedes Gerät, das dir gehört.</string>
-    <string name="nm_welcome_email">Anmelden (kostenlos)</string>
+    <string name="nm_welcome_email">Mit QuantID anmelden</string>
     <string name="nm_welcome_fine_print">Ein Konto hält deine Geräte zusammen und trägt die kostenlose Modellnutzung; nichts wird berechnet. Dein eigener API-Schlüssel kann gleich danach dazu.</string>
     <string name="nm_setup_source_title">Welches Modell antwortet?</string>
     <string name="nm_setup_source_sub">Dein Konto bringt schon eins mit. Du kannst zusätzlich deinen eigenen API-Schlüssel hinzufügen und jederzeit wechseln.</string>
-    <string name="nm_setup_source_cloud">Das Modell von nanoMuse Cloud verwenden</string>
+    <string name="nm_setup_source_cloud">Das Modell von Quanti verwenden</string>
     <string name="nm_setup_source_cloud_sub">DeepSeek für den Chat und Qwen für die Hände, mit einem kostenlosen Guthaben pro Konto, bezahlt vom Entwickler. Nichts einzurichten.</string>
     <string name="nm_setup_source_own_sub">OpenAI, Anthropic, DeepSeek, Bailian und andere OpenAI-kompatible Endpunkte. Der Schlüssel bleibt auf diesem Telefon.</string>
     <string name="nm_setup_source_fine_print">Die beiden konkurrieren nicht: Das Cloud-Modell bleibt verfügbar, und jede Modellgruppe wählt ihr eigenes.</string>
@@ -698,21 +698,21 @@
     <string name="nm_welcome_feat_hands">Hände: Er nutzt dein Telefon</string>
     <string name="nm_welcome_feat_hands_sub">Bucht den Zug, bestellt das Essen, schlägt etwas in einer App nach; du schaust zu und kannst ihn jederzeit stoppen</string>
     <string name="nm_welcome_feat_reach">Reichweite: deine Computer, von hier aus</string>
-    <string name="nm_welcome_feat_reach_sub">Installiere nanoMuse Desktop auf einem Mac, Windows- oder Linux-Rechner, melde dich mit demselben Konto an und gib ihm Arbeit vom Telefon aus</string>
-    <string name="nm_welcome_notice">nanoMuse ist ein gemeinnütziges quelloffenes Community-Projekt: kostenlos, für immer. Das Modell kommt mit einem kostenlosen Guthaben, bezahlt vom Entwickler; danach dein eigener Schlüssel. Nichts wird verkauft; was das Relay behält, steht in der Datenschutzerklärung, und Einstellungen → Datenkontrolle gehört dir.</string>
+    <string name="nm_welcome_feat_reach_sub">Installiere Quanti Desktop auf einem Mac, Windows- oder Linux-Rechner, melde dich mit demselben Konto an und gib ihm Arbeit vom Telefon aus</string>
+    <string name="nm_welcome_notice">Quanti ist ein gemeinnütziges quelloffenes Community-Projekt: kostenlos, für immer. Das Modell kommt mit einem kostenlosen Guthaben, bezahlt vom Entwickler; danach dein eigener Schlüssel. Nichts wird verkauft; was das Relay behält, steht in der Datenschutzerklärung, und Einstellungen → Datenkontrolle gehört dir.</string>
     <string name="nm_welcome_hands_title">Lass ihn dein Telefon nutzen</string>
     <string name="nm_welcome_hands_sub">Mit zwei Berechtigungen kann er Apps öffnen, für dich tippen und eingeben. Eine Kapsel mit jedem Schritt und einem Stopp-Knopf bleibt auf dem Bildschirm; Logins, Passwörter und Codes bleiben immer bei dir.</string>
     <string name="nm_welcome_hands_turn_on">Einschalten</string>
     <string name="nm_welcome_skip">Vorerst überspringen</string>
     <string name="nm_welcome_hands_fine_print">Alles andere funktioniert auch ohne. Sie stehen unter Einstellungen → Hände, wann immer du sie willst.</string>
     <string name="nm_welcome_meet_fine_print">Vor allem, was er nicht rückgängig machen kann (Löschen, Senden, Bezahlen) hält er an und fragt dich zuerst.</string>
-    <string name="nm_cloud_signin_title">Mit nanoMuse Cloud beginnen</string>
+    <string name="nm_cloud_signin_title">Mit QuantID beginnen</string>
     <string name="nm_cloud_signin_subtitle">Ein Code an dein Telefon oder Postfach, oder dein Passwort, sobald du eins festgelegt hast.</string>
     <string name="nm_cloud_mode_code">Mit einem Code</string>
     <string name="nm_cloud_mode_password">Mit einem Passwort</string>
     <string name="nm_cloud_password">Passwort</string>
     <string name="nm_cloud_forgot_password">Passwort vergessen? Mit einem Code anmelden</string>
-    <string name="nm_cloud_identifier">Telefonnummer aus Festlandchina oder E-Mail</string>
+    <string name="nm_cloud_identifier">Telefonnummer oder E-Mail</string>
     <string name="nm_cloud_identifier_hint">du@example.com</string>
     <string name="nm_cloud_code">Code</string>
     <string name="nm_cloud_send_code">Code senden</string>

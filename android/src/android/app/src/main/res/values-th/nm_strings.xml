@@ -388,7 +388,7 @@
     <string name="nm_a11y_own_clip_preview">ตัวอย่างคลิปของคุณ</string>
 
     <!-- First run (Muse-style welcome; the steps are OpenMinis' provider and model screens) -->
-    <string name="nm_setup_title">ยินดีต้อนรับสู่ nanoMuse</string>
+    <string name="nm_setup_title">ยินดีต้อนรับสู่ Quanti</string>
     <string name="nm_setup_step_models">เลือกโมเดล</string>
     <string name="nm_setup_step_models_sub">โมเดลที่ผู้ให้บริการของคุณมีจะแสดงเป็นรายการให้ เลือกได้สูงสุดสามตัว</string>
     <string name="nm_setup_step_start">พบกับ %1$s</string>
@@ -678,11 +678,11 @@
 
     <!-- nanoMuse: the first-run pages -->
     <string name="nm_welcome_tagline">เอเจนต์ส่วนตัวแบบโอเพนซอร์สสำหรับทุกอุปกรณ์ที่คุณมี</string>
-    <string name="nm_welcome_email">ลงชื่อเข้าใช้ (ฟรี)</string>
+    <string name="nm_welcome_email">ลงชื่อเข้าใช้ด้วย QuantID</string>
     <string name="nm_welcome_fine_print">บัญชีเดียวเชื่อมอุปกรณ์ของคุณไว้ด้วยกันและมาพร้อมการใช้โมเดลฟรี ไม่มีค่าใช้จ่าย เพิ่มคีย์ API ของคุณเองได้ทันทีหลังจากนี้</string>
     <string name="nm_setup_source_title">ให้โมเดลไหนตอบ</string>
     <string name="nm_setup_source_sub">บัญชีของคุณมีโมเดลมาให้แล้วหนึ่งตัว คุณเพิ่มคีย์ API ของตัวเองได้ด้วยและสลับได้ทุกเมื่อ</string>
-    <string name="nm_setup_source_cloud">ใช้โมเดลของ nanoMuse Cloud</string>
+    <string name="nm_setup_source_cloud">ใช้โมเดลของ Quanti</string>
     <string name="nm_setup_source_cloud_sub">DeepSeek สำหรับแชทและ Qwen สำหรับมือ พร้อมโควตาฟรีต่อบัญชีที่ผู้พัฒนาออกค่าใช้จ่ายให้ ไม่ต้องตั้งค่าอะไร</string>
     <string name="nm_setup_source_own_sub">OpenAI, Anthropic, DeepSeek, Bailian และ endpoint อื่นที่เข้ากันได้กับ OpenAI คีย์อยู่บนโทรศัพท์เครื่องนี้</string>
     <string name="nm_setup_source_fine_print">ทั้งสองไม่ขัดกัน: โมเดล Cloud ยังใช้ได้อยู่ และกลุ่มโมเดลแต่ละกลุ่มเลือกของตัวเอง</string>
@@ -695,21 +695,21 @@
     <string name="nm_welcome_feat_hands">มือ: มันใช้โทรศัพท์ของคุณ</string>
     <string name="nm_welcome_feat_hands_sub">จองรถไฟ สั่งอาหาร ค้นหาบางอย่างในแอป คุณดูอยู่ และหยุดได้ทุกเมื่อ</string>
     <string name="nm_welcome_feat_reach">สั่งงานคอมพิวเตอร์ของคุณจากที่นี่</string>
-    <string name="nm_welcome_feat_reach_sub">ติดตั้ง nanoMuse Desktop บนเครื่อง Mac, Windows หรือ Linux ลงชื่อเข้าใช้ด้วยบัญชีเดียวกัน แล้วมอบงานให้จากโทรศัพท์</string>
-    <string name="nm_welcome_notice">nanoMuse เป็นโครงการชุมชนโอเพนซอร์สที่ไม่แสวงหากำไร ฟรีตลอดไป โมเดลมาพร้อมโควตาฟรีที่ผู้พัฒนาออกค่าใช้จ่ายให้ หลังจากนั้นใช้คีย์ของคุณเอง ไม่มีการขายอะไร สิ่งที่รีเลย์เก็บไว้ระบุในนโยบายความเป็นส่วนตัว และ การตั้งค่า → การควบคุมข้อมูล เป็นของคุณ</string>
+    <string name="nm_welcome_feat_reach_sub">ติดตั้ง Quanti Desktop บนเครื่อง Mac, Windows หรือ Linux ลงชื่อเข้าใช้ด้วยบัญชีเดียวกัน แล้วมอบงานให้จากโทรศัพท์</string>
+    <string name="nm_welcome_notice">Quanti เป็นโครงการชุมชนโอเพนซอร์สที่ไม่แสวงหากำไร ฟรีตลอดไป โมเดลมาพร้อมโควตาฟรีที่ผู้พัฒนาออกค่าใช้จ่ายให้ หลังจากนั้นใช้คีย์ของคุณเอง ไม่มีการขายอะไร สิ่งที่รีเลย์เก็บไว้ระบุในนโยบายความเป็นส่วนตัว และ การตั้งค่า → การควบคุมข้อมูล เป็นของคุณ</string>
     <string name="nm_welcome_hands_title">ให้มันใช้โทรศัพท์ของคุณ</string>
     <string name="nm_welcome_hands_sub">ด้วยสิทธิ์สองอย่าง มันจะเปิดแอป แตะ และพิมพ์แทนคุณได้ แคปซูลที่แสดงแต่ละขั้นตอนพร้อมปุ่มหยุดจะอยู่บนหน้าจอ การล็อกอิน รหัสผ่าน และรหัสยืนยันเป็นของคุณเสมอ</string>
     <string name="nm_welcome_hands_turn_on">เปิด</string>
     <string name="nm_welcome_skip">ข้ามไปก่อน</string>
     <string name="nm_welcome_hands_fine_print">อย่างอื่นทั้งหมดทำงานได้โดยไม่ต้องใช้สิทธิ์เหล่านี้ อยู่ใต้ การตั้งค่า → มือ เมื่อคุณต้องการ</string>
     <string name="nm_welcome_meet_fine_print">ก่อนทำสิ่งที่ย้อนกลับไม่ได้ (ลบ ส่ง ชำระเงิน) มันจะหยุดและถามคุณก่อน</string>
-    <string name="nm_cloud_signin_title">เริ่มต้นกับ nanoMuse Cloud</string>
+    <string name="nm_cloud_signin_title">เริ่มต้นกับ QuantID</string>
     <string name="nm_cloud_signin_subtitle">รหัสส่งไปที่โทรศัพท์หรืออีเมลของคุณ หรือใช้รหัสผ่าน เมื่อคุณตั้งไว้แล้ว</string>
     <string name="nm_cloud_mode_code">ด้วยรหัส</string>
     <string name="nm_cloud_mode_password">ด้วยรหัสผ่าน</string>
     <string name="nm_cloud_password">รหัสผ่าน</string>
     <string name="nm_cloud_forgot_password">ลืมรหัสผ่าน ลงชื่อเข้าใช้ด้วยรหัสแทน</string>
-    <string name="nm_cloud_identifier">หมายเลขโทรศัพท์จีนแผ่นดินใหญ่หรืออีเมล</string>
+    <string name="nm_cloud_identifier">หมายเลขโทรศัพท์หรืออีเมล</string>
     <string name="nm_cloud_identifier_hint">you@example.com</string>
     <string name="nm_cloud_code">รหัส</string>
     <string name="nm_cloud_send_code">ส่งรหัส</string>

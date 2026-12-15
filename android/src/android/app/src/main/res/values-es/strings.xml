@@ -350,8 +350,8 @@
     <string name="common_close">Cerrar</string>
     <string name="common_skip">Omitir</string>
     <string name="common_next">Siguiente</string>
-    <string name="onboarding_welcome_title">Te damos la bienvenida a nanoMuse</string>
-    <string name="onboarding_welcome_subtitle">Tu nanoMuse Agent con terminal, navegador y acceso nativo al dispositivo.</string>
+    <string name="onboarding_welcome_title">Te damos la bienvenida a Quanti</string>
+    <string name="onboarding_welcome_subtitle">Tu Quanti Agent con terminal, navegador y acceso nativo al dispositivo.</string>
     <string name="onboarding_get_started">Comenzar</string>
     <string name="onboarding_provider_title">Agregar un proveedor</string>
     <string name="onboarding_provider_subtitle">Ingresa una API key de al menos un proveedor para comenzar.</string>

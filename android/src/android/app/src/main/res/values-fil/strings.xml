@@ -350,8 +350,8 @@
     <string name="common_close">Isara</string>
     <string name="common_skip">Laktawan</string>
     <string name="common_next">Susunod</string>
-    <string name="onboarding_welcome_title">Maligayang pagdating sa nanoMuse</string>
-    <string name="onboarding_welcome_subtitle">Ang iyong nanoMuse Agent na may terminal, browser, at direktang access sa device.</string>
+    <string name="onboarding_welcome_title">Maligayang pagdating sa Quanti</string>
+    <string name="onboarding_welcome_subtitle">Ang iyong Quanti Agent na may terminal, browser, at direktang access sa device.</string>
     <string name="onboarding_get_started">Magsimula</string>
     <string name="onboarding_provider_title">Magdagdag ng Provider</string>
     <string name="onboarding_provider_subtitle">Maglagay ng API key para sa kahit isang provider para makapagsimula.</string>

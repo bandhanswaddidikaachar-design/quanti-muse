@@ -381,7 +381,7 @@
     <string name="nm_a11y_own_clip_preview">你的视频预览</string>
 
     <!-- 首次运行 -->
-    <string name="nm_setup_title">欢迎使用 nanoMuse</string>
+    <string name="nm_setup_title">欢迎使用 Quanti</string>
     <string name="nm_setup_step_models">选择模型</string>
     <string name="nm_setup_step_models_sub">自动列出服务商提供的模型，最多选三个</string>
     <string name="nm_setup_step_start">认识 %1$s</string>
@@ -663,11 +663,11 @@
     <string name="nm_setup_own_key">我有自己的 API key</string>
     <!-- nanoMuse: the first-run pages -->
     <string name="nm_welcome_tagline">一个开源的个人智能体，装在你的每一台设备上。</string>
-    <string name="nm_welcome_email">登录，免费开始</string>
+    <string name="nm_welcome_email">使用 QuantID 登录</string>
     <string name="nm_welcome_fine_print">一个账号连起你的几台设备，也承载免费的模型额度；不收费。登录之后随时可以改用自己的 API key。</string>
     <string name="nm_setup_source_title">让哪个模型来回答？</string>
     <string name="nm_setup_source_sub">你的账号已经自带了一个。也可以加上自己的 API key，随时切换。</string>
-    <string name="nm_setup_source_cloud">用 nanoMuse Cloud 的模型</string>
+    <string name="nm_setup_source_cloud">用 Quanti 的模型</string>
     <string name="nm_setup_source_cloud_sub">对话用 DeepSeek，动手用 Qwen；每个账号都有一份由开发者承担的免费额度，不用配置。</string>
     <string name="nm_setup_source_own_sub">OpenAI、Anthropic、DeepSeek、百炼等兼容 OpenAI 接口的服务。key 只留在这台手机上。</string>
     <string name="nm_setup_source_fine_print">两种方式不冲突：Cloud 模型始终可用，每个模型组各选各的。</string>
@@ -680,21 +680,21 @@
     <string name="nm_welcome_feat_hands">Hands：替你操作手机</string>
     <string name="nm_welcome_feat_hands_sub">订车票、点外卖、在应用里查东西；你全程看着，随时可以停</string>
     <string name="nm_welcome_feat_reach">Reach：从手机使用你的电脑</string>
-    <string name="nm_welcome_feat_reach_sub">在 Mac、Windows 或 Linux 电脑上装好 nanoMuse 桌面版，用同一个账号登录，就能在手机上派活给它</string>
-    <string name="nm_welcome_notice">nanoMuse 是非营利的开源社区项目，永久免费。模型自带一份由开发者承担的免费额度，用完换自己的 key。数据不会出售；服务器保存什么写在隐私政策里，「设置 → 数据控制」由你决定。</string>
+    <string name="nm_welcome_feat_reach_sub">在 Mac、Windows 或 Linux 电脑上装好 Quanti 桌面版，用同一个账号登录，就能在手机上派活给它</string>
+    <string name="nm_welcome_notice">Quanti 是非营利的开源社区项目，永久免费。模型自带一份由开发者承担的免费额度，用完换自己的 key。数据不会出售；服务器保存什么写在隐私政策里，「设置 → 数据控制」由你决定。</string>
     <string name="nm_welcome_hands_title">让它替你操作手机</string>
     <string name="nm_welcome_hands_sub">开启两项权限后，它就能替你打开应用、点按和输入。屏幕上始终有显示当前步骤和「停止」的胶囊；登录、密码和验证码永远由你自己来。</string>
     <string name="nm_welcome_hands_turn_on">去开启</string>
     <string name="nm_welcome_skip">暂时跳过</string>
     <string name="nm_welcome_hands_fine_print">不开也不影响其他功能。之后随时可以在「设置 → Hands」里开启。</string>
     <string name="nm_welcome_meet_fine_print">凡是无法撤回的事（删除、发送、付款）它都会先停下来问你。</string>
-    <string name="nm_cloud_signin_title">用 nanoMuse Cloud 开始</string>
+    <string name="nm_cloud_signin_title">用 QuantID 开始</string>
     <string name="nm_cloud_signin_subtitle">手机号或邮箱收一个验证码；设过密码的话也可以直接用密码。</string>
     <string name="nm_cloud_mode_code">验证码登录</string>
     <string name="nm_cloud_mode_password">密码登录</string>
     <string name="nm_cloud_password">密码</string>
     <string name="nm_cloud_forgot_password">忘了密码？用验证码登录</string>
-    <string name="nm_cloud_identifier">中国大陆手机号或邮箱</string>
+    <string name="nm_cloud_identifier">手机号或邮箱</string>
     <string name="nm_cloud_identifier_hint">you@example.com</string>
     <string name="nm_cloud_code">验证码</string>
     <string name="nm_cloud_send_code">发送验证码</string>

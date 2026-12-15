@@ -351,8 +351,8 @@
     <string name="common_close">Închide</string>
     <string name="common_skip">Omite</string>
     <string name="common_next">Înainte</string>
-    <string name="onboarding_welcome_title">Bine ai venit în nanoMuse</string>
-    <string name="onboarding_welcome_subtitle">Agentul tău nanoMuse, cu terminal, browser și acces direct la dispozitiv.</string>
+    <string name="onboarding_welcome_title">Bine ai venit în Quanti</string>
+    <string name="onboarding_welcome_subtitle">Agentul tău Quanti, cu terminal, browser și acces direct la dispozitiv.</string>
     <string name="onboarding_get_started">Începe</string>
     <string name="onboarding_provider_title">Adaugă un furnizor</string>
     <string name="onboarding_provider_subtitle">Pentru a începe, introdu cheia API a cel puțin unui furnizor.</string>
