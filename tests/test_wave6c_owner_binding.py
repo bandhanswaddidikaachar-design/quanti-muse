@@ -111,3 +111,12 @@ def test_token_exchange_rejects_wrong_token(quanti_client: TestClient) -> None:
     resp = quanti_client.post("/api/auth/token", json={"token": "wrong-token"})
     assert resp.status_code == 401
     assert "quanti_session=" not in resp.headers.get("set-cookie", "")
+
+
+def test_ws_accepts_session_cookie(quanti_client: TestClient) -> None:
+    resp = quanti_client.post("/api/auth/token", json={"token": TOKEN})
+    assert resp.status_code == 200
+    # The HttpOnly cookie alone must open the live-events socket (no auth frame).
+    with quanti_client.websocket_connect("/ws") as ws:
+        hello = ws.receive_json()
+        assert hello.get("kind") == "hello"

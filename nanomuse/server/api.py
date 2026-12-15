@@ -2795,7 +2795,15 @@ def create_app(settings: Settings, service: MuseService | None = None) -> FastAP
             await ws.close(code=4401, reason="legacy_token")
             return
         await ws.accept()
-        if svc.token and not await _ws_first_frame_auth(ws, svc.token):
+        # Two ways in: the signed session cookie the browser got from
+        # /api/auth/token or the QuantID callback (HttpOnly, SameSite=Lax, so a
+        # cross-site page's socket never carries it), or the first-frame bearer
+        # token older clients and CLIs send.
+        cookie_ok = False
+        if svc.token:
+            cookie_owner = _session_cookie_owner(ws.cookies.get(QUANTI_SESSION_COOKIE))
+            cookie_ok = cookie_owner is not None and cookie_owner == _derived_owner_id()
+        if svc.token and not cookie_ok and not await _ws_first_frame_auth(ws, svc.token):
             await ws.close(code=4401)
             return
         queue = svc.bus.subscribe()

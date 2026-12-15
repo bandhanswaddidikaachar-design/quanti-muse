@@ -642,19 +642,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     });
     wsRef.current = ws;
     void (async () => {
-      // Ask the open /api/health first: a runtime that needs a token and has none stored
-      // can go straight to the token gate, instead of a guaranteed 401 from /api/state
-      // showing up in the browser console on every load.
-      let health: { auth?: boolean } | null = null;
-      try {
-        health = await api.health();
-      } catch {
-        /* health itself failed: let /api/state below report the truth */
-      }
-      if (health?.auth === true && !getToken()) {
-        dispatch({ type: "authError" });
-        return;
-      }
+      // A runtime may accept a bearer token, the HttpOnly session cookie from
+      // /api/auth/token or the QuantID callback, or both — so a missing
+      // in-memory token says nothing. Ask the state; a 401 lands on the gate.
       try {
         const snapshot = await api.state();
         dispatch({ type: "hello", state: snapshot });
