@@ -68,6 +68,7 @@ import asyncio
 import base64
 import contextlib
 import hashlib
+import hmac
 import html
 import mimetypes
 import os
@@ -77,7 +78,7 @@ import uuid
 from collections.abc import AsyncIterator, Awaitable, Callable
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal
-from urllib.parse import quote, urlencode
+from urllib.parse import urlencode
 
 import httpx
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, WebSocket, WebSocketDisconnect
@@ -663,6 +664,271 @@ class AskDeviceBody(BaseModel):
     text: str = Field(default="", max_length=20_000)
 
 
+# ----------------------------------------------------------------------------- Quanti routes
+# Wave 1B clean-room subsystems: QuantVoice, the Hermes memory bridge, the OpenClaw
+# notification router, coding-agent discovery and the license replacement roadmap. Each
+# clean-room module is permissively licensed (MIT / Apache-2.0) and lives outside the
+# GPL-3.0 runtime imports except for this wiring.
+class QuantiVoiceSessionBody(BaseModel):
+    owner_id: str | None = Field(default=None, min_length=1, max_length=200)
+    voice_id: str = Field(default="preset:nova", min_length=1, max_length=120)
+    asr_engine: str | None = None
+    tts_engine: str | None = None
+    retain_mic_audio: bool = False
+
+
+class QuantiVoiceTurnBody(BaseModel):
+    session_id: str = Field(min_length=1, max_length=120)
+    text: str = Field(min_length=1, max_length=8_000)
+
+
+class QuantiVoiceInterruptBody(BaseModel):
+    session_id: str = Field(min_length=1, max_length=120)
+
+
+class QuantiHermesRememberBody(BaseModel):
+    owner_id: str | None = Field(default=None, min_length=1, max_length=200)
+    content: str = Field(min_length=1, max_length=20_000)
+    category: str = Field(default="fact", max_length=60)
+    topic_key: str | None = Field(default=None, max_length=120)
+    importance: float = Field(default=0.6, ge=0.0, le=1.0)
+
+
+class QuantiOpenClawEmitBody(BaseModel):
+    owner_id: str | None = Field(default=None, min_length=1, max_length=200)
+    tier: str = Field(min_length=1, max_length=40)
+    title: str = Field(min_length=1, max_length=200)
+    summary: str = Field(default="", max_length=20_000)
+    flush: bool = False
+
+
+# The Phase-2 license replacement matrix, mirrored from LICENSE_REPLACEMENT_ROADMAP.md so
+# the app can show it without reading the repository at runtime.
+QUANTI_LICENSE_ROADMAP: tuple[dict[str, Any], ...] = (
+    {
+        "subsystem": "Python Runtime",
+        "paths": ["nanomuse/"],
+        "phase1_license": "GPL-3.0-or-later",
+        "target_license": "Apache-2.0",
+        "status": "in-progress",
+        "clean_room_modules": [
+            "nanomuse/hermes_adapter.py (MIT)",
+            "nanomuse/openclaw_adapter.py (MIT)",
+            "nanomuse/quant_voice.py (Apache-2.0)",
+        ],
+    },
+    {
+        "subsystem": "Web Frontend",
+        "paths": ["web/", "nanomuse/server/static/"],
+        "phase1_license": "GPL-3.0-or-later",
+        "target_license": "MIT",
+        "status": "planned",
+        "clean_room_modules": [],
+    },
+    {
+        "subsystem": "Cloud Relay",
+        "paths": ["cloud/"],
+        "phase1_license": "GPL-3.0-or-later",
+        "target_license": "Apache-2.0",
+        "status": "planned",
+        "clean_room_modules": [],
+    },
+    {
+        "subsystem": "Mobile Client",
+        "paths": ["android/"],
+        "phase1_license": "GPL-3.0-or-later",
+        "target_license": "Apache-2.0",
+        "status": "planned",
+        "clean_room_modules": [],
+    },
+    {
+        "subsystem": "Desktop Harness",
+        "paths": ["harness/"],
+        "phase1_license": "GPL-3.0-or-later",
+        "target_license": "MIT",
+        "status": "planned",
+        "clean_room_modules": [],
+    },
+)
+
+
+def _quanti_http_error(exc: Exception) -> HTTPException:
+    """Map a clean-room module error to an HTTP status without leaking a stack trace."""
+    if isinstance(exc, KeyError):
+        detail = exc.args[0] if exc.args else str(exc)
+        return HTTPException(status_code=404, detail=str(detail))
+    if isinstance(exc, PermissionError):
+        return HTTPException(status_code=403, detail=str(exc))
+    return HTTPException(status_code=400, detail=str(exc))
+
+
+def _derived_owner_id() -> str:
+    """Server-side owner identity for this single-instance deployment.
+
+    Module-level (Wave 6C): the ``/api/quanti/*`` routes are installed by the
+    module-level ``_install_quanti_routes`` — helpers defined as closures inside
+    ``create_app`` are unreachable there (NameError -> 500). Identity is derived
+    ONLY from server configuration, never from client-supplied owner values.
+    """
+    return os.environ.get("QUANTI_OWNER_ID", "local-owner").strip() or "local-owner"
+
+
+def _assert_owner_matches(request_owner_value: str | None) -> str:
+    owner = _derived_owner_id()
+    if request_owner_value is not None and request_owner_value != owner:
+        raise HTTPException(status_code=403, detail="owner mismatch")
+    return owner
+
+
+def _install_quanti_routes(app: FastAPI, svc: MuseService, dep: list[Any]) -> None:
+    """Mount the authenticated ``/api/quanti/*`` routes.
+
+    Called before the SPA catch-all is registered, so these paths always win over the
+    static fallback. Each app gets its own bridge/router/manager instances (no shared
+    tenant state between app instances) and they are also exposed on ``app.state``.
+    """
+    from nanomuse.hermes_adapter import HermesMemoryBridge
+    from nanomuse.openclaw_adapter import OpenClawRouter
+    from nanomuse.quant_voice import QuantVoiceManager
+
+    hermes = HermesMemoryBridge()
+    openclaw = OpenClawRouter()
+    voice = QuantVoiceManager()
+    app.state.quanti_hermes = hermes
+    app.state.quanti_openclaw = openclaw
+    app.state.quanti_voice = voice
+
+    @app.post("/api/quanti/voice/session", dependencies=dep)
+    async def quanti_voice_session(body: QuantiVoiceSessionBody) -> dict[str, Any]:
+        owner = _assert_owner_matches(body.owner_id)
+        try:
+            return voice.start_session(
+                owner,
+                body.voice_id,
+                asr_engine=body.asr_engine,
+                tts_engine=body.tts_engine,
+                retain_mic_audio=False,
+            )
+        except (ValueError, PermissionError) as exc:
+            raise _quanti_http_error(exc) from exc
+
+    @app.post("/api/quanti/voice/turn", dependencies=dep)
+    async def quanti_voice_turn(body: QuantiVoiceTurnBody) -> dict[str, Any]:
+        owner = _derived_owner_id()
+        existing = voice.get_session(body.session_id)
+        if existing is None or existing.get("owner_id") != owner:
+            raise HTTPException(status_code=404, detail="no such voice session")
+        recalled = hermes.recall(owner, body.text, limit=4)
+        context = [str(row.get("content") or "") for row in recalled]
+        try:
+            turn = voice.submit_turn(body.session_id, body.text, expected_owner=owner, context=context)
+        except (ValueError, PermissionError) as exc:
+            raise _quanti_http_error(exc) from exc
+        try:
+            hermes.remember(owner, body.text, category="conversation", importance=0.35)
+        except ValueError:
+            pass
+        turn["context"] = [
+            {"content": row.get("content"), "score": row.get("score")} for row in recalled
+        ]
+        turn["interruptible"] = True
+        return turn
+
+    @app.post("/api/quanti/voice/interrupt", dependencies=dep)
+    async def quanti_voice_interrupt(body: QuantiVoiceInterruptBody) -> dict[str, Any]:
+        try:
+            return voice.interrupt_session(body.session_id, expected_owner=_derived_owner_id())
+        except (KeyError, PermissionError) as exc:
+            raise _quanti_http_error(exc) from exc
+
+    @app.post("/api/quanti/hermes/remember", dependencies=dep)
+    async def quanti_hermes_remember(body: QuantiHermesRememberBody) -> dict[str, Any]:
+        try:
+            return hermes.remember(
+                _assert_owner_matches(body.owner_id),
+                body.content,
+                category=body.category,
+                topic_key=body.topic_key,
+                importance=body.importance,
+            )
+        except ValueError as exc:
+            raise _quanti_http_error(exc) from exc
+
+    @app.get("/api/quanti/hermes/recall", dependencies=dep)
+    async def quanti_hermes_recall(
+        owner_id: str | None = Query(default=None, min_length=1, max_length=200),
+        q: str = Query(min_length=1, max_length=2_000),
+        limit: int = Query(default=8, ge=1, le=50),
+    ) -> dict[str, Any]:
+        owner = _assert_owner_matches(owner_id)
+        try:
+            results = hermes.recall(owner, q, limit=limit)
+        except ValueError as exc:
+            raise _quanti_http_error(exc) from exc
+        return {
+            "owner_id": owner,
+            "query": q,
+            "count": len(results),
+            "results": results,
+        }
+
+    @app.get("/api/quanti/openclaw/status", dependencies=dep)
+    async def quanti_openclaw_status() -> dict[str, Any]:
+        owner = _derived_owner_id()
+        stats = openclaw.status()
+        # Scope to the derived owner only: never enumerate other owners (counts
+        # leak tenant identifiers/activity even without content access).
+        owners = stats.get("owners")
+        if isinstance(owners, dict):
+            stats = {**stats, "owners": {k: v for k, v in owners.items() if k == owner}}
+        return {"owner_id": owner, "stats": stats}
+
+    @app.post("/api/quanti/openclaw/emit", dependencies=dep)
+    async def quanti_openclaw_emit(body: QuantiOpenClawEmitBody) -> dict[str, Any]:
+        try:
+            owner = _assert_owner_matches(body.owner_id)
+            result = openclaw.emit(owner, body.tier, body.title, body.summary)
+            if body.flush and str(result.get("tier")) == "DIGEST":
+                result["flush"] = openclaw.flush_digest(owner)
+            return result
+        except (ValueError, PermissionError) as exc:
+            raise _quanti_http_error(exc) from exc
+
+    @app.get("/api/quanti/coding/agents", dependencies=dep)
+    async def quanti_coding_agents() -> dict[str, Any]:
+        try:
+            from nanomuse.coding import agents as coding_agents
+
+            agents = [info.to_dict() for info in coding_agents.detect(with_versions=False)]
+            known = sorted(coding_agents.AGENTS)
+        except Exception as exc:  # noqa: BLE001 - discovery is best effort, never fatal
+            logger.debug("coding agent discovery failed: {}", exc)
+            from nanomuse.coding import agents as coding_agents
+
+            agents = []
+            known = sorted(coding_agents.AGENTS)
+        return {
+            "count": len(agents),
+            "installed": sum(1 for a in agents if a.get("installed")),
+            "agents": agents,
+            "known": known,
+            "source": "nanomuse.coding.agents",
+        }
+
+    @app.get("/api/quanti/licenses/roadmap", dependencies=dep)
+    async def quanti_licenses_roadmap() -> dict[str, Any]:
+        return {
+            "root_license": "GPL-3.0-or-later",
+            "policy": "no premature relicensing; permissive rewrites live in isolated clean-room modules",
+            "subsystems": [dict(row) for row in QUANTI_LICENSE_ROADMAP],
+            "clean_room": {
+                "nanomuse.hermes_adapter": "MIT",
+                "nanomuse.openclaw_adapter": "MIT",
+                "nanomuse.quant_voice": "Apache-2.0",
+            },
+        }
+
+
 # ----------------------------------------------------------------------------- app factory
 def create_app(settings: Settings, service: MuseService | None = None) -> FastAPI:
     svc = service or MuseService(settings)
@@ -705,6 +971,37 @@ def create_app(settings: Settings, service: MuseService | None = None) -> FastAP
         )
 
     # ------------------------------------------------------------------ auth
+    QUANTI_SESSION_COOKIE = "quanti_session"
+    QUANTI_SESSION_MAX_AGE = 86400
+
+    # _derived_owner_id / _assert_owner_matches are module-level (above
+    # _install_quanti_routes) so both create_app and the installer can use them.
+
+    def _session_cookie_value(owner_id: str, exp_unix: int) -> str:
+        payload = f"{owner_id}:{exp_unix}".encode()
+        encoded = base64.urlsafe_b64encode(payload).rstrip(b"=")
+        mac = hmac.new(svc.token.encode(), payload, hashlib.sha256).hexdigest()
+        return f"{encoded.decode()}.{mac}"
+
+    def _session_cookie_owner(value: str | None) -> str | None:
+        if not value or "." not in value:
+            return None
+        encoded, mac = value.rsplit(".", 1)
+        try:
+            # Decode INSIDE the try (Wave 6C): a malformed cookie must yield
+            # None -> 401, never an uncaught binascii.Error -> 500.
+            padded = encoded + "=" * (-len(encoded) % 4)
+            payload = base64.urlsafe_b64decode(padded)
+            expected = hmac.new(svc.token.encode(), payload, hashlib.sha256).hexdigest()
+            if not hmac.compare_digest(mac, expected):
+                return None
+            owner, exp = payload.decode().rsplit(":", 1)
+            if int(exp) < int(time.time()) or not owner:
+                return None
+            return owner
+        except (ValueError, UnicodeDecodeError, base64.binascii.Error):
+            return None
+
     def _check_token(token: str | None) -> None:
         if not svc.token:
             return
@@ -715,9 +1012,13 @@ def create_app(settings: Settings, service: MuseService | None = None) -> FastAP
         header = request.headers.get("authorization", "")
         token = header[7:].strip() if header.lower().startswith("bearer ") else None
         if token is None and "token" in request.query_params:
-            # ``?token=`` lands in access logs; it was taken until 0.1.32 and is refused now.
             raise HTTPException(status_code=401, detail=LEGACY_TOKEN_MESSAGE)
-        _check_token(token)
+        if token is not None:
+            _check_token(token)
+            return
+        cookie_owner = _session_cookie_owner(request.cookies.get(QUANTI_SESSION_COOKIE))
+        if cookie_owner is None or cookie_owner != _derived_owner_id():
+            raise HTTPException(status_code=401, detail="invalid or missing token")
 
     def auth_or_signed(request: Request) -> None:
         """A header as everywhere — or, for the bytes an ``<img>``/``<video>``/``<iframe>``
@@ -758,7 +1059,10 @@ def create_app(settings: Settings, service: MuseService | None = None) -> FastAP
 
     def _request_is_https(request: Request) -> bool:
         proto = request.headers.get("x-forwarded-proto", "").split(",")[0].strip().lower()
-        return request.url.scheme == "https" or proto == "https"
+        # Forwarded headers are trusted only behind an explicitly configured proxy.
+        if os.environ.get("QUANT_TRUST_PROXY_HEADERS") == "1":
+            return request.url.scheme == "https" or proto == "https"
+        return request.url.scheme == "https"
 
     def _clear_oidc_cookie(response: Response, secure: bool) -> None:
         response.delete_cookie(
@@ -907,10 +1211,22 @@ def create_app(settings: Settings, service: MuseService | None = None) -> FastAP
             _clear_oidc_cookie(resp, secure_cookie)
             return resp
 
+        owner_id = _derived_owner_id()
+        exp_unix = int(time.time()) + QUANTI_SESSION_MAX_AGE
         resp = RedirectResponse(
-            url=f"/#token={quote(svc.token, safe='')}",
+            url="/",
             status_code=303,
             headers={"Cache-Control": "no-store"},
+        )
+        resp.set_cookie(
+            key=QUANTI_SESSION_COOKIE,
+            value=_session_cookie_value(owner_id, exp_unix),
+            max_age=QUANTI_SESSION_MAX_AGE,
+            expires=exp_unix,
+            path="/",
+            httponly=True,
+            samesite="lax",
+            secure=secure_cookie,
         )
         _clear_oidc_cookie(resp, secure_cookie)
         return resp
@@ -2477,6 +2793,10 @@ def create_app(settings: Settings, service: MuseService | None = None) -> FastAP
             pump_task.cancel()
             svc.bus.unsubscribe(queue)
             svc.phone.detach(conn_id)
+
+    # ------------------------------------------------------------ Quanti clean-room API
+    # Registered before the SPA catch-all so /api/quanti/* is never shadowed by it.
+    _install_quanti_routes(app, svc, dep)
 
     # ------------------------------------------------------------------ static SPA
     if STATIC_DIR.is_dir():

@@ -135,13 +135,18 @@ def test_quantid_callback_allows_owner_by_email_or_handle_and_is_single_use(
 
     monkeypatch.setattr(server_api, "_oidc_exchange_and_userinfo", fake_exchange)
 
-    # 1) Allowlisted primary email succeeds and redirects to /#token=...
+    # 1) Allowlisted primary email succeeds: clean redirect + HttpOnly session
+    # cookie (Wave 6C: the long-lived bearer token must never appear in a URL).
     login1 = client.get("/auth/quantid/login", follow_redirects=False)
     state1 = parse_qs(urlparse(login1.headers["location"]).query)["state"][0]
     ok1 = client.get(f"/auth/quantid/callback?code=owner-email&state={state1}", follow_redirects=False)
     assert ok1.status_code == 303
     assert ok1.headers["cache-control"] == "no-store"
-    assert ok1.headers["location"] == "/#token=quanti-secret-token"
+    assert ok1.headers["location"] == "/"
+    assert "quanti-secret-token" not in ok1.headers["location"]
+    set_cookie1 = ok1.headers.get("set-cookie", "")
+    assert "quanti_session=" in set_cookie1
+    assert "HttpOnly" in set_cookie1
 
     # Replaying the same state fails even if forged back into cookie
     replay = client.get(
@@ -156,7 +161,8 @@ def test_quantid_callback_allows_owner_by_email_or_handle_and_is_single_use(
     state2 = parse_qs(urlparse(login2.headers["location"]).query)["state"][0]
     ok2 = client.get(f"/auth/quantid/callback?code=owner-handle&state={state2}", follow_redirects=False)
     assert ok2.status_code == 303
-    assert ok2.headers["location"] == "/#token=quanti-secret-token"
+    assert ok2.headers["location"] == "/"
+    assert "quanti_session=" in ok2.headers.get("set-cookie", "")
 
     # 3) Stranger gets 403 fail-closed
     login3 = client.get("/auth/quantid/login", follow_redirects=False)

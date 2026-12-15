@@ -641,12 +641,28 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       onGone: () => dispatch({ type: "gone" }),
     });
     wsRef.current = ws;
-    api.state()
-      .then((s) => dispatch({ type: "hello", state: s }))
-      .catch((e) => {
+    void (async () => {
+      // Ask the open /api/health first: a runtime that needs a token and has none stored
+      // can go straight to the token gate, instead of a guaranteed 401 from /api/state
+      // showing up in the browser console on every load.
+      let health: { auth?: boolean } | null = null;
+      try {
+        health = await api.health();
+      } catch {
+        /* health itself failed: let /api/state below report the truth */
+      }
+      if (health?.auth === true && !getToken()) {
+        dispatch({ type: "authError" });
+        return;
+      }
+      try {
+        const snapshot = await api.state();
+        dispatch({ type: "hello", state: snapshot });
+      } catch (e) {
         if (e instanceof AuthError) dispatch({ type: "authError" });
-        else dispatch({ type: "error", error: String(e.message ?? e) });
-      });
+        else dispatch({ type: "error", error: String((e as Error).message ?? e) });
+      }
+    })();
     return () => {
       if (flush) window.clearTimeout(flush);
       ws.close();

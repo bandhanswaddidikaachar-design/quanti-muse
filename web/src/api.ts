@@ -60,6 +60,8 @@ import { signedParams } from "./ticket";
 import { readStorage, writeStorage } from "./util";
 
 const TOKEN_KEY = "nanomuse_token";
+let memoryToken: string | undefined;
+let migratedStorage = false;
 
 export class AuthError extends Error {
   constructor() {
@@ -87,19 +89,25 @@ export function tokenFromLink(url: URL): string | null {
   return null;
 }
 
-/** Read the token from the link (first visit via QR code) or localStorage. */
+/** Read a token from the link once, or migrate an old stored token into memory. */
 export function getToken(): string {
+  if (!migratedStorage) {
+    migratedStorage = true;
+    const legacy = readStorage(TOKEN_KEY);
+    if (legacy) memoryToken = legacy;
+    writeStorage(TOKEN_KEY, null);
+  }
   const url = new URL(window.location.href);
   const fromUrl = tokenFromLink(url);
-  if (fromUrl) {
-    writeStorage(TOKEN_KEY, fromUrl);
+  if (fromUrl) memoryToken = fromUrl;
+  if (fromUrl || url.searchParams.has("token")) {
     window.history.replaceState(null, "", url.pathname + url.search + url.hash);
   }
-  return readStorage(TOKEN_KEY) ?? "";
+  return memoryToken ?? "";
 }
 
 export function setToken(token: string): void {
-  writeStorage(TOKEN_KEY, token || null);
+  memoryToken = token || undefined;
 }
 
 /** A workspace file for an `<img>`, `<video>`, `<iframe>` or a download link: signed with
@@ -139,7 +147,7 @@ export async function request<T>(path: string, init: RequestInit = {}): Promise<
   if (init.body && !headers["Content-Type"]) headers["Content-Type"] = "application/json";
   let res: Response;
   try {
-    res = await fetch(path, { ...init, headers });
+    res = await fetch(path, { ...init, headers, credentials: "include" });
   } catch {
     // the browser's "Failed to fetch": the runtime is down or the network is
     throw new Error("Cannot reach your Quanti right now.");
@@ -340,7 +348,7 @@ export const api = {
     const headers: Record<string, string> = {};
     const token = getToken();
     if (token) headers["Authorization"] = `Bearer ${token}`;
-    const res = await fetch(`/api/files/${path.split("/").map(encodeURIComponent).join("/")}`, { headers });
+    const res = await fetch(`/api/files/${path.split("/").map(encodeURIComponent).join("/")}`, { headers, credentials: "include" });
     if (res.status === 401) throw new AuthError();
     if (!res.ok) throw new Error(failureDetail(res.status, await res.json().catch(() => undefined)));
     return res.text();
@@ -354,7 +362,7 @@ export const api = {
     const headers: Record<string, string> = {};
     const token = getToken();
     if (token) headers["Authorization"] = `Bearer ${token}`;
-    const res = await fetch("/api/data/export", { headers });
+    const res = await fetch("/api/data/export", { headers, credentials: "include" });
     if (res.status === 401) throw new AuthError();
     if (!res.ok) throw new Error(failureDetail(res.status, await res.json().catch(() => undefined)));
     const disposition = res.headers.get("content-disposition") ?? "";
@@ -496,6 +504,12 @@ export const api = {
   pushSubscribe: (subscription: Record<string, unknown>) => request<PushInfo>("/api/push/subscribe", json({ subscription })),
   pushUnsubscribe: (endpoint: string) => request<PushInfo>("/api/push/unsubscribe", json({ endpoint })),
   pushTest: () => request<TestResult & { sent?: number }>("/api/push/test", { method: "POST" }),
+  // ---- Live Voice: browser speech in, the runtime's answer out (a runtime without these
+  //      routes answers 404; the overlay then carries the turn itself).
+  voiceSession: (language: string) => request<{ session_id?: string; ok?: boolean }>("/api/quanti/voice/session", json({ language })),
+  voiceTurn: (body: { session_id?: string; text: string; language: string }) =>
+    request<{ reply?: string; text?: string; ok?: boolean }>("/api/quanti/voice/turn", json(body)),
+  voiceInterrupt: (session_id?: string) => request<{ ok?: boolean }>("/api/quanti/voice/interrupt", json({ session_id })),
 };
 
 /** The runtime behind this page is gone for good — the showcase gateway closes a socket with

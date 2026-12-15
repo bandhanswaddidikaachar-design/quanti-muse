@@ -35,7 +35,7 @@ android {
     // deps/build_proot.sh uses the same one through ANDROID_NDK_HOME.
     ndkVersion = "27.2.12479018"
 
-    // nanoMuse: release builds are signed with the project key when
+    // Quanti: release builds are signed with the project key when
     // android/keystore.properties exists (storeFile / storePassword / keyAlias /
     // keyPassword; git-ignored) and fall back to the debug key otherwise, so a
     // release APK can be built by anyone. One key for every version.
@@ -44,7 +44,7 @@ android {
         if (keystoreProperties.isFile) {
             val props = Properties()
             keystoreProperties.inputStream().use { props.load(it) }
-            create("nanomuse") {
+            create("quanti") {
                 storeFile = file(props.getProperty("storeFile"))
                 storePassword = props.getProperty("storePassword")
                 keyAlias = props.getProperty("keyAlias")
@@ -54,7 +54,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "io.github.nanomuse.app"
+        applicationId = "in.quantrinity.quanti"
         minSdk = 26
         targetSdk = 35
         versionCode = 58
@@ -111,8 +111,8 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            // nanoMuse: project key if present, debug key otherwise (see signingConfigs).
-            signingConfig = signingConfigs.findByName("nanomuse") ?: signingConfigs.getByName("debug")
+            // Quanti: project key if present, debug key otherwise (see signingConfigs).
+            signingConfig = signingConfigs.findByName("quanti") ?: signingConfigs.getByName("debug")
         }
     }
 

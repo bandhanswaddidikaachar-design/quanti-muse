@@ -5,14 +5,14 @@ import { markStarred } from "./StarNudge";
 
 export const REPO_URL = "https://github.com/QUANTAI-by-QUANTRINITY/quanti-muse";
 export const ISSUES_URL = "https://github.com/QUANTAI-by-QUANTRINITY/quanti-muse/issues/new/choose";
-/** The notice on the site, with the whole story: who pays, what is kept, how to help. */
-export const NOTICE_URL = "https://nanomuse.cn/#open-source";
+/** The notice on the site, with the whole story: sovereign routing, what is kept, how to help. */
+export const NOTICE_URL = "https://id.quantmail.in";
 
 /**
- * The community notice, said plainly wherever the project is introduced: free, open source,
- * non-profit; what the allowance is and who pays; what is kept; and the invitation to report
- * bugs, ask for features and send fixes — with the repository one click away. The title opens
- * the same notice on the site.
+ * The community notice, said plainly wherever the project is introduced: a QuantOS sovereign
+ * personal agent, routed through QuantID and Quantrinity `/v1` (Bifrost); what is kept; and
+ * the invitation to report bugs, ask for features and send fixes — with the repository one
+ * click away. The title opens the same notice at the sovereign identity home.
  */
 export function CommunityNotice({ compact = false, className }: { compact?: boolean; className?: string }) {
   const t = useT();
@@ -20,12 +20,12 @@ export function CommunityNotice({ compact = false, className }: { compact?: bool
     <section className={cx("rounded-[22px] border border-accent/25 bg-accent/[0.06] p-4 dark:bg-accent/[0.10]", className)}>
       <a href={NOTICE_URL} target="_blank" rel="noreferrer" className="flex items-start gap-2 text-[13.5px] font-semibold hover:text-accent">
         <HeartHandshake size={16} className="mt-0.5 shrink-0 text-accent" />
-        <span className="min-w-0 flex-1 leading-snug">{t("Free, open source, non-profit")}</span>
+        <span className="min-w-0 flex-1 leading-snug">{t("QuantOS Sovereign Personal Agent")}</span>
         <ExternalLink size={12} className="mt-1 shrink-0 text-muted" />
       </a>
       <p className={cx("mt-1.5 leading-relaxed text-fg/85", compact ? "text-[12.5px]" : "text-[13px]")}>
         {t(
-          "Quanti is a non-profit open-source community project, free forever. Sign in with a phone number or an e-mail and the model comes with a free allowance, paid by the developer; when it is gone, use your own key (Alibaba Cloud Bailian in mainland China, OpenRouter elsewhere). Nothing is sold; what the relay keeps is in the privacy policy, and Settings → Data controls is yours. Delete the account whenever you like.",
+          "Quanti is the QuantOS sovereign personal agent: you sign in with QuantID at id.quantmail.in, and every model call routes through Quantrinity /v1 (Bifrost) — your own sovereign inference plane, with no third-party marketplace in the middle. Nothing is sold; what the runtime keeps is yours to see under Settings → Data controls, and the account can be deleted whenever you like.",
         )}
       </p>
       <p className={cx("mt-1.5 leading-relaxed text-fg/85", compact ? "text-[12.5px]" : "text-[13px]")}>

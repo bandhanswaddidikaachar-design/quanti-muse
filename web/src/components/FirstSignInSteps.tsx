@@ -159,7 +159,7 @@ export function FirstSignInSteps() {
               </span>
               <div>
                 <h2 id={titleId} className="text-[20px] font-bold tracking-tight">{t("Which model answers?")}</h2>
-                <p className="mt-1 text-[13.5px] leading-relaxed text-muted">{t("Your account already brings one. You can add your own API key as well and switch at any time.")}</p>
+                <p className="mt-1 text-[13.5px] leading-relaxed text-muted">{t("Your QuantID session routes model calls through https://ai.quantrinity.in/v1. There is nothing to configure; direct provider keys remain an advanced option.")}</p>
               </div>
             </div>
             <ul className="space-y-2 text-[13px] leading-snug">
@@ -175,9 +175,7 @@ export function FirstSignInSteps() {
                 <span>
                   <span className="font-medium">{t("I have my own API key")}</span>
                   <span className="block text-muted">
-                    {way.preset === "qwen"
-                      ? t("Alibaba Cloud Bailian first (one key covers chat, the hands, pictures and clips), then DeepSeek, Kimi, Zhipu, OpenAI, OpenRouter and any OpenAI-compatible endpoint. The key stays on this device.")
-                      : t("OpenRouter first (one account, one key, pay as you go), then OpenAI, Anthropic, Gemini, DeepSeek and any OpenAI-compatible endpoint. The key stays on this device.")}
+                    {t("QuantID signs you in at id.quantmail.in; model calls route through https://ai.quantrinity.in/v1. Direct provider keys are optional and stay on this device.")}
                   </span>
                 </span>
               </li>

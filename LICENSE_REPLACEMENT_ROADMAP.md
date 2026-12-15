@@ -26,3 +26,21 @@ During Phase 1:
 1. **No premature relicensing**: All files authored inside `quanti-muse` during Phase 1 remain licensed compatibly under `GPL-3.0-or-later`.
 2. **Per-subsystem isolation**: Permissive rewrites will be developed in cleanly separated modules or sibling packages with documented API contracts (REST/SSE/MCP/hub protocol) so no GPL source files are mixed into `MIT` / `Apache-2.0` targets.
 3. **Corresponding source obligation**: Every binary release shipped during Phase 1 must reference the exact matching git tag and preserve `LICENSE`, `NOTICE`, `THIRD_PARTY_NOTICES.md`, and `android/deps/proot` correspondence requirements.
+
+## Phase-2 Execution Checklist (2026-12-14)
+
+This checklist is execution planning only. It does not relicense Phase-1 files or remove any GPL/LGPL notices.
+
+- [ ] **Python runtime** — build the clean-room replacement at `C:\antigravity\quant-os\quant-ai\src\muse\quant_runtime\` (or its finalized sibling path), preserving the HTTP/SSE/MCP contract. Exit gate: provenance review, contract pytest suite, Sentinel/OpenCode/KiloCode integration, and source/license firewall all pass.
+- [ ] **Web console** — build the standalone MIT console in `C:\antigravity\quant-os\quant-ai\src\muse\web-console\` against OpenAPI/SSE only. Exit gate: no copied `web/` implementation, Playwright desktop/mobile + accessibility + CSP tests pass.
+- [ ] **Cloud relay** — implement the Apache-2.0 relay in `C:\antigravity\quant-os\quant-platform\` (new Quant Relay package under the platform boundary). Exit gate: clean-room storage/router review, `cloud/tests/` contract parity, staging TLS, and live phone/desktop relay smoke tests.
+- [ ] **Android/iOS shell** — implement the Apache-2.0 greenfield shell beside `C:\antigravity\quant-os\quant-ai\src\muse\` and reuse only provenance-cleared `QuantHandsAccessibilityService.kt` / mobile companion code. Exit gate: zero OpenMinis/nanoMuse GPL-derived files, dependency SBOM review, signed Android/iOS device builds.
+- [ ] **proot** — replace `android/deps/proot` with Android AVF/crosvm integration from the platform sandbox boundary; fallback is a separately user-installed package. Exit gate: no bundled proot source/binary, isolation test and corresponding notices pass.
+- [ ] **ish** — remove `android/deps/ish`; implement native Android APIs. Exit gate: no iSH-derived code/assets and functional parity tests pass.
+- [ ] **ffmpeg patch** — replace `android/deps/ffmpeg-patch` with platform codec APIs or a separately audited codec package. Exit gate: codec license/SBOM and redistribution review pass.
+- [ ] **LAME** — replace `android/deps/lame-3.100` with platform media encoding or an isolated user-installed tool. Exit gate: no statically bundled LGPL component, or legal isolation plus corresponding-source package is verified.
+- [ ] **rclone-mobile** — replace with a QuantOS storage adapter using an Apache-2.0 or independently verified permissive client. Exit gate: complete Go module SBOM has no disallowed licenses and storage integration passes.
+- [ ] **talloc** — replace `android/deps/talloc` with Kotlin/NDK memory primitives or a verified permissive implementation. Exit gate: native binary scan and source/license package review pass.
+- [ ] **Desktop harness** — build MIT/Apache-2.0 Quant Desktop wrapper under `C:\antigravity\quant-os\quant-ai\src\muse\desktop\` (or finalized QuantOS desktop package). Exit gate: clean-room plugin/shell review, signed Windows/macOS/Linux smoke tests, and binary notice audit.
+
+**Phase-2 release gate:** each checklist item requires an independent provenance/license review, SPDX/SBOM evidence, clean-room or boundary record, contract tests, and reviewer sign-off before any subsystem is described as permissive. Until then, Phase-1 GPL-3.0-or-later and corresponding-source obligations remain in force.

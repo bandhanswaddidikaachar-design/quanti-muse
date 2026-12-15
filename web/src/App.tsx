@@ -2,6 +2,7 @@ import { KeyRound, LayoutGrid, Lightbulb, Loader2, MessageCircle, Newspaper, Squ
 import { lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from "react";
 import { api, setToken } from "./api";
 import { BrandMark } from "./components/BrandMark";
+import { QuantiLiveVoice } from "./components/QuantiLiveVoice";
 import { DesktopRemoteHint } from "./components/DesktopRemoteHint";
 import { ChatsDrawer } from "./components/ChatsDrawer";
 import { FileViewer } from "./components/FileViewer";
@@ -206,6 +207,7 @@ export default function App() {
       </div>
       <ChatsDrawer />
       <FileViewer path={state.viewer} onClose={() => openFile(null)} />
+      <QuantiLiveVoice />
       {firstSteps}
       {state.toast && (
         <div className="pointer-events-none fixed inset-x-0 bottom-[calc(6rem+env(safe-area-inset-bottom))] z-[70] flex justify-center px-4">
@@ -268,7 +270,7 @@ function TokenGate() {
       <h1 className="mt-4 text-[22px] font-bold">{t("Connect to your Quanti")}</h1>
       <p className="mt-2 text-[14px] text-muted">
         {t("This app talks to the Quanti server you run yourself. Scan the QR code printed by")}{" "}
-        <code className="rounded bg-surface-2 px-1">nanomuse serve</code>{t(", or paste the access token below.")}
+        <code className="rounded bg-surface-2 px-1">quanti serve</code>{t(", or paste the access token below.")}
       </p>
       {quantIdEnabled && (
         <div className="mt-6 w-full">

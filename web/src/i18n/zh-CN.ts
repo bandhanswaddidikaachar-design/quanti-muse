@@ -1177,7 +1177,18 @@ const zhCN: Record<string, string> = {
   "It uses your phone and computers for you": "替你操作手机和电脑",
   "The relay keeps an account id, a masked identifier, usage counts and your agent's name and look; what else, and what is yours to switch off, is in the": "中继保存账号 id、打码后的手机号或邮箱、用量计数和你的智能体的名字与形象；其余保存什么、哪些由你决定，见",
   "privacy policy": "隐私政策",
-  "Free, open source, non-profit": "免费、开源、非营利",
+  "QuantOS Sovereign Personal Agent": "QuantOS 主权个人智能体",
+  "Three sovereign routes on; your sign-in and your devices keep working whichever you pick.": "三条主权通路任选其一；无论选哪条，你的登录和设备都照常工作。",
+  "Route through Quantrinity /v1 (Bifrost)": "经由 Quantrinity /v1（Bifrost）路由",
+  "Your QuantID at id.quantmail.in is the key. Quantrinity /v1 (Bifrost) routes chat, the hands, pictures and clips through your own sovereign inference plane — no third-party marketplace in the middle.":
+    "你在 id.quantmail.in 的 QuantID 就是钥匙。Quantrinity /v1（Bifrost）把对话、动手、图片和短片都路由到你自己的主权推理平面，中间没有第三方市场。",
+  "Open QuantID": "打开 QuantID",
+  "Sovereign routing guide": "主权路由指南",
+  "Sign in with QuantID": "使用 QuantID 登录",
+  "Sign in once at id.quantmail.in and every device of yours — chat, hands, pictures, clips — answers through Quantrinity /v1 (Bifrost). No plan or key to make.":
+    "在 id.quantmail.in 登录一次，你的每台设备——对话、动手、图片、短片——都经由 Quantrinity /v1（Bifrost）作答，无需再准备套餐或密钥。",
+  "Invite a friend (+¥{invite} for each of you) or route through Quantrinity /v1 (Bifrost); your sign-in keeps working either way.":
+    "邀请朋友（双方各得 ¥{invite}），或经由 Quantrinity /v1（Bifrost）路由；无论哪种，你的登录都照常工作。",
   "nanoMuse is a non-profit open-source community project, free forever.": "nanoMuse 是非营利的开源社区项目，永久免费。",
   "Chat apps": "聊天入口",
   "nanoMuse is a non-profit open-source community project, free forever. Sign in with a phone number or an e-mail and the model comes with a free allowance, paid by the developer; when it is gone, use your own key (Alibaba Cloud Bailian in mainland China, OpenRouter elsewhere). Nothing is sold; what the relay keeps is in the privacy policy, and Settings → Data controls is yours. Delete the account whenever you like.":
@@ -2079,8 +2090,8 @@ const zhCN: Record<string, string> = {
     "在这台设备上退出 Quanti Cloud？重新登录之前，这里的中继和 Cloud 模型都会停用。",
   "Quanti is a non-profit open-source community project, free forever.":
     "Quanti 是非营利的开源社区项目，永久免费。",
-  "Quanti is a non-profit open-source community project, free forever. Sign in with a phone number or an e-mail and the model comes with a free allowance, paid by the developer; when it is gone, use your own key (Alibaba Cloud Bailian in mainland China, OpenRouter elsewhere). Nothing is sold; what the relay keeps is in the privacy policy, and Settings → Data controls is yours. Delete the account whenever you like.":
-    "Quanti 是非营利的开源社区项目，永久免费。用手机号或邮箱登录，模型自带一份免费额度，费用由开发者承担；用完可以换自己的 key（中国大陆用阿里云百炼，海外用 OpenRouter）。数据不会出售；服务器保存什么写在隐私政策里，「设置 → 数据控制」由你决定。账号随时可以删除。",
+  "Quanti is the QuantOS sovereign personal agent: you sign in with QuantID at id.quantmail.in, and every model call routes through Quantrinity /v1 (Bifrost) — your own sovereign inference plane, with no third-party marketplace in the middle. Nothing is sold; what the runtime keeps is yours to see under Settings → Data controls, and the account can be deleted whenever you like.":
+    "Quanti 是 QuantOS 的主权个人智能体：使用 id.quantmail.in 的 QuantID 登录，所有模型调用都经由 Quantrinity /v1（Bifrost）——你自己的主权推理平面，中间没有第三方市场。数据不会出售；运行时保存了什么，都可以在「设置 → 数据控制」里查看，账号随时可以删除。",
   "Help improve Quanti's AI models": "帮助改进 Quanti 的 AI 模型",
   "While this is on, the text of your chats with the Quanti Cloud models (what you wrote, what it answered and the tools it chose to call) is kept on the relay to train the community's own open model. Not your memory or SOUL (the system prompt), not what tools returned, not pictures, and never next to who you are. Your own API key never passes through the relay.":
     "开启后，你与 Quanti Cloud 模型对话的文字（你写的、它回答的，以及它选择调用的工具）会保存在中继上，用来训练社区自己的开源模型。不保存你的记忆和 SOUL（系统提示）、工具返回的内容和图片，也不和你的身份放在一起。用自己的 API key 时，对话不经过中继。",
