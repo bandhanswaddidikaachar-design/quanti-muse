@@ -358,7 +358,7 @@ function TokenGate() {
 
       <div className="mt-10 w-full">
         <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">{t("Get the apps")}</p>
-        <div className="mt-3 grid grid-cols-2 gap-2.5">
+        <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           <a
             href="https://github.com/bandhanswaddidikaachar-design/quanti-muse/releases/latest/download/quanti-debug.apk"
             className="flex items-center gap-3 rounded-[20px] border border-border bg-surface px-3.5 py-3 text-left shadow-[0_2px_16px_-8px_rgba(0,0,0,0.25)] transition hover:border-accent/40"
