@@ -20,7 +20,7 @@
  * sensitive, and pause the agent in HANDOFF_WAITING_USER until the user resumes.
  */
 
-package in.quantrinity.quanti.hands
+package `in`.quantrinity.quanti.hands
 
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.GestureDescription
