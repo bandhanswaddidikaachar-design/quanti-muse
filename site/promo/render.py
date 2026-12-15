@@ -44,7 +44,9 @@ async def render_frames(port: int, frames: Path, fps: int, scale: float) -> tupl
 
     async with async_playwright() as p:
         browser = await p.chromium.launch()
-        page = await browser.new_page(viewport={"width": 1280, "height": 720}, device_scale_factor=scale)
+        page = await browser.new_page(
+            viewport={"width": 1280, "height": 720}, device_scale_factor=scale
+        )
         page.on("pageerror", lambda e: print("page error:", e, file=sys.stderr))
         await page.goto(f"http://127.0.0.1:{port}/promo/storyboard.html", wait_until="networkidle")
         await page.evaluate("document.fonts.ready")
@@ -64,9 +66,13 @@ async def render_frames(port: int, frames: Path, fps: int, scale: float) -> tupl
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     ap.add_argument("--fps", type=int, default=30)
-    ap.add_argument("--scale", type=float, default=1.5, help="device scale factor; 1.5 gives 1920×1080")
+    ap.add_argument(
+        "--scale", type=float, default=1.5, help="device scale factor; 1.5 gives 1920×1080"
+    )
     ap.add_argument("--out", type=Path, default=SITE / "media")
     ap.add_argument("--crf", type=int, default=24, help="x264 quality, lower is bigger")
     args = ap.parse_args()
@@ -88,20 +94,46 @@ def main() -> int:
             mp4 = args.out / "nanomuse-promo.mp4"
             subprocess.run(
                 [
-                    "ffmpeg", "-y", "-loglevel", "error",
-                    "-framerate", str(args.fps), "-i", str(frames / "f%05d.png"),
-                    "-c:v", "libx264", "-preset", "slow", "-crf", str(args.crf),
-                    "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+                    "ffmpeg",
+                    "-y",
+                    "-loglevel",
+                    "error",
+                    "-framerate",
+                    str(args.fps),
+                    "-i",
+                    str(frames / "f%05d.png"),
+                    "-c:v",
+                    "libx264",
+                    "-preset",
+                    "slow",
+                    "-crf",
+                    str(args.crf),
+                    "-pix_fmt",
+                    "yuv420p",
+                    "-movflags",
+                    "+faststart",
                     str(mp4),
                 ],
                 check=True,
             )
             poster = args.out / "nanomuse-promo-poster.jpg"
             subprocess.run(
-                ["ffmpeg", "-y", "-loglevel", "error", "-i", str(frames / "poster.png"), "-q:v", "3", str(poster)],
+                [
+                    "ffmpeg",
+                    "-y",
+                    "-loglevel",
+                    "error",
+                    "-i",
+                    str(frames / "poster.png"),
+                    "-q:v",
+                    "3",
+                    str(poster),
+                ],
                 check=True,
             )
-            print(f"{mp4}  {mp4.stat().st_size / 1e6:.1f} MB, {duration / 1000:.0f}s, {total} frames")
+            print(
+                f"{mp4}  {mp4.stat().st_size / 1e6:.1f} MB, {duration / 1000:.0f}s, {total} frames"
+            )
             print(f"{poster}  {poster.stat().st_size / 1e3:.0f} KB")
     finally:
         httpd.shutdown()

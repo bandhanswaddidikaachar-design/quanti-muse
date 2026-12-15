@@ -821,7 +821,9 @@ def _install_quanti_routes(app: FastAPI, svc: MuseService, dep: list[Any]) -> No
         recalled = hermes.recall(owner, body.text, limit=4)
         context = [str(row.get("content") or "") for row in recalled]
         try:
-            turn = voice.submit_turn(body.session_id, body.text, expected_owner=owner, context=context)
+            turn = voice.submit_turn(
+                body.session_id, body.text, expected_owner=owner, context=context
+            )
         except (ValueError, PermissionError) as exc:
             raise _quanti_http_error(exc) from exc
         try:

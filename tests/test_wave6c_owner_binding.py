@@ -11,8 +11,8 @@ from __future__ import annotations
 from collections.abc import Iterator
 
 import pytest
-from fastapi.testclient import TestClient
 from fastapi import HTTPException as FastAPIHTTPException
+from fastapi.testclient import TestClient
 
 from nanomuse.config import Settings
 from nanomuse.llm import MockLLM
@@ -25,9 +25,7 @@ AUTH = {"Authorization": f"Bearer {TOKEN}"}
 
 
 @pytest.fixture()
-def quanti_client(
-    settings: Settings, monkeypatch: pytest.MonkeyPatch
-) -> Iterator[TestClient]:
+def quanti_client(settings: Settings, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
     settings.server.token = TOKEN
     monkeypatch.delenv("QUANTI_OWNER_ID", raising=False)
     app = create_app(settings, MuseService(settings, llm=MockLLM([])))
@@ -68,9 +66,7 @@ def test_voice_session_without_owner_uses_derived_owner(quanti_client: TestClien
 
 
 def test_hermes_recall_rejects_mismatched_owner(quanti_client: TestClient) -> None:
-    resp = quanti_client.get(
-        "/api/quanti/hermes/recall?owner_id=victim-owner&q=test", headers=AUTH
-    )
+    resp = quanti_client.get("/api/quanti/hermes/recall?owner_id=victim-owner&q=test", headers=AUTH)
     assert resp.status_code == 403
 
 

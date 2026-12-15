@@ -100,20 +100,17 @@ _STOPWORDS = frozenset(
         "you",
         "your",
         "hai",
-        "he",
         "ho",
         "ka",
         "ke",
         "ki",
         "ko",
         "kya",
-        "me",
         "mein",
         "na",
         "par",
         "se",
         "tha",
-        "the",
         "ye",
         "yeh",
     }
@@ -322,9 +319,7 @@ class HermesMemoryBridge:
                     age = 0.0
                 recency = 0.5 ** (age / DEFAULT_HALF_LIFE_S)
                 score = (
-                    _W_LEXICAL * lexical
-                    + _W_RECENCY * recency
-                    + _W_IMPORTANCE * record.importance
+                    _W_LEXICAL * lexical + _W_RECENCY * recency + _W_IMPORTANCE * record.importance
                 )
                 if query_vec and lexical <= 0.0:
                     # Nothing in common with the question: a recency hit only.
@@ -384,9 +379,7 @@ class HermesMemoryBridge:
             content=body[:MAX_CONTENT_CHARS],
             tags=tag_tuple,
             tokens=tuple(
-                tokenize(
-                    " ".join([skill_name, str(description or ""), body, " ".join(tag_tuple)])
-                )
+                tokenize(" ".join([skill_name, str(description or ""), body, " ".join(tag_tuple)]))
             ),
         )
         with self._lock:

@@ -23,14 +23,16 @@ Usage:
 file are left without the new locale (they fall back to English at runtime,
 which is the honest state for an untranslated string).
 """
+
 import argparse
 import json
 import os
 import re
 import sys
 
-CATALOG = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                       "..", "src", "ios", "Localizable.xcstrings")
+CATALOG = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "..", "src", "ios", "Localizable.xcstrings"
+)
 
 
 def esc(s):
@@ -43,9 +45,9 @@ def snapshot(doc):
     out = {}
     for key, ent in doc["strings"].items():
         locs = {}
-        for loc, l in (ent.get("localizations") or {}).items():
-            su = l.get("stringUnit")
-            locs[loc] = su.get("value") if su else json.dumps(l, sort_keys=True)
+        for loc, entry in (ent.get("localizations") or {}).items():
+            su = entry.get("stringUnit")
+            locs[loc] = su.get("value") if su else json.dumps(entry, sort_keys=True)
         out[key] = locs
     return out
 
@@ -58,8 +60,8 @@ def build_block(locale, value, indent):
         f'{i}  "stringUnit" : {{\n'
         f'{i}    "state" : "translated",\n'
         f'{i}    "value" : {esc(value)}\n'
-        f'{i}  }}\n'
-        f'{i}}}'
+        f"{i}  }}\n"
+        f"{i}}}"
     )
 
 
@@ -115,8 +117,10 @@ def main():
 
     unresolved = [k for k in todo if k not in starts]
     if unresolved:
-        print(f"ERROR: could not locate {len(unresolved)} entr(ies) in raw text,"
-              f" e.g. {unresolved[:3]}")
+        print(
+            f"ERROR: could not locate {len(unresolved)} entr(ies) in raw text,"
+            f" e.g. {unresolved[:3]}"
+        )
         return 1
 
     # Edit from the bottom up so earlier line numbers stay valid.
@@ -127,7 +131,7 @@ def main():
         end = start + 1
         while end < len(lines) and not re.match(r"^    \},?$", lines[end]):
             end += 1
-        body = lines[start:end + 1]
+        body = lines[start : end + 1]
 
         loc_hdr = None
         for j, ln in enumerate(body):
@@ -173,14 +177,14 @@ def main():
         block = build_block(locale, tr[key], indent)
         after = [e for e in entries if e[0] > locale]
         if after:
-            at = after[0][1]                      # insert before first later locale
+            at = after[0][1]  # insert before first later locale
             body.insert(at, block + ",")
         else:
             last = entries[-1]
-            body[last[2]] = body[last[2]] + ","   # comma onto previous last
+            body[last[2]] = body[last[2]] + ","  # comma onto previous last
             body.insert(last[2] + 1, block)
 
-        lines[start:end + 1] = body
+        lines[start : end + 1] = body
         edits += 1
 
     new_text = "\n".join(lines)
@@ -231,8 +235,10 @@ def main():
     with open(path, "w", encoding="utf-8") as f:
         f.write(new_text)
 
-    print(f"\nOK  keys {n_keys_before} -> {len(after_doc['strings'])} (unchanged), "
-          f"other locales untouched, {locale} now on {got} keys.")
+    print(
+        f"\nOK  keys {n_keys_before} -> {len(after_doc['strings'])} (unchanged), "
+        f"other locales untouched, {locale} now on {got} keys."
+    )
     return 0
 
 

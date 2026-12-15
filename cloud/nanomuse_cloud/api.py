@@ -807,8 +807,7 @@ def create_app(
                 # console still looks broken for a day after its deploy
                 response.headers["Cache-Control"] = "no-cache"
             if path.startswith("/app") and (
-                (response.headers.get("content-type") or "").startswith("text/html")
-                or path.endswith(("/", ".html"))
+                (response.headers.get("content-type") or "").startswith("text/html") or path.endswith(("/", ".html"))
             ):
                 response.headers.setdefault(
                     "Content-Security-Policy",

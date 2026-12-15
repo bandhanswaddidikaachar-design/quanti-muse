@@ -23,15 +23,11 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
-import shlex
 import subprocess
 import sys
-from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 from typing import Any
-
 
 ARCHIVES_ROOT = Path.home() / "Library/Developer/Xcode/Archives"
 # Use a synthetic load address for atos. The dSYM is non-PIE (DWARF), so
@@ -63,9 +59,7 @@ def _find_minis_dsym(prefer_archive_after: datetime | None = None) -> Path | Non
     return candidates[0][1]
 
 
-def _atos_batch(
-    dsym: Path, addresses: list[int], load_addr: int = ATOS_LOAD_ADDR
-) -> list[str]:
+def _atos_batch(dsym: Path, addresses: list[int], load_addr: int = ATOS_LOAD_ADDR) -> list[str]:
     """Resolve a batch of addresses (PC values) to symbol strings."""
     if not addresses:
         return []
@@ -74,9 +68,12 @@ def _atos_batch(
         return [f"<dSYM binary missing: {binary}>"] * len(addresses)
     cmd = [
         "atos",
-        "-arch", "arm64",
-        "-o", str(binary),
-        "-l", hex(load_addr),
+        "-arch",
+        "arm64",
+        "-o",
+        str(binary),
+        "-l",
+        hex(load_addr),
     ] + [hex(a) for a in addresses]
     try:
         out = subprocess.check_output(cmd, text=True, stderr=subprocess.DEVNULL)
@@ -97,7 +94,9 @@ def _symbolicate_event(event: dict[str, Any], dsym: Path | None) -> str:
     activity = event.get("runLoopActivity", 0)
     frames = event.get("frames", [])
 
-    out = [f"=== Hang @ {when}  duration={duration:.0f}ms  activity=0x{activity:x}  depth={len(frames)} ==="]
+    out = [
+        f"=== Hang @ {when}  duration={duration:.0f}ms  activity=0x{activity:x}  depth={len(frames)} ==="
+    ]
 
     # Group Minis frames for batch atos call.
     minis_idx: list[int] = []
@@ -115,7 +114,7 @@ def _symbolicate_event(event: dict[str, Any], dsym: Path | None) -> str:
     minis_resolved: dict[int, str] = {}
     if dsym is not None and minis_offsets:
         resolved = _atos_batch(dsym, minis_offsets)
-        for idx, sym in zip(minis_idx, resolved):
+        for idx, sym in zip(minis_idx, resolved, strict=False):
             minis_resolved[idx] = sym
 
     for i, frame in enumerate(frames):
@@ -146,12 +145,15 @@ def _events_from_payload(payload: Any) -> list[dict[str, Any]]:
 
 def _fetch_live(host: str, port: int, last: int) -> list[dict[str, Any]]:
     import urllib.request
-    body = json.dumps({
-        "jsonrpc": "2.0",
-        "id": 1,
-        "method": "debug.hangDetector.dump",
-        "params": {"last": last},
-    }).encode()
+
+    body = json.dumps(
+        {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "debug.hangDetector.dump",
+            "params": {"last": last},
+        }
+    ).encode()
     url = f"http://{host}:{port}/"
     req = urllib.request.Request(
         url,
@@ -166,14 +168,15 @@ def _fetch_live(host: str, port: int, last: int) -> list[dict[str, Any]]:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Symbolicate hang detector dumps.")
     parser.add_argument("path", nargs="?", help="JSON file containing dump output")
-    parser.add_argument("--live", action="store_true",
-                        help="Pull live from debug server")
+    parser.add_argument("--live", action="store_true", help="Pull live from debug server")
     parser.add_argument("--host", default="localhost")
     parser.add_argument("--port", type=int, default=5321)
-    parser.add_argument("--last", type=int, default=20,
-                        help="How many recent events to fetch in --live mode")
-    parser.add_argument("--dsym", type=str, default=None,
-                        help="Override dSYM path (default: auto-discover newest)")
+    parser.add_argument(
+        "--last", type=int, default=20, help="How many recent events to fetch in --live mode"
+    )
+    parser.add_argument(
+        "--dsym", type=str, default=None, help="Override dSYM path (default: auto-discover newest)"
+    )
     args = parser.parse_args()
 
     if not args.live and not args.path:

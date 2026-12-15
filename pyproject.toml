@@ -94,6 +94,13 @@ include = ["nanomuse", "config/config.example.toml", "README.md", "docs/readme",
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+# Vendored on-device payloads (mirrors of the external minis-mcp-cli project,
+# shipped inside the Android/iOS app assets): third-party source, not
+# first-party — lint/format them upstream, not here.
+extend-exclude = [
+    "android/src/android/app/src/main/assets/default_mount",
+    "android/src/ios/default_mount",
+]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]

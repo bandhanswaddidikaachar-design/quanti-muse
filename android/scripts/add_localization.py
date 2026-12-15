@@ -73,20 +73,23 @@ def esc(s: str) -> str:
 
 def render_entry(key: str, locales: dict) -> str:
     """One catalog entry in Xcode's exact formatting."""
-    body = [f'    {esc(key)} : {{', '      "extractionState" : "manual",',
-            '      "localizations" : {']
+    body = [
+        f"    {esc(key)} : {{",
+        '      "extractionState" : "manual",',
+        '      "localizations" : {',
+    ]
     items = sorted(locales.items())
     for i, (loc, value) in enumerate(items):
         tail = "" if i == len(items) - 1 else ","
         body += [
-            f'        {esc(loc)} : {{',
+            f"        {esc(loc)} : {{",
             '          "stringUnit" : {',
             '            "state" : "translated",',
             f'            "value" : {esc(value)}',
-            '          }',
-            f'        }}{tail}',
+            "          }",
+            f"        }}{tail}",
         ]
-    body += ['      }', '    },']
+    body += ["      }", "    },"]
     return "\n".join(body) + "\n"
 
 
@@ -103,7 +106,7 @@ def load_input(path: str) -> dict:
         if not isinstance(locales, dict):
             sys.exit(f"value for {key!r} must be an object or a string")
         locales = dict(locales)
-        locales.setdefault("en", key)     # source language == the key itself
+        locales.setdefault("en", key)  # source language == the key itself
         out[key] = locales
     return out
 
@@ -156,7 +159,7 @@ def main() -> int:
         inserts.append((pos, render_entry(key, wanted[key])))
 
     text = original
-    for off, chunk in sorted(inserts, key=lambda t: -t[0]):   # back-to-front
+    for off, chunk in sorted(inserts, key=lambda t: -t[0]):  # back-to-front
         text = text[:off] + chunk + text[off:]
 
     catalog.write_text(text)

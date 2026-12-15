@@ -12,6 +12,7 @@ ship an untranslated string:
 
 Usage: scripts/check_locale_batch.py <source_keys.json> <translations.json>
 """
+
 import json
 import re
 import sys
@@ -55,8 +56,10 @@ def main():
     for p in problems:
         print("FAIL " + p)
     if notes:
-        print(f"\nnote: {len(notes)} value(s) identical to English "
-              f"(fine for product/technical terms, check they are deliberate):")
+        print(
+            f"\nnote: {len(notes)} value(s) identical to English "
+            f"(fine for product/technical terms, check they are deliberate):"
+        )
         for n in notes[:20]:
             print("   = " + n[:70])
 

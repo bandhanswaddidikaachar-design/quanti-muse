@@ -38,7 +38,9 @@ MAX_DEPTH = 2
 def _tier(tier: str) -> str:
     value = str(tier or "").strip().upper()
     if value not in TIERS:
-        raise ValueError(f"unknown notification tier: {tier!r} (expected one of {', '.join(TIERS)})")
+        raise ValueError(
+            f"unknown notification tier: {tier!r} (expected one of {', '.join(TIERS)})"
+        )
     return value
 
 
@@ -198,9 +200,7 @@ class OpenClawRouter:
             titles = [f"{n.title}: {n.summary}" if n.summary else n.title for n in items]
             count = len(items)
             heading = f"{count} update" + ("" if count == 1 else "s")
-            note = self._notification(
-                owner, DIGEST, heading, " · ".join(titles), pushed=False
-            )
+            note = self._notification(owner, DIGEST, heading, " · ".join(titles), pushed=False)
             note.pushed = True
             state.pushes.append(note)
             state.flushed_batches += 1
@@ -250,9 +250,7 @@ class OpenClawRouter:
             )
         escalated = sorted(requested - parent_tools)
         if escalated:
-            raise PermissionError(
-                "subagent tool escalation refused: " + ", ".join(escalated)
-            )
+            raise PermissionError("subagent tool escalation refused: " + ", ".join(escalated))
 
         with self._lock:
             self._spawns += 1

@@ -16,6 +16,7 @@ are hand-written, since App Store review reads the permission prompts.
 
 Usage: scripts/register_locale.py <locale> "<Native Name>" <flag-emoji>
 """
+
 import os
 import re
 import sys
@@ -64,39 +65,46 @@ def main():
         used = set(re.findall(r"E5IP000(\d\d)", text))
         nid = next(f"E5IP000{n:02d}" for n in range(20, 99) if f"{n:02d}" not in used)
 
-        ref = (f'\t\t{nid} /* {loc} */ = {{isa = PBXFileReference; '
-               f'lastKnownFileType = text.plist.strings; name = {tok}; '
-               f'path = {loc}.lproj/InfoPlist.strings; sourceTree = "<group>"; }};')
-        anchor = re.search(r"^\t\tE5IP000\d\d /\* \w[\w-]* \*/ = \{isa = PBXFileReference.*$",
-                           text, re.M)
+        ref = (
+            f"\t\t{nid} /* {loc} */ = {{isa = PBXFileReference; "
+            f"lastKnownFileType = text.plist.strings; name = {tok}; "
+            f'path = {loc}.lproj/InfoPlist.strings; sourceTree = "<group>"; }};'
+        )
+        re.search(r"^\t\tE5IP000\d\d /\* \w[\w-]* \*/ = \{isa = PBXFileReference.*$", text, re.M)
         last = None
-        for m in re.finditer(r"^\t\tE5IP000\d\d /\* [^*]+ \*/ = \{isa = PBXFileReference.*$",
-                             text, re.M):
+        for m in re.finditer(
+            r"^\t\tE5IP000\d\d /\* [^*]+ \*/ = \{isa = PBXFileReference.*$", text, re.M
+        ):
             last = m
-        text = text[:last.end()] + "\n" + ref + text[last.end():]
+        text = text[: last.end()] + "\n" + ref + text[last.end() :]
 
         # knownRegions
-        text = re.sub(r"(knownRegions = \(\n(?:\t+[^\n]*\n)*?)(\t+\);)",
-                      lambda m: m.group(1) + f"\t\t\t\t{tok},\n" + m.group(2),
-                      text, count=1)
+        text = re.sub(
+            r"(knownRegions = \(\n(?:\t+[^\n]*\n)*?)(\t+\);)",
+            lambda m: m.group(1) + f"\t\t\t\t{tok},\n" + m.group(2),
+            text,
+            count=1,
+        )
 
         # InfoPlist.strings variant group
-        text = re.sub(r"(E5IP00010 /\* InfoPlist\.strings \*/ = \{\n\t+isa = PBXVariantGroup;\n"
-                      r"\t+children = \(\n(?:\t+[^\n]*\n)*?)(\t+\);)",
-                      lambda m: m.group(1) + f"\t\t\t\t{nid} /* {loc} */,\n" + m.group(2),
-                      text, count=1)
+        text = re.sub(
+            r"(E5IP00010 /\* InfoPlist\.strings \*/ = \{\n\t+isa = PBXVariantGroup;\n"
+            r"\t+children = \(\n(?:\t+[^\n]*\n)*?)(\t+\);)",
+            lambda m: m.group(1) + f"\t\t\t\t{nid} /* {loc} */,\n" + m.group(2),
+            text,
+            count=1,
+        )
         open(PBX, "w", encoding="utf-8").write(text)
         print(f"pbxproj: added {loc} as {nid}")
 
     # ---- 4: Info.plist CFBundleLocalizations ------------------------------
     text = open(PLIST, encoding="utf-8").read()
-    block = re.search(r"(<key>CFBundleLocalizations</key>\s*<array>)(.*?)(</array>)",
-                      text, re.S)
+    block = re.search(r"(<key>CFBundleLocalizations</key>\s*<array>)(.*?)(</array>)", text, re.S)
     if f"<string>{loc}</string>" in block.group(2):
         print(f"Info.plist: {loc} already listed")
     else:
         new = block.group(2).rstrip() + f"\n\t\t<string>{loc}</string>\n\t"
-        text = text[:block.start(2)] + new + text[block.end(2):]
+        text = text[: block.start(2)] + new + text[block.end(2) :]
         open(PLIST, "w", encoding="utf-8").write(text)
         print(f"Info.plist: added {loc}")
 
@@ -105,11 +113,14 @@ def main():
     if f'LanguageOption(id: "{loc}"' in text:
         print(f"picker: {loc} already present")
     else:
-        m = re.search(r"(private let supportedLanguages: \[LanguageOption\] = \[\n"
-                      r"(?:.*?\n)*?)(\]\n)", text)
+        m = re.search(
+            r"(private let supportedLanguages: \[LanguageOption\] = \[\n"
+            r"(?:.*?\n)*?)(\]\n)",
+            text,
+        )
         entry = f'    LanguageOption(id: "{loc}",{" " * max(1, 6 - len(loc))}'
         entry += f'name: "{native}", flag: "{flag}"),\n'
-        text = text[:m.end(1)] + entry + text[m.end(1):]
+        text = text[: m.end(1)] + entry + text[m.end(1) :]
         open(PICKER, "w", encoding="utf-8").write(text)
         print(f"picker: added {loc} ({native} {flag})")
 

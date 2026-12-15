@@ -27,7 +27,7 @@ import hashlib
 import re
 import threading
 import time
-from collections.abc import Callable, Iterable, Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -66,7 +66,10 @@ _DEVICE_WORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
 # Actions, longest phrase first so "check karo" wins over "check".
 _ACTIONS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("open", ("open", "kholo", "khol", "kholna", "launch", "खोलो", "खोल", "खोलिए", "start")),
-    ("check", ("check karo", "check", "dekho", "dekh", "status", "show", "batao", "देखो", "देख", "बताओ")),
+    (
+        "check",
+        ("check karo", "check", "dekho", "dekh", "status", "show", "batao", "देखो", "देख", "बताओ"),
+    ),
     ("send", ("send", "bhejo", "bhej", "भेजो", "भेज", "milao", "मिलाओ")),
     ("play", ("play", "bajao", "बजाओ", "चलाओ", "chalao")),
     ("search", ("search", "dhoondo", "dhoond", "find", "khoj", "ढूंढो", "खोजो")),
@@ -129,7 +132,9 @@ def detect_device_intent(text: str) -> dict[str, Any]:
     device_hits: list[str] = []
     for name, words in _DEVICE_WORDS:
         for word in words:
-            if re.search(rf"(?<![a-z0-9\u0900-\u097f]){re.escape(word)}(?![a-z0-9\u0900-\u097f])", haystack):
+            if re.search(
+                rf"(?<![a-z0-9\u0900-\u097f]){re.escape(word)}(?![a-z0-9\u0900-\u097f])", haystack
+            ):
                 device = device or name
                 device_hits.append(word)
                 break
@@ -184,7 +189,11 @@ def detect_device_intent(text: str) -> dict[str, Any]:
         "language": (
             "hi"
             if re.search(r"[\u0900-\u097f]", raw)
-            else ("hinglish" if re.search(r"\b(kholo|dekho|bhejo|bajao|dhoondo|karo|pe|par)\b", lowered) else "en")
+            else (
+                "hinglish"
+                if re.search(r"\b(kholo|dekho|bhejo|bajao|dhoondo|karo|pe|par)\b", lowered)
+                else "en"
+            )
         ),
         "text": raw,
     }
@@ -201,8 +210,7 @@ def _engine(kind: str, value: str, allowlist: Sequence[str]) -> str:
         )
     if engine not in allowlist:
         raise ValueError(
-            f"{kind} engine {engine!r} is not in the permissive allowlist "
-            f"({', '.join(allowlist)})"
+            f"{kind} engine {engine!r} is not in the permissive allowlist ({', '.join(allowlist)})"
         )
     return engine
 
@@ -482,9 +490,7 @@ class QuantVoiceManager:
                     created_at=float(self._clock()),
                 )
             )
-            mark = self.watermark(
-                session.owner_id, session.voice_id, session.id, turn_index, reply
-            )
+            mark = self.watermark(session.owner_id, session.voice_id, session.id, turn_index, reply)
             session.turns.append(
                 _Turn(
                     role="assistant",
@@ -509,7 +515,9 @@ class QuantVoiceManager:
             }
 
     # ------------------------------------------------------------- interrupt
-    def interrupt_session(self, session_id: str, *, expected_owner: str | None = None) -> dict[str, Any]:
+    def interrupt_session(
+        self, session_id: str, *, expected_owner: str | None = None
+    ) -> dict[str, Any]:
         """Instant barge-in: stop the assistant at the current turn."""
         with self._lock:
             session = self._session(session_id)

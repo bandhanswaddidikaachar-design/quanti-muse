@@ -238,8 +238,10 @@ export function QuantiLiveVoice() {
     setReply("");
     finalBuf.current = "";
     await startMeter();
-    const rec = recognitionRef.current ?? new Ctor();
-    recognitionRef.current = rec;
+    // A fresh instance per start: react-hooks/immutability forbids mutating a
+    // value that has passed through the ref, and interrupt() has stopped the
+    // previous one already.
+    const rec = new Ctor();
     const route = LANGS[langRef.current] ?? LANGS[0];
     rec.lang = route.tag;
     rec.continuous = true;
@@ -251,6 +253,7 @@ export function QuantiLiveVoice() {
       if (event.error !== "aborted" && event.error !== "no-speech") setError("The microphone is unavailable. Type below instead.");
     };
     rec.onresult = onResult;
+    recognitionRef.current = rec;
     try {
       rec.start();
       setListening(true);

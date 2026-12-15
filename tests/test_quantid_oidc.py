@@ -23,7 +23,9 @@ def oidc_client(
     settings.server.token = "quanti-secret-token"
     monkeypatch.setenv("QUANTI_OIDC_ISSUER", "https://id.quantmail.in/oidc")
     monkeypatch.setenv("QUANTI_OIDC_CLIENT_ID", "quanti-muse")
-    monkeypatch.setenv("QUANTI_OIDC_REDIRECT_URI", "https://quanti.quantrinity.in/auth/quantid/callback")
+    monkeypatch.setenv(
+        "QUANTI_OIDC_REDIRECT_URI", "https://quanti.quantrinity.in/auth/quantid/callback"
+    )
     monkeypatch.setenv("QUANTI_OIDC_ALLOWED_EMAILS", "krish@quantmail.in,owner@example.com")
     svc = MuseService(settings, llm=MockLLM([]))
     app = create_app(settings, svc)
@@ -31,7 +33,9 @@ def oidc_client(
         yield client, svc
 
 
-def test_health_exposes_quantid_oidc_flag(settings: Settings, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_health_exposes_quantid_oidc_flag(
+    settings: Settings, monkeypatch: pytest.MonkeyPatch
+) -> None:
     settings.server.token = "secret-token"
     monkeypatch.delenv("QUANTI_OIDC_ISSUER", raising=False)
     monkeypatch.delenv("QUANTI_OIDC_CLIENT_ID", raising=False)
@@ -45,7 +49,9 @@ def test_health_exposes_quantid_oidc_flag(settings: Settings, monkeypatch: pytes
 
     monkeypatch.setenv("QUANTI_OIDC_ISSUER", "https://id.quantmail.in/oidc")
     monkeypatch.setenv("QUANTI_OIDC_CLIENT_ID", "quanti-muse")
-    monkeypatch.setenv("QUANTI_OIDC_REDIRECT_URI", "https://quanti.quantrinity.in/auth/quantid/callback")
+    monkeypatch.setenv(
+        "QUANTI_OIDC_REDIRECT_URI", "https://quanti.quantrinity.in/auth/quantid/callback"
+    )
     app_on = create_app(settings, MuseService(settings, llm=MockLLM([])))
     with TestClient(app_on) as client:
         health = client.get("/api/health").json()
@@ -95,7 +101,9 @@ def test_quantid_callback_fails_closed_when_allowlist_empty_or_unauthorized(
     settings.server.token = "quanti-secret-token"
     monkeypatch.setenv("QUANTI_OIDC_ISSUER", "https://id.quantmail.in/oidc")
     monkeypatch.setenv("QUANTI_OIDC_CLIENT_ID", "quanti-muse")
-    monkeypatch.setenv("QUANTI_OIDC_REDIRECT_URI", "https://quanti.quantrinity.in/auth/quantid/callback")
+    monkeypatch.setenv(
+        "QUANTI_OIDC_REDIRECT_URI", "https://quanti.quantrinity.in/auth/quantid/callback"
+    )
     monkeypatch.setenv("QUANTI_OIDC_ALLOWED_EMAILS", "")
 
     async def fake_exchange(*_args: Any) -> dict[str, Any]:
@@ -139,7 +147,9 @@ def test_quantid_callback_allows_owner_by_email_or_handle_and_is_single_use(
     # cookie (Wave 6C: the long-lived bearer token must never appear in a URL).
     login1 = client.get("/auth/quantid/login", follow_redirects=False)
     state1 = parse_qs(urlparse(login1.headers["location"]).query)["state"][0]
-    ok1 = client.get(f"/auth/quantid/callback?code=owner-email&state={state1}", follow_redirects=False)
+    ok1 = client.get(
+        f"/auth/quantid/callback?code=owner-email&state={state1}", follow_redirects=False
+    )
     assert ok1.status_code == 303
     assert ok1.headers["cache-control"] == "no-store"
     assert ok1.headers["location"] == "/"
@@ -159,7 +169,9 @@ def test_quantid_callback_allows_owner_by_email_or_handle_and_is_single_use(
     # 2) Allowlisted preferred_username@quantmail.in also succeeds (QuantID recovery-email case)
     login2 = client.get("/auth/quantid/login", follow_redirects=False)
     state2 = parse_qs(urlparse(login2.headers["location"]).query)["state"][0]
-    ok2 = client.get(f"/auth/quantid/callback?code=owner-handle&state={state2}", follow_redirects=False)
+    ok2 = client.get(
+        f"/auth/quantid/callback?code=owner-handle&state={state2}", follow_redirects=False
+    )
     assert ok2.status_code == 303
     assert ok2.headers["location"] == "/"
     assert "quanti_session=" in ok2.headers.get("set-cookie", "")
@@ -167,6 +179,8 @@ def test_quantid_callback_allows_owner_by_email_or_handle_and_is_single_use(
     # 3) Stranger gets 403 fail-closed
     login3 = client.get("/auth/quantid/login", follow_redirects=False)
     state3 = parse_qs(urlparse(login3.headers["location"]).query)["state"][0]
-    denied = client.get(f"/auth/quantid/callback?code=stranger&state={state3}", follow_redirects=False)
+    denied = client.get(
+        f"/auth/quantid/callback?code=stranger&state={state3}", follow_redirects=False
+    )
     assert denied.status_code == 403
     assert len(seen_verifiers) == 3 and all(len(v) > 20 for v in seen_verifiers)
