@@ -1,4 +1,4 @@
-import { KeyRound, LayoutGrid, Lightbulb, Loader2, MessageCircle, Newspaper, SquareCheckBig, WifiOff } from "lucide-react";
+import { Download, Smartphone, KeyRound, LayoutGrid, Lightbulb, Loader2, MessageCircle, Newspaper, SquareCheckBig, WifiOff } from "lucide-react";
 import { lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from "react";
 import { api, setToken } from "./api";
 import { BrandMark } from "./components/BrandMark";
@@ -309,6 +309,27 @@ function TokenGate() {
           {t("Connect")}
         </button>
       </form>
+
+      <div className="mt-10 w-full">
+        <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted">{t("Get the apps")}</p>
+        <div className="mt-2.5 grid grid-cols-2 gap-2">
+          <a
+            href="https://github.com/bandhanswaddidikaachar-design/quanti-muse/releases/latest/download/quanti-debug.apk"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl border border-border bg-surface-2 px-3 text-[13px] font-medium transition hover:border-accent/50 hover:text-fg"
+          >
+            <Smartphone size={15} /> {t("Android APK")}
+          </a>
+          <a
+            href="https://github.com/bandhanswaddidikaachar-design/quanti-muse/releases"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl border border-border bg-surface-2 px-3 text-[13px] font-medium transition hover:border-accent/50 hover:text-fg"
+          >
+            <Download size={15} /> {t("All downloads")}
+          </a>
+        </div>
+        <p className="mt-2 text-[11.5px] text-muted">{t("Desktop and iOS builds ship from the same repository.")}</p>
+      </div>
     </div>
   );
 }

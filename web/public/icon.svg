@@ -1,22 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Quanti">
   <defs>
-    <linearGradient id="qRing" x1="22" y1="18" x2="80" y2="82" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#FF7A00"/>
-      <stop offset="0.52" stop-color="#FF9A3D"/>
-      <stop offset="1" stop-color="#38BDF8"/>
+    <linearGradient id="qg" x1="22" y1="16" x2="80" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF8A1E"/>
+      <stop offset="1" stop-color="#FF5A1F"/>
     </linearGradient>
-    <radialGradient id="qHalo" cx="40%" cy="36%" r="62%">
-      <stop offset="0" stop-color="#FF7A00" stop-opacity="0.55"/>
-      <stop offset="0.6" stop-color="#38BDF8" stop-opacity="0.26"/>
-      <stop offset="1" stop-color="#38BDF8" stop-opacity="0"/>
-    </radialGradient>
-    <filter id="qBlur" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="3"/>
-    </filter>
   </defs>
-  <rect x="1" y="1" width="98" height="98" rx="24" fill="#090A0E" stroke="#2A3040" stroke-width="1"/>
-  <circle cx="50" cy="46" r="22" fill="url(#qHalo)" filter="url(#qBlur)"/>
-  <circle cx="50" cy="46" r="21.5" fill="none" stroke="url(#qRing)" stroke-width="6.5" stroke-linecap="round"/>
-  <path d="M64.8 60.8 L75.4 73.4" fill="none" stroke="url(#qRing)" stroke-width="6.5" stroke-linecap="round"/>
-  <circle cx="57.5" cy="37.5" r="3.1" fill="#FFB870"/>
+  <circle cx="47" cy="45" r="29" fill="none" stroke="url(#qg)" stroke-width="9"
+          stroke-linecap="round" stroke-dasharray="152 29" transform="rotate(45 47 45)"/>
+  <path d="M67 65 L84 82" fill="none" stroke="url(#qg)" stroke-width="9" stroke-linecap="round"/>
+  <path d="M47 31 L50.6 41.4 L61 45 L50.6 48.6 L47 59 L43.4 48.6 L33 45 L43.4 41.4 Z" fill="#FFC08A"/>
 </svg>

@@ -2160,6 +2160,12 @@ const zhCN: Record<string, string> = {
     "在 id.quantmail.in 使用 QuantID 登录。你的会话留在你的设备上，模型调用经 https://ai.quantrinity.in/v1 路由。",
   "Your QuantID session routes model calls through https://ai.quantrinity.in/v1. There is nothing to configure; direct provider keys remain an advanced option.":
     "你的 QuantID 会话经 https://ai.quantrinity.in/v1 路由模型调用。无需任何配置；直接供应商密钥仍是高级选项。",
+  "Android APK":
+    "Android 安装包",
+  "All downloads":
+    "全部下载",
+  "Desktop and iOS builds ship from the same repository.":
+    "桌面版和 iOS 版可在同一代码仓库构建。",
 };
 
 export default zhCN;
