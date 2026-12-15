@@ -154,7 +154,7 @@ class QuantHandsAccessibilityService : AccessibilityService() {
         val gesture = GestureDescription.Builder().addStroke(stroke).build()
         val accepted = dispatchGesture(
             gesture,
-            object : GestureDescription.GestureResultCallback() {
+            object : AccessibilityService.GestureResultCallback() {
                 override fun onCompleted(gestureDescription: GestureDescription?) {
                     Log.d(TAG, "$label completed")
                 }
