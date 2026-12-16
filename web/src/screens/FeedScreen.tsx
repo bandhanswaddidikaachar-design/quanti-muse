@@ -11,6 +11,7 @@ import {
   MessageCircle,
   MessageCircleQuestion,
   Moon,
+  Newspaper,
   ShieldAlert,
   SlidersHorizontal,
   Sparkles,
@@ -19,6 +20,7 @@ import {
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
 import { api } from "../api";
 import { ConnectedContextSettings } from "../components/ConnectedContextSettings";
+import { EmptyState } from "../components/EmptyState";
 import { PublicWatchSettings } from "../components/PublicWatchSettings";
 import { LoadError } from "../components/LoadError";
 import { Markdown } from "../components/Markdown";
@@ -187,12 +189,30 @@ export function FeedScreen() {
             {!introAck && <IntroCard instructions={posts?.instructions ?? ""} onEdit={() => setSettingsOpen(true)} onAck={ackIntro} />}
             {noPosts && (
               <>
-                <StaticCard
-                  emoji="🖼️"
+                <EmptyState
+                  icon={<Newspaper size={24} />}
                   title={t("No new posts yet")}
                   body={t("When something in your goals, calendar or recent conversations is worth following up, a post can appear here.")}
-                />
-                <StaticCard emoji="📝" title={t("Steer it with one sentence")} body={t("Open Feed settings to choose what to prepare and when to check.")} />
+                  action={
+                    writing ? (
+                      <span className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-surface-2 px-6 text-[14.5px] font-medium text-fg">
+                        <Loader2 size={17} className="animate-spin text-accent" /> {t("Writing…")}
+                      </span>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => void writeNow()}
+                        className="inline-flex min-h-11 items-center justify-center rounded-full bg-accent px-6 text-[14.5px] font-semibold text-accent-fg transition active:scale-[0.98]"
+                      >
+                        {t("Prepare now")}
+                      </button>
+                    )
+                  }
+                >
+                  <button type="button" onClick={() => setSettingsOpen(true)} className="rounded-full px-3 py-1 text-[12.5px] text-muted transition hover:text-fg">
+                    {t("Steer it with one sentence")}
+                  </button>
+                </EmptyState>
                 {state.settings && !state.settings.llm_ready && (
                   <FeedCard>
                     <button type="button" onClick={() => setTab("you")} className="flex w-full items-center gap-2 p-4 text-left text-[14px] text-muted">
@@ -200,19 +220,6 @@ export function FeedScreen() {
                     </button>
                   </FeedCard>
                 )}
-                <FeedCard>
-                  <div className="p-4">
-                    {writing ? (
-                      <div className="flex items-center justify-center gap-2.5 text-[15px]">
-                        <Loader2 size={18} className="animate-spin text-accent" /> {t("Writing…")}
-                      </div>
-                    ) : (
-                      <button type="button" onClick={() => void writeNow()} className="h-[46px] w-full rounded-full bg-accent text-[15px] font-semibold text-accent-fg">
-                        {t("Prepare now")}
-                      </button>
-                    )}
-                  </div>
-                </FeedCard>
               </>
             )}
           </>
@@ -455,20 +462,6 @@ function IntroCard({ instructions, onEdit, onAck }: { instructions: string; onEd
           <button type="button" onClick={onAck} className="rounded-full bg-accent px-6 py-2.5 text-[15px] font-semibold text-accent-fg">
             {t("Got it")}
           </button>
-        </div>
-      </div>
-    </FeedCard>
-  );
-}
-
-function StaticCard({ emoji, title, body }: { emoji: string; title: string; body: string }) {
-  return (
-    <FeedCard>
-      <div className="flex items-start gap-3 p-3.5">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-surface-2 text-[22px] leading-none">{emoji}</div>
-        <div className="min-w-0 flex-1">
-          <div className="text-[16px] font-semibold leading-[22px]">{title}</div>
-          <p className="mt-1 text-[15px] leading-[22px] text-fg/85">{body}</p>
         </div>
       </div>
     </FeedCard>

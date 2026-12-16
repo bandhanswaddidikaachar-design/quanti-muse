@@ -1,3 +1,4 @@
+import { ChevronDown } from "lucide-react";
 import type { ReactNode } from "react";
 import type { Profile, Status } from "../types";
 import { cx } from "../util";
@@ -86,7 +87,10 @@ export function MuseNamePill({
 }) {
   const inner = (
     <>
-      <span className="max-w-[240px] truncate text-[14px] leading-[18px] text-fg">{name}</span>
+      <span className="flex max-w-[240px] items-center gap-0.5">
+        <span className="truncate text-[14px] leading-[18px] text-fg">{name}</span>
+        {onClick && <ChevronDown size={12} className="shrink-0 text-muted" aria-hidden />}
+      </span>
       {statusLine && (
         <span className={cx("mt-0.5 flex max-w-[240px] items-center gap-1 text-[11.5px] leading-[14px]", statusTone === "accent" ? "text-accent" : "text-muted")}>
           {spinning && <span className="h-2.5 w-2.5 shrink-0 animate-spin rounded-full border-[1.5px] border-current border-t-transparent" />}

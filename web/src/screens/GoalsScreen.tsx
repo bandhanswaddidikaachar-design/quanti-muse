@@ -15,10 +15,12 @@ import {
   Sparkles,
   Square,
   SquareCheck,
+  SquareCheckBig,
   Trash2,
 } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { api } from "../api";
+import { EmptyState } from "../components/EmptyState";
 import { MuseRoundButton } from "../components/MuseHeader";
 import { Sheet } from "../components/Sheet";
 import { StarNudgeOnce } from "../components/StarNudge";
@@ -125,7 +127,20 @@ export function GoalsScreen() {
         <StarNudgeOnce moment="goal_done" due={goalDone} className="mx-4 mb-3" />
         <SectionHeader label={t("Tracking")} dot onAdd={() => createRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })} />
         {tracked.length === 0 ? (
-          <p className="px-5 pb-3 text-[13px] text-muted">{t("Nothing tracked yet")}</p>
+          <EmptyState
+            icon={<SquareCheckBig size={24} />}
+            title={t("Nothing tracked yet")}
+            body={t("Tell me what you're working on and I'll shape a plan you can keep track of here.")}
+            action={
+              <button
+                type="button"
+                onClick={() => setCreating(true)}
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-accent px-6 text-[14.5px] font-semibold text-accent-fg transition active:scale-[0.98]"
+              >
+                <Plus size={17} /> {t("Create a goal")}
+              </button>
+            }
+          />
         ) : (
           tracked.map((g) => <GoalRow key={g.id} goal={g} onOpen={() => setSelected(g.id)} onToggle={() => void toggleDone(g)} />)
         )}

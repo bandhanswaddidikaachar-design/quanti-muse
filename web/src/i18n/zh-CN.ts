@@ -1784,6 +1784,9 @@ const zhCN: Record<string, string> = {
   // Goals, the phone's page
   "Nothing tracked yet": "尚未追踪任何内容",
   "Create a goal": "创建目标",
+  "Tell me what you're working on and I'll shape a plan you can keep track of here.": "告诉我你正在忙什么，我会帮你整理成一份可以在这里追踪的计划。",
+  // the More sheet behind the tab bar
+  Channels: "频道",
   "Pick a category and tell me the goal you have in mind. I'll shape a plan with you and keep improving it as you go.": "选一个类别，告诉我你心里的目标。我会和你一起定出计划，并在推进过程中不断调整。",
   "Create a {category} goal": "创建{category}目标",
   "First, we'll shape the goal together in the chat. I'll ask a few questions so I understand exactly what you're after.": "首先，我们将在聊天中一起完善目标。我会问几个问题，准确了解你的目标。",

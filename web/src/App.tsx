@@ -1,7 +1,8 @@
-import { Download, Smartphone, KeyRound, LayoutGrid, Lightbulb, Loader2, MessageCircle, Newspaper, SquareCheckBig, WifiOff } from "lucide-react";
+import { Brain, Download, Globe, LayoutGrid, Lightbulb, Loader2, MessageCircle, MonitorSmartphone, MoreHorizontal, Newspaper, Send, SlidersHorizontal, Smartphone, SquareCheckBig, UserRound, Wand2, WifiOff, KeyRound } from "lucide-react";
 import { lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from "react";
 import { api } from "./api";
 import { BrandMark } from "./components/BrandMark";
+import { Sheet } from "./components/Sheet";
 import { ScreenBoundary } from "./components/ScreenBoundary";
 import { QuantyLiveVoice } from "./components/QuantyLiveVoice";
 import { DesktopRemoteHint } from "./components/DesktopRemoteHint";
@@ -61,6 +62,17 @@ export default function App() {
   const composerDrafts = useMemo(() => ({ scope: draftScope, texts: new Map<string, string>() }), [draftScope]);
   const firstSignIn = useFirstSignIn();
   const t = useT();
+  const [moreOpen, setMoreOpen] = useState(false);
+  const moreLinks: Array<{ id: Tab; label: string; icon: ReactNode }> = [
+    { id: "memory", label: t("Memory"), icon: <Brain size={19} /> },
+    { id: "skills", label: t("Skills"), icon: <Wand2 size={19} /> },
+    { id: "connections", label: t("Connections"), icon: <Globe size={19} /> },
+    { id: "channels", label: t("Channels"), icon: <Send size={19} /> },
+    { id: "devices", label: t("Devices"), icon: <MonitorSmartphone size={19} /> },
+    { id: "you", label: t("Settings"), icon: <SlidersHorizontal size={19} /> },
+    { id: "account", label: t("Account"), icon: <UserRound size={19} /> },
+  ];
+  const onMoreTab = !TABS.some((x) => x.id === state.tab);
 
   // The document title follows the agent's name.
   useEffect(() => {
@@ -169,18 +181,14 @@ export default function App() {
           </Suspense>
           </ScreenBoundary>
         </main>
-        {/* Muse's bottom bar, as the Android app draws it: a floating frosted-glass pill, five glyphs,
-            icons only. The pill sits 12px above the bottom edge, blurs what is behind it and carries
-            a hairline edge; the current tab shows its filled glyph on an ink indicator (black in the
-            light theme, white in the dark one, the glyph in the opposite colour), the others stay
-            outlined in the muted grey. No labels: the fill and the indicator are the
-            state. The pill is as wide as the chat's composer above it (the same 12px from the sides,
-            `px-3` on the Composer's form), 420px at most and centred on a wider screen; the five
-            slots share it equally and the indicator disc keeps its 60 by 46 inside the slot. In lite
-            (the phone in the showcase) it shows whatever the width; otherwise a wide window has the
-            sidebar instead. The nav itself lets taps through to the screen; only the pill takes them. */}
+        {/* Muse's detached pill bar: a frosted floating pill with six equal slots — the five
+            destinations and More — lifted 12px off the bottom edge. The active tab sits in a
+            soft filled pill (white/12 on the OLED black, ink/10 in the light theme); the others
+            stay outlined in muted grey. In lite (the phone in the showcase) it shows whatever
+            the width; otherwise a wide window has the sidebar instead. The nav itself lets taps
+            through to the screen; only the pill takes them. */}
         <nav className={cx("tabbar-float pointer-events-none absolute inset-x-0 z-20 flex justify-center px-3", !state.lite && "wide:hidden")}>
-          <ul className="pointer-events-auto flex w-full max-w-[420px] items-center gap-0.5 rounded-full bg-surface-2/55 px-3.5 py-1.5 ring-1 ring-border/50 backdrop-blur-2xl">
+          <ul className="pointer-events-auto flex w-full max-w-[420px] items-center gap-0.5 rounded-full border border-border bg-surface/95 px-2 py-1.5 shadow-lg backdrop-blur-xl">
             {TABS.map((tab) => {
               const active = state.tab === tab.id;
               const badge = tab.id === "chat" ? pendingApprovals : tab.id === "feed" ? feedUnseen : tab.id === "goals" ? proposals : 0;
@@ -191,12 +199,12 @@ export default function App() {
                     onClick={() => setTab(tab.id)}
                     aria-label={t(tab.label)}
                     aria-current={active ? "page" : undefined}
-                    className={cx("flex h-[46px] w-full items-center justify-center", active ? "text-ink-fg" : "text-muted hover:text-fg")}
+                    className={cx("flex h-[46px] w-full items-center justify-center transition-colors", active ? "text-fg dark:text-white" : "text-muted hover:text-fg")}
                   >
-                    <span className={cx("relative flex h-[46px] w-full max-w-[60px] items-center justify-center rounded-full transition-colors duration-300", active && "bg-ink dark:shadow-[0_6px_20px_-6px_rgb(139_108_255/0.55)]")}>
+                    <span className={cx("relative flex h-[46px] w-full max-w-[60px] items-center justify-center rounded-full transition-colors duration-200", active && "bg-fg/10 dark:bg-white/12")}>
                       {tab.icon(active)}
                       {badge > 0 && (
-                        <span className="absolute right-2.5 top-1 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white">
+                        <span className="absolute right-1 top-0.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white">
                           {badge}
                         </span>
                       )}
@@ -205,10 +213,49 @@ export default function App() {
                 </li>
               );
             })}
+            <li className="min-w-0 flex-1">
+              <button
+                type="button"
+                onClick={() => setMoreOpen(true)}
+                aria-label={t("More")}
+                aria-haspopup="dialog"
+                aria-expanded={moreOpen}
+                className={cx("flex h-[46px] w-full items-center justify-center transition-colors", onMoreTab || moreOpen ? "text-fg dark:text-white" : "text-muted hover:text-fg")}
+              >
+                <span className={cx("relative flex h-[46px] w-full max-w-[60px] items-center justify-center rounded-full transition-colors duration-200", (onMoreTab || moreOpen) && "bg-fg/10 dark:bg-white/12")}>
+                  <MoreHorizontal size={25} strokeWidth={onMoreTab || moreOpen ? 2 : 1.7} />
+                </span>
+              </button>
+            </li>
           </ul>
         </nav>
       </div>
       <ChatsDrawer />
+      <Sheet open={moreOpen} onClose={() => setMoreOpen(false)} title={t("More")}>
+        <nav aria-label={t("More")} className="space-y-0.5 pb-2">
+          {moreLinks.map((item) => {
+            const active = state.tab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  setMoreOpen(false);
+                  setTab(item.id);
+                }}
+                aria-current={active ? "page" : undefined}
+                className={cx(
+                  "flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-left text-[15px] font-medium transition",
+                  active ? "bg-surface-2 text-fg" : "text-fg/90 hover:bg-surface-2",
+                )}
+              >
+                <span className={active ? "text-accent" : "text-muted"}>{item.icon}</span>
+                <span className="min-w-0 flex-1 truncate">{item.label}</span>
+              </button>
+            );
+          })}
+        </nav>
+      </Sheet>
       <FileViewer path={state.viewer} onClose={() => openFile(null)} />
       <QuantyLiveVoice />
       {firstSteps}

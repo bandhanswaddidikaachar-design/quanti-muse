@@ -332,15 +332,18 @@ export function ApprovalCard({
         )}
         {pending ? (
           <div className="flex flex-col gap-2 px-4 pb-4 pt-2">
+            {/* Muse's stacked option chips inside the bubble: the allow paths carry a check,
+                the standing scopes sit in soft rounded rows, and Deny carries the cross. */}
             <button
               type="button"
               onClick={() => decide(true, "once")}
               disabled={deciding}
-              className="h-[46px] w-full rounded-full bg-accent text-[15px] font-semibold text-accent-fg transition active:scale-[0.98] disabled:opacity-60"
+              className="flex min-h-[46px] w-full items-center gap-2.5 rounded-[16px] bg-accent px-4 py-2.5 text-left text-[15px] font-semibold text-accent-fg transition active:scale-[0.99] disabled:opacity-60"
             >
-              {t("Allow once")}
+              <Check size={17} className="shrink-0" />
+              <span className="min-w-0 flex-1">{t("Allow once")}</span>
             </button>
-            {/* the phone's two grey pills — this conversation, always — the other scopes behind "more" */}
+            {/* the phone's grey chips — this conversation, always — the other scopes behind "more" */}
             {standing
               .filter((scope) => more || scope === "conversation" || scope === "always")
               .map((scope) => (
@@ -349,9 +352,10 @@ export function ApprovalCard({
                   type="button"
                   onClick={() => decide(true, scope)}
                   disabled={deciding}
-                  className="h-11 w-full truncate rounded-full bg-surface-2 px-4 text-[15px] font-medium transition active:scale-[0.98] disabled:opacity-60"
+                  className="flex min-h-11 w-full items-center gap-2.5 rounded-[16px] bg-surface-2 px-4 py-2.5 text-left text-[14.5px] font-medium transition active:scale-[0.99] disabled:opacity-60"
                 >
-                  {scopeLabel(scope, event.tool, event.target, event.args)}
+                  <Check size={16} className="shrink-0 text-muted" />
+                  <span className="min-w-0 flex-1 truncate">{scopeLabel(scope, event.tool, event.target, event.args)}</span>
                 </button>
               ))}
             {reasonOpen && (
@@ -370,9 +374,10 @@ export function ApprovalCard({
               type="button"
               onClick={() => decide(false, "once")}
               disabled={deciding}
-              className="h-11 w-full rounded-full bg-surface-2 text-[15px] font-medium transition active:scale-[0.98] disabled:opacity-60"
+              className="flex min-h-11 w-full items-center gap-2.5 rounded-[16px] bg-surface-2 px-4 py-2.5 text-left text-[14.5px] font-medium transition active:scale-[0.99] disabled:opacity-60"
             >
-              {t("Deny")}
+              <X size={16} className="shrink-0 text-muted" />
+              <span className="min-w-0 flex-1">{t("Deny")}</span>
             </button>
             {!reasonOpen && (
               <button type="button" className="self-center text-[12.5px] text-muted" onClick={() => setReasonOpen(true)}>

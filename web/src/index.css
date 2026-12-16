@@ -185,15 +185,15 @@ html.desktop[data-platform="darwin"] .titlebar-room {
 .safe-bottom {
   padding-bottom: env(safe-area-inset-bottom);
 }
-/* The floating tab bar (App.tsx). The pill is 58px tall (46px slots inside 6px of padding)
-   and floats 12px above the bottom edge, over the safe area; `tabbar-room` is the same 70px as
-   padding under the screens, so nothing scrolls under the pill and the chat's composer stays
-   above it. Both are `@utility`, not plain classes, so `wide:pb-0` on the same element wins. */
+/* The detached pill tab bar (App.tsx). The pill is 60px tall (46px slots inside 6px of padding
+   and a 1px border) and floats 12px above the bottom edge, over the safe area; `tabbar-room` is
+   74px under the screens, so nothing scrolls under the pill and the chat's composer stays above
+   it. Both are `@utility`, not plain classes, so `wide:pb-0` on the same element wins. */
 @utility tabbar-float {
   bottom: calc(12px + env(safe-area-inset-bottom));
 }
 @utility tabbar-room {
-  padding-bottom: calc(70px + env(safe-area-inset-bottom));
+  padding-bottom: calc(74px + env(safe-area-inset-bottom));
 }
 
 /* The chat's header is a scrim, not a bar (ChatScreen.tsx): it lies over the conversation, which
