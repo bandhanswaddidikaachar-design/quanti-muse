@@ -193,7 +193,7 @@ export default function App() {
                     aria-current={active ? "page" : undefined}
                     className={cx("flex h-[46px] w-full items-center justify-center", active ? "text-ink-fg" : "text-muted hover:text-fg")}
                   >
-                    <span className={cx("relative flex h-[46px] w-full max-w-[60px] items-center justify-center rounded-full transition-colors duration-300", active && "bg-ink dark:shadow-[0_6px_20px_-6px_rgb(255_122_26/0.55)]")}>
+                    <span className={cx("relative flex h-[46px] w-full max-w-[60px] items-center justify-center rounded-full transition-colors duration-300", active && "bg-ink dark:shadow-[0_6px_20px_-6px_rgb(139_108_255/0.55)]")}>
                       {tab.icon(active)}
                       {badge > 0 && (
                         <span className="absolute right-2.5 top-1 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white">
@@ -272,9 +272,9 @@ function TokenGate() {
 
   return (
     <div className="relative mx-auto flex h-[100dvh] max-w-md flex-col items-center justify-center overflow-y-auto px-6 py-10 text-center">
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[42vh] bg-[radial-gradient(ellipse_at_top,rgb(255_122_26/0.12),transparent_65%)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[42vh] bg-[radial-gradient(ellipse_at_top,rgb(139_108_255/0.14),transparent_65%)]" />
       <div className="relative flex w-full flex-col items-center">
-      <BrandMark size={96} className="drop-shadow-[0_16px_36px_rgb(255_122_26/0.25)]" />
+      <BrandMark size={96} className="drop-shadow-[0_16px_36px_rgb(139_108_255/0.30)]" />
       <h1 className="mt-5 text-[38px] font-extrabold leading-none tracking-tight">Quanty</h1>
       <p className="mt-2.5 text-[14.5px] text-muted">{t("Your personal AI agent — on every device you own")}</p>
       <p className="mt-5 max-w-[340px] text-[13px] leading-relaxed text-muted">
