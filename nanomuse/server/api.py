@@ -71,6 +71,7 @@ import contextlib
 import hashlib
 import hmac
 import html
+import json
 import mimetypes
 import os
 import secrets
@@ -84,7 +85,14 @@ from urllib.parse import urlencode
 import httpx
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response
+from fastapi.responses import (
+    FileResponse,
+    HTMLResponse,
+    JSONResponse,
+    RedirectResponse,
+    Response,
+    StreamingResponse,
+)
 from pydantic import BaseModel, Field
 
 from nanomuse.avatar.studio import StudioError
@@ -96,6 +104,7 @@ from nanomuse.fences import MAX_NAME
 from nanomuse.hub.client import HubError
 from nanomuse.llm.chatgpt import ChatGPTError
 from nanomuse.logger import logger
+from nanomuse.schema import Message, Role
 from nanomuse.server import data_export, tickets
 from nanomuse.server.channels_api import install_channels
 from nanomuse.server.events import MAIN_THREAD
@@ -709,6 +718,28 @@ class AuthTokenBody(BaseModel):
     token: str = Field(min_length=1, max_length=512)
 
 
+class OpenAIChatMessage(BaseModel):
+    """One message of an OpenAI chat completion (``POST /v1/chat/completions``)."""
+
+    role: str = Field(min_length=1, max_length=32)
+    # A plain string, or OpenAI content parts ([{"type": "text", "text": ...}, ...]);
+    # parts are flattened to text by the facade (no image upload path here).
+    content: Any = ""
+
+
+class OpenAIChatBody(BaseModel):
+    """An OpenAI-compatible chat completion request (the /v1 facade)."""
+
+    model: str = Field(default="", max_length=200)
+    messages: list[OpenAIChatMessage] = Field(min_length=1, max_length=200)
+    stream: bool = False
+    # Accepted for OpenAI compatibility; the configured LLM's ask() takes no
+    # temperature, so it is deliberately not forwarded (see the facade below).
+    temperature: float | None = None
+    max_tokens: int | None = Field(default=None, ge=1, le=1_000_000)
+    max_completion_tokens: int | None = Field(default=None, ge=1, le=1_000_000)
+
+
 # The Phase-2 license replacement matrix, mirrored from LICENSE_REPLACEMENT_ROADMAP.md so
 # the app can show it without reading the repository at runtime.
 QUANTI_LICENSE_ROADMAP: tuple[dict[str, Any], ...] = (
@@ -1093,6 +1124,232 @@ def create_app(settings: Settings, service: MuseService | None = None) -> FastAP
         if svc.starting:
             out["starting"] = svc.starting
         return out
+
+    # ------------------------------------------------------------------ OpenAI-compatible facade
+    # Wave 12A: GET /v1/models + POST /v1/chat/completions so any OpenAI-compatible
+    # client (the Android "OpenAI / Compatible API" provider: Base URL .../v1 + the
+    # instance access token as API key) works end-to-end against this server.
+    #
+    # Bridge choice: call the configured LLM directly (``svc.app.llm.ask``). Its API
+    # is a simple stateless stream -- ask(messages, on_delta=..., max_tokens=...) ->
+    # LLMResponse -- so the facade is a pure protocol translation with no thread,
+    # bus subscription or agent/tool loop involved (OpenAI semantics are stateless
+    # chat, not the agent loop). ``temperature`` is accepted but not forwarded: ask()
+    # takes no temperature. Registered here, before the SPA catch-all, like /api/health.
+    def _v1_model_id() -> str:
+        model = str(getattr(getattr(svc.settings, "llm", None), "model", "") or "").strip()
+        return model or "mantle"
+
+    def _openai_error(status_code: int, message: str, error_type: str) -> JSONResponse:
+        return JSONResponse(
+            status_code=status_code,
+            content={"error": {"message": message, "type": error_type}},
+        )
+
+    def _v1_auth(request: Request) -> JSONResponse | None:
+        """The existing server auth (Bearer token OR signed quanti_session cookie),
+        with its 401 re-shaped to the OpenAI error envelope clients expect."""
+        try:
+            auth(request)
+        except HTTPException as exc:
+            detail = (
+                exc.detail
+                if isinstance(exc.detail, str) and exc.detail
+                else "invalid or missing token"
+            )
+            return _openai_error(401, detail, "invalid_request_error")
+        return None
+
+    def _openai_text(content: Any) -> str:
+        if isinstance(content, str):
+            return content
+        if isinstance(content, list):
+            parts: list[str] = []
+            for part in content:
+                if isinstance(part, str):
+                    parts.append(part)
+                elif isinstance(part, dict):
+                    text = part.get("text") or part.get("content") or ""
+                    if isinstance(text, str):
+                        parts.append(text)
+            return "".join(parts)
+        if isinstance(content, dict):
+            text = content.get("text") or content.get("content") or ""
+            return text if isinstance(text, str) else ""
+        return "" if content is None else str(content)
+
+    def _openai_messages(body: OpenAIChatBody) -> list[Message]:
+        roles = {
+            "system": Role.SYSTEM,
+            "developer": Role.SYSTEM,
+            "user": Role.USER,
+            "assistant": Role.ASSISTANT,
+            "tool": Role.TOOL,
+            "function": Role.TOOL,
+        }
+        messages: list[Message] = []
+        for item in body.messages:
+            role = roles.get(item.role.strip().lower())
+            if role is None:
+                raise ValueError(f"unsupported role: {item.role!r}")
+            messages.append(Message(role=role, content=_openai_text(item.content)))
+        return messages
+
+    @app.get("/healthz", include_in_schema=False)
+    async def healthz() -> dict[str, Any]:
+        """The relay/Android probe target (unauthenticated, like /api/health)."""
+        return {"ok": True, "version": svc.settings_view()["version"], "service": "quanti"}
+
+    @app.get("/v1/models", include_in_schema=False)
+    async def v1_models(request: Request) -> Response:
+        if (denied := _v1_auth(request)) is not None:
+            return denied
+        return JSONResponse(
+            {
+                "object": "list",
+                "data": [
+                    {
+                        "id": _v1_model_id(),
+                        "object": "model",
+                        "created": int(time.time()),
+                        "owned_by": "quanti",
+                    }
+                ],
+            }
+        )
+
+    @app.post("/v1/chat/completions", include_in_schema=False)
+    async def v1_chat_completions(request: Request, body: OpenAIChatBody) -> Response:
+        if (denied := _v1_auth(request)) is not None:
+            return denied
+        try:
+            messages = _openai_messages(body)
+        except ValueError as exc:
+            return _openai_error(400, str(exc), "invalid_request_error")
+        model_id = _v1_model_id()
+        created = int(time.time())
+        completion_id = f"chatcmpl-{uuid.uuid4().hex}"
+        max_tokens = body.max_tokens if body.max_tokens is not None else body.max_completion_tokens
+        llm = svc.app.llm
+
+        if not body.stream:
+            try:
+                resp = await llm.ask(messages, tools=None, max_tokens=max_tokens)
+            except Exception as exc:  # noqa: BLE001 - upstream detail may carry secrets/URLs
+                logger.warning("v1 chat completion failed: {}", type(exc).__name__)
+                return _openai_error(502, "model provider unavailable", "upstream_error")
+            finish_reason = (
+                resp.finish_reason if resp.finish_reason in ("stop", "length") else "stop"
+            )
+            usage_raw = resp.usage if isinstance(resp.usage, dict) else {}
+
+            def _usage_int(key: str) -> int:
+                value = usage_raw.get(key)
+                return value if isinstance(value, int) and not isinstance(value, bool) else 0
+
+            prompt_tokens = _usage_int("prompt_tokens")
+            completion_tokens = _usage_int("completion_tokens")
+            total_tokens = _usage_int("total_tokens") or prompt_tokens + completion_tokens
+            return JSONResponse(
+                {
+                    "id": completion_id,
+                    "object": "chat.completion",
+                    "created": created,
+                    "model": model_id,
+                    "choices": [
+                        {
+                            "index": 0,
+                            "message": {"role": "assistant", "content": resp.content or ""},
+                            "finish_reason": finish_reason,
+                        }
+                    ],
+                    "usage": {
+                        "prompt_tokens": prompt_tokens,
+                        "completion_tokens": completion_tokens,
+                        "total_tokens": total_tokens,
+                    },
+                }
+            )
+
+        queue: asyncio.Queue[str | None] = asyncio.Queue()
+        loop = asyncio.get_running_loop()
+        holder: dict[str, Any] = {}
+
+        async def _run() -> None:
+            def _on_delta(text: str) -> None:
+                loop.call_soon_threadsafe(queue.put_nowait, text)
+
+            try:
+                holder["resp"] = await llm.ask(
+                    messages, tools=None, on_delta=_on_delta, max_tokens=max_tokens
+                )
+            except Exception as exc:  # noqa: BLE001 - surfaced as an SSE error below
+                holder["error"] = type(exc).__name__
+                logger.warning("v1 streaming chat completion failed: {}", holder["error"])
+            finally:
+                loop.call_soon_threadsafe(queue.put_nowait, None)
+
+        def _chunk(delta: dict[str, Any], finish_reason: str | None) -> str:
+            payload = {
+                "id": completion_id,
+                "object": "chat.completion.chunk",
+                "created": created,
+                "model": model_id,
+                "choices": [{"index": 0, "delta": delta, "finish_reason": finish_reason}],
+            }
+            return f"data: {json.dumps(payload, ensure_ascii=False)}\n\n"
+
+        async def _stream() -> AsyncIterator[str]:
+            task = asyncio.create_task(_run(), name="v1-chat-completions")
+            try:
+                yield _chunk({"role": "assistant"}, None)
+                while True:
+                    try:
+                        delta_text = await asyncio.wait_for(queue.get(), timeout=15.0)
+                    except TimeoutError:
+                        if task.done():
+                            break
+                        yield ": keep-alive\n\n"
+                        continue
+                    if delta_text is None:
+                        break
+                    if delta_text:
+                        yield _chunk({"content": delta_text}, None)
+                await task
+                if "error" in holder:
+                    yield (
+                        "data: "
+                        + json.dumps(
+                            {
+                                "error": {
+                                    "message": "model provider unavailable",
+                                    "type": "upstream_error",
+                                }
+                            },
+                            ensure_ascii=False,
+                        )
+                        + "\n\n"
+                    )
+                else:
+                    resp = holder.get("resp")
+                    finish_reason = (
+                        resp.finish_reason
+                        if resp is not None and resp.finish_reason in ("stop", "length")
+                        else "stop"
+                    )
+                    yield _chunk({}, finish_reason)
+                yield "data: [DONE]\n\n"
+            finally:
+                if not task.done():
+                    task.cancel()
+                    with contextlib.suppress(asyncio.CancelledError, Exception):
+                        await task
+
+        return StreamingResponse(
+            _stream(),
+            media_type="text/event-stream",
+            headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+        )
 
     @app.get("/auth/quantid/login", include_in_schema=False)
     async def quantid_login(request: Request) -> Response:
