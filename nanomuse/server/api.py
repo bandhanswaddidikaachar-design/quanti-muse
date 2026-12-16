@@ -2238,15 +2238,27 @@ def create_app(settings: Settings, service: MuseService | None = None) -> FastAP
     async def cloud_status() -> dict[str, Any]:
         return svc.hub.account_view()
 
+    # The relay's public figures barely move: keep one copy for an hour so every boot
+    # does not wait on cloud.nanomuse.cn (the slowest call on the chat-entry burst, 0.5-0.6 s).
+    cloud_config_cache: dict[str, Any] = {"at": 0.0, "data": None}
+
     @app.get("/api/cloud/config", dependencies=dep)
     async def cloud_config() -> dict[str, Any]:
         """The relay's public figures — the allowance a new account gets, the invite bonus,
         whether sign-up is open, the repository to star — so the app prints the relay's
         numbers, not its own (relay 0.15). An older relay or no relay: ``{}``."""
+        now = time.time()
+        cached = cloud_config_cache.get("data")
+        if cached is not None and now - float(cloud_config_cache.get("at") or 0) < 3600:
+            return cached
         try:
-            return await svc.hub.cloud.config()
+            data = await svc.hub.cloud.config()
         except CloudError:
-            return {}
+            # An unreachable relay must not stall boot; keep the last copy if we have one.
+            return cached if cached is not None else {}
+        cloud_config_cache["at"] = now
+        cloud_config_cache["data"] = data
+        return data
 
     @app.post("/api/cloud/code", dependencies=dep)
     async def cloud_code(body: CloudCodeBody) -> dict[str, Any]:
