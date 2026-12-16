@@ -45,10 +45,12 @@ function clipMood(mood: string): ClipMood {
   return mood === "working" || mood === "waiting" || mood === "happy" ? mood : "idle";
 }
 
-/** The dragon's clip for a mood — a few seconds, looping, back in the starting pose at the end. */
+/** The dragon's clip for a mood — a few seconds, looping, back in the starting pose at the end.
+ *  WebM/VP9 at 512px: 36–71 KB per clip instead of 196–296 KB of H.264 (a still poster shows first;
+ *  a browser that cannot play WebM keeps the still through Avatar's onError). */
 export function dragonClipUrl(mood: string): string | null {
   if (mood === "error") return null;
-  return `/avatars/dragon-${clipMood(mood)}.mp4`;
+  return `/avatars/dragon-${clipMood(mood)}.webm`;
 }
 
 /**
