@@ -626,6 +626,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       const u = new URL(window.location.href);
       if (u.searchParams.get("session") === "1") {
         localStorage.setItem("quanti_session_hint", "1");
+        // A QuantID sign-in IS the runtime session already: the cloud door's
+        // question is answered, so step past it (same marker as "Use your own
+        // API key instead"). Without this the door came back after every login.
+        localStorage.setItem(SIGN_IN_SKIPPED_KEY, "1");
+        dispatch({ type: "signInSkipped" });
         u.searchParams.delete("session");
         window.history.replaceState({}, "", u.toString());
       }
