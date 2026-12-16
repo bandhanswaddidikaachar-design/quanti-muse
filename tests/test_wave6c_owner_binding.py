@@ -120,3 +120,10 @@ def test_ws_accepts_session_cookie(quanti_client: TestClient) -> None:
     with quanti_client.websocket_connect("/ws") as ws:
         hello = ws.receive_json()
         assert hello.get("kind") == "hello"
+
+
+def test_voice_interrupt_without_session_is_ok(quanti_client: TestClient) -> None:
+    # The voice panel interrupts on open with no session yet; that must be ok, not 422.
+    resp = quanti_client.post("/api/quanti/voice/interrupt", json={}, headers=AUTH)
+    assert resp.status_code == 200, resp.text
+    assert resp.json().get("ok") is True

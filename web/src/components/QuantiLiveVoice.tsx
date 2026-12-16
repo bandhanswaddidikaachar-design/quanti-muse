@@ -118,7 +118,9 @@ export function QuantiLiveVoice() {
   const interrupt = useCallback(() => {
     if (speakable()) window.speechSynthesis.cancel();
     setSpeaking(false);
-    void api.voiceInterrupt(sessionRef.current).catch(() => undefined);
+    // No session yet (the panel just opened): there is nothing to interrupt, and
+    // an empty id would be a rejected request in the console.
+    if (sessionRef.current) void api.voiceInterrupt(sessionRef.current).catch(() => undefined);
   }, []);
 
   const speak = useCallback((text: string, tag: string) => {

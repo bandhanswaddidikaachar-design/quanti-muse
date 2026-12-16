@@ -693,7 +693,7 @@ class QuantiVoiceTurnBody(BaseModel):
 
 
 class QuantiVoiceInterruptBody(BaseModel):
-    session_id: str = Field(min_length=1, max_length=120)
+    session_id: str | None = Field(default=None, min_length=1, max_length=120)
 
 
 class QuantiHermesRememberBody(BaseModel):
@@ -876,6 +876,9 @@ def _install_quanti_routes(app: FastAPI, svc: MuseService, dep: list[Any]) -> No
 
     @app.post("/api/quanti/voice/interrupt", dependencies=dep)
     async def quanti_voice_interrupt(body: QuantiVoiceInterruptBody) -> dict[str, Any]:
+        if not body.session_id:
+            # Nothing to interrupt (the panel opened with no session yet): ok, not 422.
+            return {"ok": True}
         try:
             return voice.interrupt_session(body.session_id, expected_owner=_derived_owner_id())
         except (KeyError, PermissionError) as exc:
