@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { dragonClipUrl, dragonUrl, isDragon, studioClipUrl, studioUrl } from "../avatars";
 import { useT } from "../i18n";
 import { useMood } from "../mood";
@@ -70,6 +70,22 @@ export function Avatar({
   const stillUrl = dragon ? dragonUrl(pose) : studio ? studioUrl(studio, pose) : "";
 
   const label = t("{name}'s avatar", { name: profile?.name ?? "Quanti" });
+
+  // The idle clip is decoration: pause it while the tab is hidden so it stops
+  // decoding and draining battery in the background, and resume on return.
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    const apply = () => {
+      const v = videoRef.current;
+      if (!v) return;
+      if (document.hidden) v.pause();
+      else if (typeof v.play === "function") void v.play().catch(() => undefined);
+    };
+    document.addEventListener("visibilitychange", apply);
+    apply();
+    return () => document.removeEventListener("visibilitychange", apply);
+  }, [clip]);
   const box = cx("relative inline-block shrink-0 select-none rounded-full", className);
   const face = (
     <>
@@ -79,6 +95,7 @@ export function Avatar({
       >
         {clip ? (
           <video
+            ref={videoRef}
             key={clip}
             src={clip}
             poster={stillUrl}

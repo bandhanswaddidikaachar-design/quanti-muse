@@ -3285,7 +3285,7 @@ def test_data_export_is_the_agent_data_as_a_zip(server):
     r = client.get("/api/data/export")
     assert r.status_code == 200, r.text
     assert r.headers["content-type"] == "application/zip"
-    assert 'attachment; filename="nanomuse-data-' in r.headers["content-disposition"]
+    assert 'attachment; filename="quanti-data-' in r.headers["content-disposition"]
     assert "no-store" in r.headers["cache-control"]  # who you are is in it: never cached
 
     with zipfile.ZipFile(io.BytesIO(r.content)) as z:

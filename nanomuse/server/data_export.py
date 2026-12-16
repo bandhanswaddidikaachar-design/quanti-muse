@@ -108,7 +108,7 @@ def stamp() -> str:
 
 
 def filename() -> str:
-    return f"nanomuse-data-{stamp()}.zip"
+    return f"quanti-data-{stamp()}.zip"
 
 
 def _open(path: Path, *, directory: bool = False, parent_fd: int | None = None) -> int:
