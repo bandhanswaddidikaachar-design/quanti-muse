@@ -72,6 +72,7 @@ all = ["nanomuse[browser,hands,dev,channels]"]
 nanomuse = "nanomuse.cli:app"
 # The brand name the sign-in door prints ("quanti serve"): same CLI, Quanti name.
 quanti = "nanomuse.cli:app"
+quanty = "nanomuse.cli:app"
 # the CLI bridge: for commands the agent runs (docs/local-runtime.md)
 nanomuse-device = "nanomuse.bridge.cli:device_main"
 nanomuse-browser = "nanomuse.bridge.cli:browser_main"

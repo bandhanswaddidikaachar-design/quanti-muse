@@ -150,7 +150,7 @@ export async function request<T>(path: string, init: RequestInit = {}): Promise<
     res = await fetch(path, { ...init, headers, credentials: "include" });
   } catch {
     // the browser's "Failed to fetch": the runtime is down or the network is
-    throw new Error("Cannot reach your Quanti right now.");
+    throw new Error("Cannot reach your Quanty right now.");
   }
   if (res.status === 401) throw new AuthError();
   if (!res.ok) {
@@ -174,7 +174,7 @@ export async function request<T>(path: string, init: RequestInit = {}): Promise<
 export function failureDetail(status: number, data: unknown): string {
   const detail = data && typeof data === "object" ? (data as { detail?: unknown }).detail : undefined;
   if (typeof detail === "string" && detail.trim()) return detail;
-  return status >= 500 ? "Your Quanti hit a problem; try again in a moment." : "Your Quanti could not do that.";
+  return status >= 500 ? "Your Quanty hit a problem; try again in a moment." : "Your Quanty could not do that.";
 }
 
 const json = (body: unknown): RequestInit => ({ method: "POST", body: JSON.stringify(body) });

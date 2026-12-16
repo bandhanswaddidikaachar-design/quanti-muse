@@ -92,7 +92,7 @@ export function AllowanceWays({
     }
   };
   const share = async () => {
-    const text = t("Try Quanti with me, a fully open-source personal agent, free to use. Sign up with my link: {link}", { link });
+    const text = t("Try Quanty with me, a fully open-source personal agent, free to use. Sign up with my link: {link}", { link });
     const nav = navigator as Navigator & { share?: (data: { text: string }) => Promise<void> };
     if (nav.share) {
       try {

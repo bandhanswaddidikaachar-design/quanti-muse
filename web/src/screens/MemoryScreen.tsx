@@ -21,7 +21,7 @@ export function MemoryScreen() {
   const [category, setCategory] = useState("profile");
   const [adding, setAdding] = useState(false);
   const [tidying, setTidying] = useState(false);
-  const name = state.profile?.name ?? "Quanti";
+  const name = state.profile?.name ?? "Quanty";
   const t = useT();
 
   // saves arrive together (one turn can store several memories): a slower earlier load

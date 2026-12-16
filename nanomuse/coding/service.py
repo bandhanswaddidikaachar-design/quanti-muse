@@ -595,7 +595,7 @@ class CodingService:
         if action not in (dev.get("actions") or []):
             raise CodingError(
                 "not_supported",
-                f"{dev.get('name') or device} runs an older Quanti without coding agents",
+                f"{dev.get('name') or device} runs an older Quanty without coding agents",
             )
         try:
             return await hub.call(

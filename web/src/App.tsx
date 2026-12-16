@@ -3,7 +3,7 @@ import { lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from "re
 import { api } from "./api";
 import { BrandMark } from "./components/BrandMark";
 import { ScreenBoundary } from "./components/ScreenBoundary";
-import { QuantiLiveVoice } from "./components/QuantiLiveVoice";
+import { QuantyLiveVoice } from "./components/QuantyLiveVoice";
 import { DesktopRemoteHint } from "./components/DesktopRemoteHint";
 import { ChatsDrawer } from "./components/ChatsDrawer";
 import { FileViewer } from "./components/FileViewer";
@@ -65,7 +65,7 @@ export default function App() {
   // The document title follows the agent's name.
   useEffect(() => {
     const name = state.profile?.name?.trim();
-    document.title = name && name.toLowerCase() !== "quanti" ? `${name} · Quanti` : "Quanti";
+    document.title = name && name.toLowerCase() !== "quanty" ? `${name} · Quanty` : "Quanty";
   }, [state.profile?.name]);
 
   // the desktop's quick-chat shortcut: to the chat, with the composer focused
@@ -138,12 +138,12 @@ export default function App() {
       <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
         {state.gone && (
           <div className="flex items-center justify-center gap-2 bg-surface-2 text-muted text-[12.5px] py-1">
-            <WifiOff size={14} /> {t(state.lite ? "This demo has ended." : "This Quanti instance has stopped. Reload the page once it is running again.")}
+            <WifiOff size={14} /> {t(state.lite ? "This demo has ended." : "This Quanty instance has stopped. Reload the page once it is running again.")}
           </div>
         )}
         {!state.gone && !state.connected && state.loaded && (
           <div className="flex items-center justify-center gap-2 bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[12.5px] py-1">
-            <WifiOff size={14} /> {t("Reconnecting to your Quanti…")}
+            <WifiOff size={14} /> {t("Reconnecting to your Quanty…")}
           </div>
         )}
         {!state.lite && <DesktopRemoteHint />}
@@ -210,7 +210,7 @@ export default function App() {
       </div>
       <ChatsDrawer />
       <FileViewer path={state.viewer} onClose={() => openFile(null)} />
-      <QuantiLiveVoice />
+      <QuantyLiveVoice />
       {firstSteps}
       {state.toast && (
         <div className="pointer-events-none fixed inset-x-0 bottom-[calc(6rem+env(safe-area-inset-bottom))] z-[70] flex justify-center px-4">
@@ -228,10 +228,10 @@ function Connecting({ error }: { error: string | null }) {
     <div className="mx-auto flex h-[100dvh] max-w-sm flex-col items-center justify-center px-6 text-center">
       {/* the web's splash: the app's mark, no face (the face is the Muse, who is not here yet) */}
       <BrandMark size={72} />
-      <p className="mt-4 text-[22px] font-extrabold leading-none tracking-tight">Quanti</p>
+      <p className="mt-4 text-[22px] font-extrabold leading-none tracking-tight">Quanty</p>
       {error ? (
         <>
-          <p className="mt-6 text-[15px] font-medium">{t("Could not reach your Quanti.")}</p>
+          <p className="mt-6 text-[15px] font-medium">{t("Could not reach your Quanty.")}</p>
           <p className="mt-1.5 text-[13px] text-muted">{t(error)}</p>
           <button type="button" onClick={() => window.location.reload()} className="mt-5 min-h-11 rounded-full bg-fg px-5 py-2.5 text-[14px] font-medium text-bg">
             {t("Try again")}
@@ -239,7 +239,7 @@ function Connecting({ error }: { error: string | null }) {
         </>
       ) : (
         <p className="mt-6 flex items-center gap-2 text-[14px] text-muted">
-          <Loader2 className="animate-spin" size={16} /> {t("Connecting to your Quanti…")}
+          <Loader2 className="animate-spin" size={16} /> {t("Connecting to your Quanty…")}
         </p>
       )}
     </div>
@@ -275,11 +275,11 @@ function TokenGate() {
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[42vh] bg-[radial-gradient(ellipse_at_top,rgb(255_122_26/0.12),transparent_65%)]" />
       <div className="relative flex w-full flex-col items-center">
       <BrandMark size={96} className="drop-shadow-[0_16px_36px_rgb(255_122_26/0.25)]" />
-      <h1 className="mt-5 text-[38px] font-extrabold leading-none tracking-tight">Quanti</h1>
+      <h1 className="mt-5 text-[38px] font-extrabold leading-none tracking-tight">Quanty</h1>
       <p className="mt-2.5 text-[14.5px] text-muted">{t("Your personal AI agent — on every device you own")}</p>
       <p className="mt-5 max-w-[340px] text-[13px] leading-relaxed text-muted">
-        {t("This app talks to the Quanti server you run yourself. Scan the QR code printed by")}{" "}
-        <code className="rounded bg-surface-2 px-1">quanti serve</code>{t(", or paste the access token below.")}
+        {t("This app talks to the Quanty server you run yourself. Scan the QR code printed by")}{" "}
+        <code className="rounded bg-surface-2 px-1">quanty serve</code>{t(", or paste the access token below.")}
       </p>
       {quantIdEnabled && (
         <div className="mt-6 w-full">
@@ -333,7 +333,7 @@ function TokenGate() {
             }
             window.location.reload();
           } catch {
-            setError(t("Could not reach the Quanti server. Is it running?"));
+            setError(t("Could not reach the Quanty server. Is it running?"));
           } finally {
             setBusy(false);
           }

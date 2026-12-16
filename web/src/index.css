@@ -58,7 +58,7 @@
    Obsidian Dark is the default everywhere (src/theme.ts). */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* Quanti identity, Muse-benchmarked: pure OLED black, monochrome type, one blue
+/* Quanty identity, Muse-benchmarked: pure OLED black, monochrome type, one blue
    for the send action and the brand ember kept for the mark itself. Primary
    actions are white pills (black text) — the calm, typographic Muse look. */
 :root,

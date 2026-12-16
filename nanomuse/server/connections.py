@@ -524,7 +524,7 @@ class Connections:
             return PROVIDERS
         return {
             self.CLOUD_PRESET: {
-                "label": "Quanti Cloud",
+                "label": "Quanty Cloud",
                 "subtitle": "your account's model, with a free allowance",
                 "group": "cloud",
                 "provider": "openai",

@@ -96,7 +96,7 @@ export function entryFor(provider: string, baseUrl: string, list: CatalogueProvi
 
 /** The name a provider id shows in a row: nanoMuse Cloud, the catalogue's name, or the host. */
 export function providerLabel(id: string, locale: string, baseUrl = "", list: CatalogueProvider[] = CATALOGUE): string {
-  if (id === CLOUD_ID) return "Quanti Cloud";
+  if (id === CLOUD_ID) return "Quanty Cloud";
   if (id === "chatgpt") return "ChatGPT";
   const entry = list.find((p) => p.id === id);
   if (entry && id !== CUSTOM_ID) return providerName(entry, locale);
@@ -146,11 +146,11 @@ export function handsValue(
   let name: string;
   const ownHands = endpointNamed(gui.endpoint, endpoints);
   const ownChat = endpointNamed(llm.endpoint, endpoints);
-  if (gui.effective_source === "cloud") name = "Quanti Cloud";
+  if (gui.effective_source === "cloud") name = "Quanty Cloud";
   else if (gui.effective_source === "gui" && ownHands) name = endpointLabel(ownHands);
   else if (gui.effective_source === "gui" && (gui.provider_id || gui.base_url || !PROTOCOLS.includes(gui.provider || "openai")))
     name = gui.provider_id ? providerLabel(gui.provider_id, locale, gui.base_url, list) : labelOf(gui.provider, gui.base_url);
-  else if (llm.cloud) name = "Quanti Cloud";
+  else if (llm.cloud) name = "Quanty Cloud";
   else name = ownChat ? endpointLabel(ownChat) : labelOf(llm.provider, llm.base_url);
   return `${name} · ${model}`;
 }

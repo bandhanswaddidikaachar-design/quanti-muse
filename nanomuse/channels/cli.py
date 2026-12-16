@@ -297,7 +297,7 @@ def login(
         console.print(url)
 
     try:
-        result = feishu.wait_for_login(domain, settings.agent.name or "Quanti", show)
+        result = feishu.wait_for_login(domain, settings.agent.name or "Quanty", show)
     except Exception as exc:  # noqa: BLE001
         _fail(exc)
         return

@@ -95,14 +95,14 @@ export function DataControls({ me: given, onChanged, flush = false }: { me?: Clo
     <div className={cx(flush && "-mx-4")}>
       <SyncControls signedIn={signedIn} />
       <MuseCard>
-        <MuseSwitchRow label={t("Help improve Quanti's AI models")} checked={signedIn && ct.on} disabled={busy || !signedIn || !me} onChange={(v) => void flip(v)} />
+        <MuseSwitchRow label={t("Help improve Quanty's AI models")} checked={signedIn && ct.on} disabled={busy || !signedIn || !me} onChange={(v) => void flip(v)} />
       </MuseCard>
       <MuseCaption>
         {t(
-          "While this is on, the text of your chats with the Quanti Cloud models (what you wrote, what it answered and the tools it chose to call) is kept on the relay to train the community's own open model. Not your memory or SOUL (the system prompt), not what tools returned, not pictures, and never next to who you are. Your own API key never passes through the relay.",
+          "While this is on, the text of your chats with the Quanty Cloud models (what you wrote, what it answered and the tools it chose to call) is kept on the relay to train the community's own open model. Not your memory or SOUL (the system prompt), not what tools returned, not pictures, and never next to who you are. Your own API key never passes through the relay.",
         )}{" "}
         {!signedIn
-          ? t("Sign in to Quanti Cloud to use it.")
+          ? t("Sign in to Quanty Cloud to use it.")
           : ct.default_on !== undefined && (ct.default_on ? t("New accounts start with it on.") : t("New accounts start with it off."))}{" "}
         {signedIn && samples > 0 && t("{n} turns kept so far.", { n: String(samples) })}{" "}
         <a href={privacy} target="_blank" rel="noopener noreferrer" className="text-accent underline-offset-2 hover:underline">
@@ -163,14 +163,14 @@ export function SyncControls({ signedIn }: { signedIn: boolean }) {
     }
   };
   const flip = (on: boolean) => {
-    if (!on && stored && !window.confirm(t("Off deletes the synced conversations from Quanti Cloud. The chats on each device stay."))) return;
+    if (!on && stored && !window.confirm(t("Off deletes the synced conversations from Quanty Cloud. The chats on each device stay."))) return;
     void run(
       () => api.syncSetState(on),
-      on ? t("On. Your devices show the same conversations from now on.") : t("Off. Nothing is kept on Quanti Cloud any more."),
+      on ? t("On. Your devices show the same conversations from now on.") : t("Off. Nothing is kept on Quanty Cloud any more."),
     );
   };
   const wipe = () => {
-    if (!window.confirm(t("The synced conversations are removed from Quanti Cloud. The chats on each device stay. This cannot be undone."))) return;
+    if (!window.confirm(t("The synced conversations are removed from Quanty Cloud. The chats on each device stay. This cannot be undone."))) return;
     void run(() => api.syncDelete(), t("Synced conversations deleted."));
   };
   // C9: side chats, per device — off by default; on brings the other devices' over once
@@ -188,8 +188,8 @@ export function SyncControls({ signedIn }: { signedIn: boolean }) {
         <MuseSwitchRow label={t("Sync conversations between my devices")} checked={syncOn} disabled={busy || !signedIn || !sync} onChange={flip} />
       </MuseCard>
       <MuseCaption>
-        {t("The text of your chats is kept on Quanti Cloud so every device shows the same conversations. Files and images stay on the device they were made on.")}{" "}
-        {!signedIn ? t("Sign in to Quanti Cloud to use it.") : sync?.paused ? t("Paused: sign in again to continue.") : stored && t("{c} chats, {m} messages kept so far.", { c: String(counts.conversations), m: String(counts.messages) })}
+        {t("The text of your chats is kept on Quanty Cloud so every device shows the same conversations. Files and images stay on the device they were made on.")}{" "}
+        {!signedIn ? t("Sign in to Quanty Cloud to use it.") : sync?.paused ? t("Paused: sign in again to continue.") : stored && t("{c} chats, {m} messages kept so far.", { c: String(counts.conversations), m: String(counts.messages) })}
       </MuseCaption>
       {sync && "side_chats" in sync && (
         <>
@@ -203,7 +203,7 @@ export function SyncControls({ signedIn }: { signedIn: boolean }) {
         <MuseCard className="mt-3">
           <MuseRow icon={busy ? <Loader2 size={22} className="animate-spin" /> : <Trash2 size={22} />} label={t("Delete synced conversations")} value={t("{n} chats", { n: String(counts.conversations) })} onClick={wipe} chevron={false} />
           <MuseDivider inset={16} />
-          <MuseCaption className="px-4 pb-2.5 pt-2">{t("Removes what Quanti Cloud stores for this account; the chats on each device stay, and the switch stays on. Deleting a chat on one device deletes it on all of them.")}</MuseCaption>
+          <MuseCaption className="px-4 pb-2.5 pt-2">{t("Removes what Quanty Cloud stores for this account; the chats on each device stay, and the switch stays on. Deleting a chat on one device deletes it on all of them.")}</MuseCaption>
         </MuseCard>
       )}
     </div>

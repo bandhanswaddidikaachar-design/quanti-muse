@@ -50,7 +50,7 @@ from typing import Any
 from nanomuse.coding.timeline import history
 from nanomuse.stdio import decode_output
 
-# The agents Quanti knows how to read and drive; `bins` are tried in order.
+# The agents Quanty knows how to read and drive; `bins` are tried in order.
 AGENTS: dict[str, dict[str, Any]] = {
     "cursor": {
         "name": "Cursor",

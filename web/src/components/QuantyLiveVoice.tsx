@@ -67,7 +67,7 @@ function speakable(): boolean {
  * runtime `POST /api/quanti/voice/interrupt`; every turn goes through the runtime's
  * `/api/quanti/voice/session` and `/api/quanti/voice/turn`.
  */
-export function QuantiLiveVoice() {
+export function QuantyLiveVoice() {
   const [open, setOpen] = useState(false);
   const [langIndex, setLangIndex] = useState(0);
   const [listening, setListening] = useState(false);
@@ -379,7 +379,7 @@ export function QuantiLiveVoice() {
           {(transcript || reply || error) && (
             <div className="mt-2 max-h-28 overflow-y-auto rounded-2xl bg-surface-2/70 px-3 py-2 text-[12.5px] leading-snug">
               {transcript && <p className="text-fg/85"><span className="text-muted">You: </span>{transcript}</p>}
-              {reply && <p className="mt-1 text-fg"><span className="text-muted">Quanti: </span>{reply}</p>}
+              {reply && <p className="mt-1 text-fg"><span className="text-muted">Quanty: </span>{reply}</p>}
               {error && <p className="mt-1 text-rose-500">{error}</p>}
             </div>
           )}
@@ -412,7 +412,7 @@ export function QuantiLiveVoice() {
             </button>
           </form>
 
-          {!supported && <p className="mt-2 text-[11.5px] text-muted">This browser has no speech input; type below and Quanti still answers.</p>}
+          {!supported && <p className="mt-2 text-[11.5px] text-muted">This browser has no speech input; type below and Quanty still answers.</p>}
         </div>
       )}
 

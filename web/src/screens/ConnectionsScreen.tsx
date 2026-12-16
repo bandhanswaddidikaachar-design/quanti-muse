@@ -81,7 +81,7 @@ export function ConnectionsScreen() {
   const { state } = useStore();
   const [data, setData] = useState<ConnectionsData | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const name = state.profile?.name ?? "Quanti";
+  const name = state.profile?.name ?? "Quanty";
   const t = useT();
 
   const load = useCallback(async () => {
@@ -501,7 +501,7 @@ export function ModelCard({
   ).filter(Boolean);
   // the hands picker's one group: this provider's models that see, the catalogue's hands
   // default first (the relay's recommended one on nanoMuse Cloud), folded past eight
-  const handsProviderLabel = p?.cloud ? "Quanti Cloud" : ep ? endpointLabel(ep) : catalogueEntry ? providerName(catalogueEntry, locale) : hostOf(effectiveUrl) || preset;
+  const handsProviderLabel = p?.cloud ? "Quanty Cloud" : ep ? endpointLabel(ep) : catalogueEntry ? providerName(catalogueEntry, locale) : hostOf(effectiveUrl) || preset;
   const handsPreset = p?.cloud ? (models.gui[0] ?? p.gui_model ?? "") : (catalogueEntry?.defaults.hands ?? p?.gui_model ?? "");
   // ... and one group per other endpoint of the list, which lends the hands its address and key (#294)
   const handsGroups: ModelGroup[] = [
@@ -520,7 +520,7 @@ export function ModelCard({
       title={t("Chat model")}
       summary={
         data.llm.cloud
-          ? `Quanti Cloud · ${data.llm.model || t("No model yet")}`
+          ? `Quanty Cloud · ${data.llm.model || t("No model yet")}`
           : currentEndpoint
             ? `${data.llm.model || t("No model yet")} · ${endpointLabel(currentEndpoint)}`
             : `${data.llm.model || t("No model yet")}${data.llm.base_url ? ` · ${hostOf(data.llm.base_url)}` : ""}`
@@ -896,7 +896,7 @@ export function ModelCard({
       {!p?.cloud && !adding && data.llm.proxy !== undefined && (
         <Field
           label={t("Proxy (optional)")}
-          hint={t("Only this provider's requests go through it. Quanti Cloud never does.")}
+          hint={t("Only this provider's requests go through it. Quanty Cloud never does.")}
         >
           <input
             className={inputCls}
@@ -1462,7 +1462,7 @@ export function MediaSlotCard({
       {choice && (
         <StudioModelPick
           label={slot === "image" ? t("Picture model") : t("Clip model")}
-          provider={choice === CLOUD_ID ? "Quanti Cloud" : choice === CUSTOM_ID ? hostOf(baseUrl) || t("Other OpenAI-compatible endpoint") : (chosen?.label ?? choice)}
+          provider={choice === CLOUD_ID ? "Quanty Cloud" : choice === CUSTOM_ID ? hostOf(baseUrl) || t("Other OpenAI-compatible endpoint") : (chosen?.label ?? choice)}
           value={model}
           options={models.list}
           more={models.more}
@@ -2343,7 +2343,7 @@ const CALENDAR_HINTS: Array<{ id: string; label: string; hint: string }> = [
   {
     id: "file",
     label: ".ics file",
-    hint: "A path on the machine where Quanti runs, for example ~/calendar.ics",
+    hint: "A path on the machine where Quanty runs, for example ~/calendar.ics",
   },
 ];
 
@@ -2561,7 +2561,7 @@ export function CalendarCard({
                     .replace(/^_+|_+$/g, "") || "NAME",
               }) +
               " " +
-              t("Quanti fetches whatever address you put here, from this machine; only paste links you trust.")
+              t("Quanty fetches whatever address you put here, from this machine; only paste links you trust.")
             }
           >
             <input
@@ -2938,7 +2938,7 @@ export function ContactsCard({
                     .replace(/^_+|_+$/g, "") || "NAME",
               }) +
               " " +
-              t("Quanti fetches whatever address you put here, from this machine; only paste links you trust.")
+              t("Quanty fetches whatever address you put here, from this machine; only paste links you trust.")
             }
           >
             <input
@@ -3269,7 +3269,7 @@ function PhoneCard({
             <>
               <div className="text-muted">
                 {t(
-                  "Turn on the Quanti accessibility service; that is how it sees the screen and taps for you, only while a task runs, with a Stop button on screen.",
+                  "Turn on the Quanty accessibility service; that is how it sees the screen and taps for you, only while a task runs, with a Stop button on screen.",
                 )}
               </div>
               <div className="flex flex-wrap gap-2 pt-0.5">

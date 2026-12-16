@@ -35,7 +35,7 @@ export function ChatsDrawer() {
     }
   }, [open]);
 
-  const name = state.profile?.name || "Quanti";
+  const name = state.profile?.name || "Quanty";
   const side = useMemo(() => {
     const q = query.trim().toLowerCase();
     return state.threads

@@ -167,8 +167,8 @@ class Providers:
         hub = self.svc.hub
         return {
             "id": CLOUD_ID,
-            "name": "Quanti Cloud",
-            "name_zh": "Quanti Cloud",
+            "name": "Quanty Cloud",
+            "name_zh": "Quanty Cloud",
             "protocol": "openai",
             "base_url": model_url(hub.cloud.base_url),
             "base_url_global": "",

@@ -84,7 +84,7 @@ export function FeedScreen() {
   const { data: posts, setData: setPosts } = postsRequest;
   const upcoming = upcomingRequest.data;
   const calendar = calendarRequest.data;
-  const name = state.profile?.name ?? "Quanti";
+  const name = state.profile?.name ?? "Quanty";
   const t = useT();
   const locale = useLocale();
 
@@ -545,7 +545,7 @@ function FeedSettingsSheet({
             onChange={(v) => void routine({ followups: v })} disabled={!data} />
           {data?.followups_enabled !== false &&
             <Toggle label={t("Ask me in the main chat when a reply is due")}
-              hint={t("If you mentioned waiting for something, Quanti can check in once a day during daytime. You can reply in the chat.")}
+              hint={t("If you mentioned waiting for something, Quanty can check in once a day during daytime. You can reply in the chat.")}
               checked={data?.chat_followups === true} disabled={!data}
               onChange={(v) => void routine({ chat_followups: v })} />}
           {data?.followups_enabled !== false &&

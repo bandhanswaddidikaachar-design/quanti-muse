@@ -3,8 +3,8 @@ import { useT } from "../i18n";
 import { cx } from "../util";
 import { markStarred } from "./StarNudge";
 
-export const REPO_URL = "https://github.com/QUANTAI-by-QUANTRINITY/quanti-muse";
-export const ISSUES_URL = "https://github.com/QUANTAI-by-QUANTRINITY/quanti-muse/issues/new/choose";
+export const REPO_URL = "https://github.com/bandhanswaddidikaachar-design/quanti-muse";
+export const ISSUES_URL = "https://github.com/bandhanswaddidikaachar-design/quanti-muse/issues/new/choose";
 /** The notice on the site, with the whole story: sovereign routing, what is kept, how to help. */
 export const NOTICE_URL = "https://id.quantmail.in";
 
@@ -25,7 +25,7 @@ export function CommunityNotice({ compact = false, className }: { compact?: bool
       </a>
       <p className={cx("mt-1.5 leading-relaxed text-fg/85", compact ? "text-[12.5px]" : "text-[13px]")}>
         {t(
-          "Quanti is the QuantOS sovereign personal agent: you sign in with QuantID at id.quantmail.in, and every model call routes through Quantrinity /v1 (Bifrost) — your own sovereign inference plane, with no third-party marketplace in the middle. Nothing is sold; what the runtime keeps is yours to see under Settings → Data controls, and the account can be deleted whenever you like.",
+          "Quanty is the QuantOS sovereign personal agent: you sign in with QuantID at id.quantmail.in, and every model call routes through Quantrinity /v1 (Bifrost) — your own sovereign inference plane, with no third-party marketplace in the middle. Nothing is sold; what the runtime keeps is yours to see under Settings → Data controls, and the account can be deleted whenever you like.",
         )}
       </p>
       <p className={cx("mt-1.5 leading-relaxed text-fg/85", compact ? "text-[12.5px]" : "text-[13px]")}>

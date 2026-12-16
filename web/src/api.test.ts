@@ -34,10 +34,10 @@ describe("failureDetail", () => {
 
   it("never shows a validation list, a JSON body or the status number", () => {
     const list = failureDetail(422, { detail: [{ loc: ["body", "text"], msg: "field required", type: "missing" }] });
-    expect(list).toBe("Your Quanti could not do that.");
-    expect(failureDetail(500, undefined)).toBe("Your Quanti hit a problem; try again in a moment.");
-    expect(failureDetail(502, { error: "upstream" })).toBe("Your Quanti hit a problem; try again in a moment.");
-    expect(failureDetail(404, { detail: "" })).toBe("Your Quanti could not do that.");
+    expect(list).toBe("Your Quanty could not do that.");
+    expect(failureDetail(500, undefined)).toBe("Your Quanty hit a problem; try again in a moment.");
+    expect(failureDetail(502, { error: "upstream" })).toBe("Your Quanty hit a problem; try again in a moment.");
+    expect(failureDetail(404, { detail: "" })).toBe("Your Quanty could not do that.");
     for (const text of [list, failureDetail(500, undefined)]) {
       expect(text).not.toMatch(/\d{3}|\[object|\{/);
     }

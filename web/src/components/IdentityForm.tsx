@@ -81,7 +81,7 @@ export function IdentityForm({
               onChange={(e) => set({ name: e.target.value.slice(0, NAME_MAX) })}
               maxLength={NAME_MAX}
               className={cx(inputCls, "text-[17px] font-medium")}
-              placeholder="Quanti"
+              placeholder="Quanty"
               aria-label={t("Name")}
               autoCapitalize="words"
             />
@@ -156,7 +156,7 @@ export function IdentityForm({
 /** The identity as the store has it, with defaults for a profile from before these fields. */
 export function identityOf(p: Partial<Profile> | null | undefined, fallbackAvatar: string, fallbackColor: string): Identity {
   return {
-    name: p?.name ?? "Quanti",
+    name: p?.name ?? "Quanty",
     tagline: p?.tagline ?? "",
     avatar: p?.avatar ?? fallbackAvatar,
     emoji: p?.emoji ?? "✨",
@@ -170,5 +170,5 @@ export function identityOf(p: Partial<Profile> | null | undefined, fallbackAvata
 
 /** What to send: trimmed, the empty name back to the default. */
 export function identityBody(v: Identity): Identity {
-  return { ...v, name: v.name.trim() || "Quanti", tagline: v.tagline.trim(), style: v.style.trim(), user_name: v.user_name.trim() };
+  return { ...v, name: v.name.trim() || "Quanty", tagline: v.tagline.trim(), style: v.style.trim(), user_name: v.user_name.trim() };
 }

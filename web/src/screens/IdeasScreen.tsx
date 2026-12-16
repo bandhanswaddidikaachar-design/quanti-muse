@@ -33,7 +33,7 @@ export function IdeasScreen() {
   const { state, send, openThread, toast } = useStore();
   const [data, setData] = useState<IdeasData | null>(null);
   const [loading, setLoading] = useState(false);
-  const name = state.profile?.name ?? "Quanti";
+  const name = state.profile?.name ?? "Quanty";
   const t = useT();
   const locale = useLocale();
 

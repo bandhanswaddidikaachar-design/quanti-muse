@@ -116,7 +116,7 @@ const zhCN: Record<string, string> = {
   "Main chat": "主要聊天",
   "Side chat": "旁聊",
   "This demo has ended.": "这次体验已经结束。",
-  "This Quanti has stopped. Reload the page once it is running again.": "这个 Quanti 已停止。等它重新运行后，刷新页面即可。",
+  "This Quanty has stopped. Reload the page once it is running again.": "这个 Quanty 已停止。等它重新运行后，刷新页面即可。",
   "Reconnecting…": "重新连接中…",
   ", or paste the access token below.": "，或在下方粘贴访问令牌。",
   "Access token": "访问令牌",
@@ -780,7 +780,7 @@ const zhCN: Record<string, string> = {
   "Settings → Calendar → Shared calendars → Publish a calendar → ICS link": "设置 → 日历 → 共享日历 → 发布日历 → ICS 链接",
   "Share Calendar → Public Calendar → copy the webcal:// link": "共享日历 → 公共日历 → 复制 webcal:// 链接",
   "Settings → Calendars → Export → Calendar URL": "设置 → 日历 → 导出 → 日历 URL",
-  "A path on the machine where Quanti runs, for example ~/calendar.ics": "Quanti 所在机器上的文件路径，例如 ~/calendar.ics",
+  "A path on the machine where Quanty runs, for example ~/calendar.ics": "Quanty 所在机器上的文件路径，例如 ~/calendar.ics",
   ".ics file": ".ics 文件",
   Work: "工作",
   "Private .ics link or file path": "私密 .ics 链接或文件路径",
@@ -1137,7 +1137,7 @@ const zhCN: Record<string, string> = {
   "Mainland China phone number or e-mail": "中国大陆手机号或邮箱",
   "138 0000 0000 or you@example.com": "138 0000 0000 或 you@example.com",
   // -- the community notice and the gate (0.1.22) --
-  "One free account. It is what lets your phone and computers work as one and brings a model to start with.": "一个免费账号。有了它，手机和电脑就是同一个 Quanti，还自带一个可以先用起来的模型。",
+  "One free account. It is what lets your phone and computers work as one and brings a model to start with.": "一个免费账号。有了它，手机和电脑就是同一个 Quanty，还自带一个可以先用起来的模型。",
   "It uses your phone and computers for you": "替你操作手机和电脑",
   "The relay keeps an account id, a masked identifier, usage counts and your agent's name and look; what else, and what is yours to switch off, is in the": "中继保存账号 id、打码后的手机号或邮箱、用量计数和你的智能体的名字与形象；其余保存什么、哪些由你决定，见",
   "privacy policy": "隐私政策",
@@ -1154,8 +1154,8 @@ const zhCN: Record<string, string> = {
   "Invite a friend (+¥{invite} for each of you) or route through Quantrinity /v1 (Bifrost); your sign-in keeps working either way.":
     "邀请朋友（双方各得 ¥{invite}），或经由 Quantrinity /v1（Bifrost）路由；无论哪种，你的登录都照常工作。",
   "Chat apps": "聊天入口",
-  "Quanti is a non-profit open-source community project, free forever. Sign in with a phone number or an e-mail and the model comes with a free allowance, paid by the developer; when it is gone, use your own key (Alibaba Cloud Bailian in mainland China, OpenRouter elsewhere). Nothing is sold; what the relay keeps is in the privacy policy, and Settings → Data controls is yours. Delete the account whenever you like.":
-    "Quanti 是非营利的开源社区项目，永久免费。用手机号或邮箱登录，模型自带一份免费额度，费用由开发者承担；用完可以换自己的 key（中国大陆用阿里云百炼，海外用 OpenRouter）。数据不会出售；服务器保存什么写在隐私政策里，「设置 → 数据控制」由你决定。账号随时可以删除。",
+  "Quanty is a non-profit open-source community project, free forever. Sign in with a phone number or an e-mail and the model comes with a free allowance, paid by the developer; when it is gone, use your own key (Alibaba Cloud Bailian in mainland China, OpenRouter elsewhere). Nothing is sold; what the relay keeps is in the privacy policy, and Settings → Data controls is yours. Delete the account whenever you like.":
+    "Quanty 是非营利的开源社区项目，永久免费。用手机号或邮箱登录，模型自带一份免费额度，费用由开发者承担；用完可以换自己的 key（中国大陆用阿里云百炼，海外用 OpenRouter）。数据不会出售；服务器保存什么写在隐私政策里，「设置 → 数据控制」由你决定。账号随时可以删除。",
   "The people building it use it every day. Report a bug, ask for a feature, send a pull request: that is what moves the project. A star on GitHub helps others find it.": "做它的人每天都在用。欢迎反馈问题、提需求、贡献代码，项目就是这样往前走的。在 GitHub 点个 Star，能让更多人找到它。",
   "Star on GitHub": "去 GitHub 点个 Star",
   "Report a bug or ask for a feature": "反馈问题 / 提需求",
@@ -1217,7 +1217,7 @@ const zhCN: Record<string, string> = {
     "覆盖对话和动手。画图和生成视频不在其中，那两项需要一个有图像或视频模型的服务商。",
   "OpenAI's terms cover using a ChatGPT plan inside OpenAI's own Codex; other apps have had this access cut off before (OpenCode, January 2026). If it stops working, an API key does.":
     "OpenAI 的条款只允许在它自家的 Codex 里使用 ChatGPT 套餐；其他应用曾被切断过这条路（OpenCode，2026 年 1 月）。哪天它不能用了，API key 仍然可以。",
-  "This Quanti has no sign-in route yet. In a terminal on this computer, run": "这个 Quanti 还没有登录接口。在这台电脑的终端里运行",
+  "This Quanty has no sign-in route yet. In a terminal on this computer, run": "这个 Quanty 还没有登录接口。在这台电脑的终端里运行",
   "and reload this page.": "然后刷新本页。",
   "Signed in with {label}.": "已用 {label} 登录。",
   "Use it for the chat": "让它来回答对话",
@@ -1228,7 +1228,7 @@ const zhCN: Record<string, string> = {
   "A page from OpenAI opened in a new tab. Sign in there; when the browser ends on an address that will not load, paste that address below.": "已在新标签页打开 OpenAI 的页面。在那里登录；浏览器最后停在一个打不开的地址时，把那个地址粘贴到下面。",
   "The address the browser ended on": "浏览器最后停在的地址",
   "Use this address": "用这个地址",
-  "This Quanti runs where the browser cannot reach port 1455, so it cannot pick the sign-in up by itself.": "这个 Quanti 运行的机器上，浏览器连不到 1455 端口，所以它没法自己接住登录结果。",
+  "This Quanty runs where the browser cannot reach port 1455, so it cannot pick the sign-in up by itself.": "这个 Quanty 运行的机器上，浏览器连不到 1455 端口，所以它没法自己接住登录结果。",
   "That address belongs to another sign-in attempt. Open the page again and paste the address it ends on.": "这个地址属于另一次登录尝试。再次打开页面，粘贴它最后停在的地址。",
   "ChatGPT answers the chat now.": "现在由 ChatGPT 回答对话。",
   // the one sentence for a feature no configured provider covers (contract C11)
@@ -1589,22 +1589,22 @@ const zhCN: Record<string, string> = {
   "The model provider's content check declined this request; try different words.": "模型服务商的内容审核没有放行这次请求，换个说法再试。",
   "The relay's model provider refused its key; the operator has been told. Your own key under Connections works meanwhile.": "中继的模型服务商拒绝了它的 key，运营者已收到通知。这期间可以在「连接」里用你自己的 key。",
   "The model provider does not know this model right now; pick another under Connections.": "模型服务商暂时不认识这个模型，在「连接」里换一个。",
-  "Quanti Cloud has no model key configured; the operator has been told.": "Quanti Cloud 还没有配置模型 key，运营者已收到通知。",
-  "This Quanti Cloud account is disabled.": "这个 Quanti Cloud 账号已被停用。",
-  "The Quanti Cloud sign-in is no longer valid; sign in again under Account.": "Quanti Cloud 的登录已失效，请在「账号」里重新登录。",
-  "That model is not offered by Quanti Cloud; pick another under Connections.": "Quanti Cloud 不提供这个模型，在「连接」里换一个。",
+  "Quanty Cloud has no model key configured; the operator has been told.": "Quanty Cloud 还没有配置模型 key，运营者已收到通知。",
+  "This Quanty Cloud account is disabled.": "这个 Quanty Cloud 账号已被停用。",
+  "The Quanty Cloud sign-in is no longer valid; sign in again under Account.": "Quanty Cloud 的登录已失效，请在「账号」里重新登录。",
+  "That model is not offered by Quanty Cloud; pick another under Connections.": "Quanty Cloud 不提供这个模型，在「连接」里换一个。",
   "That message is too large for the model's window. Shorten it, leave out some attachments, or start a new chat.": "这条消息超出了模型的上下文窗口。精简一下、去掉部分附件，或者开一个新对话。",
   "This relay takes new accounts by invitation only; sign in with an invite code under Account.": "这个中继只接受邀请注册；在「账号」里用邀请码登录。",
   "Too many turns are running on this account at once; wait for one to finish and try again.": "这个账号同时进行的对话太多了，等一轮结束后再试。",
   "New sign-ups are paused on this relay for now; existing accounts keep working. Try again later.": "这个中继暂时停止了新注册，已有账号照常使用。稍后再试。",
-  "Quanti Cloud is paused by its operator for now; your sign-in and your data are kept. Try again later.": "Quanti Cloud 被运营者暂时停用了，你的登录和数据都保留着。稍后再试。",
+  "Quanty Cloud is paused by its operator for now; your sign-in and your data are kept. Try again later.": "Quanty Cloud 被运营者暂时停用了，你的登录和数据都保留着。稍后再试。",
   "Conversation sync is paused on this relay for now; what is stored is kept and your devices keep working on their own.": "这个中继暂时停止了对话同步，已存的内容保留着，各设备各自继续使用。",
   "The device hub is paused on this relay for now; each device keeps working on its own.": "这个中继暂时停止了设备互联，各设备各自继续使用。",
   "The free allowance is paused on this relay for now, not used up. Your own model key under Connections keeps you going; your sign-in, your devices and what is left stay as they are.": "这个中继暂时停发了免费额度，不是用完了。在「连接」里填上你自己的模型 key 就能继续；你的登录、设备和剩余额度都保持原样。",
-  "This demo Muse has used its share of the model for this visit. Start over for a new one, or install Quanti and use your own key.":
-    "这个演示 Muse 这一次的模型额度用完了。点「重新开始」再来一个，或者安装 Quanti，用你自己的 key。",
-  "The showcase has used today's share of the model; it comes back tomorrow. Install Quanti and use your own key to keep going.":
-    "在线体验今天的模型额度用完了，明天会恢复。安装 Quanti，用你自己的 key 可以继续。",
+  "This demo Muse has used its share of the model for this visit. Start over for a new one, or install Quanty and use your own key.":
+    "这个演示 Muse 这一次的模型额度用完了。点「重新开始」再来一个，或者安装 Quanty，用你自己的 key。",
+  "The showcase has used today's share of the model; it comes back tomorrow. Install Quanty and use your own key to keep going.":
+    "在线体验今天的模型额度用完了，明天会恢复。安装 Quanty，用你自己的 key 可以继续。",
   "The model provider is having trouble; try again in a moment.": "模型服务商出了点问题，稍后再试。",
   "The model provider refused the API key. Check it under Connections.": "模型服务商拒绝了这个 API key，去「连接」里检查一下。",
   "The endpoint does not know this model. Pick another under Connections.": "这个接口不认识这个模型，在「连接」里换一个。",
@@ -1629,15 +1629,15 @@ const zhCN: Record<string, string> = {
   "This account has used its tokens.": "这个账号的额度已经用完。",
   "This account is disabled.": "这个账号已被停用。",
   "That model is not offered here.": "这里不提供这个模型。",
-  "Quanti Cloud no longer generates pictures or clips. Add your own image or video provider and API key under Models.":
-    "Quanti Cloud 不再生成图片和视频。请在「模型」里添加自己的图片或视频服务商和 API key。",
+  "Quanty Cloud no longer generates pictures or clips. Add your own image or video provider and API key under Models.":
+    "Quanty Cloud 不再生成图片和视频。请在「模型」里添加自己的图片或视频服务商和 API key。",
   "Too many requests; slow down a little.": "请求太频繁了，稍微慢一点。",
   "The free allowance is used up. Invite a friend (the relay adds to both your allowances) or add your own model key; your sign-in and your devices keep working either way.":
     "免费额度已用完。邀请一位新用户（你和对方的额度都会增加），或者换成自己的 key；无论选哪个，登录和多设备功能都不受影响。",
   "Today's token quota is used up; it comes back tomorrow.": "今天的 token 配额用完了，明天恢复。",
   "The model provider did not answer.": "模型服务商没有响应。",
-  "Quanti Cloud has no model key configured.": "Quanti Cloud 还没有配置模型 key。",
-  "Quanti Cloud cannot be reached.": "连不上 Quanti Cloud。",
+  "Quanty Cloud has no model key configured.": "Quanty Cloud 还没有配置模型 key。",
+  "Quanty Cloud cannot be reached.": "连不上 Quanty Cloud。",
   "That address and password do not match.": "邮箱与密码不匹配。",
   "This account has no password yet; sign in with a code and set one under Account.": "这个账号还没有设置密码：先用验证码登录，再在「账号」里设置。",
   "Too many wrong passwords; wait a while or sign in with a code.": "密码错误次数太多，等一会儿再试，或者改用验证码登录。",
@@ -1648,9 +1648,9 @@ const zhCN: Record<string, string> = {
   "That sign-in is already gone.": "那个登录已经不存在了。",
 
   // -- reaching the runtime --
-  "Cannot reach your Quanti right now.": "现在连不上你的 Quanti。",
-  "Your Quanti hit a problem; try again in a moment.": "你的 Quanti 出了点问题，稍后再试。",
-  "Your Quanti could not do that.": "你的 Quanti 没能完成这个操作。",
+  "Cannot reach your Quanty right now.": "现在连不上你的 Quanty。",
+  "Your Quanty hit a problem; try again in a moment.": "你的 Quanty 出了点问题，稍后再试。",
+  "Your Quanty could not do that.": "你的 Quanty 没能完成这个操作。",
   "Try again": "再试一次",
   "Could not load.": "没能加载出来。",
   "Use /{name}": "使用 /{name}",
@@ -1924,7 +1924,7 @@ const zhCN: Record<string, string> = {
   "If api.telegram.org is out of reach from this computer, set a proxy below.": "如果这台电脑连不上 api.telegram.org，在下面填一个代理。",
 
   // ── nanoMuse Cloud as a model source ────────────────────────────────────────────
-  "Add a provider of your own first; with Quanti Cloud off, nothing else could answer.": "先添加一个自己的服务商；关掉 Quanti Cloud 后没有别的模型能回答。",
+  "Add a provider of your own first; with Quanty Cloud off, nothing else could answer.": "先添加一个自己的服务商；关掉 Quanty Cloud 后没有别的模型能回答。",
   "Use your own API key instead": "改用自己的 API key",
   "You can sign in later under Connections, for sync and your devices.": "之后可以在「连接」里登录，用于同步和你的设备。",
 
@@ -1972,106 +1972,106 @@ const zhCN: Record<string, string> = {
   "the address must start with http:// or https://": "地址必须以 http:// 或 https:// 开头",
   "a key has no spaces in it": "密钥里不会有空格",
 
-  // ── Quanti / QuantAI rebrand & OpenCode / Kilo Code ───────────────────────────
-  "Quanti looks for sources in your context. It checks the sources you follow for changes and can message you in your main chat.":
-    "Quanti 会从上下文里发现可能值得关注的信息源，定期查看已关注来源的变化，有需要时在主要聊天里告诉你。",
-  "If you mentioned waiting for something, Quanti can check in once a day during daytime. You can reply in the chat.":
-    "如果你说过在等谁的回复，Quanti 会在白天来问进展。每天最多一次，你可以直接在聊天里回答。",
-  "Reconnecting to your Quanti…": "正在重新连接你的 Quanti…",
-  "This Quanti instance has stopped. Reload the page once it is running again.":
-    "这个 Quanti 实例已停止。等它重新运行后，刷新页面即可。",
-  "Connect to your Quanti": "连接到你的 Quanti",
-  "This app talks to the Quanti server you run yourself. Scan the QR code printed by":
-    "这个应用连接的是你自己运行的 Quanti 服务器。扫描下面命令打印的二维码",
-  "Welcome. Quanti is free, open source and non-profit, a personal agent for anyone who runs it. If that is worth something to you, a star on GitHub is how the next person finds it.":
-    "欢迎。Quanti 免费、开源、非营利，做的是一个属于每个人的个人智能体。如果你认同，GitHub 上的一颗 Star 能让下一个人也找到这里。",
-  "Three tasks done. If Quanti is useful, a star on GitHub helps the next person find it.":
-    "三个任务完成了。如果 Quanti 用得上，到 GitHub 点一颗 Star，下一个人也能找到它。",
-  "{n} tasks done. If Quanti is useful, a star on GitHub helps the next person find it.":
-    "已经完成 {n} 个任务了。如果 Quanti 用得上，到 GitHub 点一颗 Star，下一个人也能找到它。",
-  "A week with Quanti. If it has earned a place in your day, a star on GitHub helps the next person find it.":
-    "和 Quanti 一起一周了。如果它在你的日常里站住了脚，到 GitHub 点一颗 Star，下一个人也能找到它。",
-  "A month with Quanti. If it has become part of your routine, a star on GitHub tells others it is worth a try.":
-    "和 Quanti 一起一个月了。如果它成了你习惯的一部分，一颗 Star 会让更多人愿意试一试。",
-  "{n} days with Quanti. If it has earned a place in your day, a star on GitHub helps the next person find it.":
-    "和 Quanti 一起 {n} 天了。如果它在你的日常里站住了脚，到 GitHub 点一颗 Star，下一个人也能找到它。",
-  "Goal reached. If Quanti helped you get there, a star on GitHub tells the people building it that it did.":
-    "目标达成了。如果 Quanti 帮你走到了这里，到 GitHub 点一颗 Star，做它的人就知道了。",
-  "Ten tasks together. If Quanti has become part of your day, a star on GitHub tells others it is worth a try.":
-    "已经一起完成十个任务了。如果 Quanti 成了你日常的一部分，一颗 Star 会让更多人愿意试一试。",
-  "A new face, drawn for you. If you like where Quanti is going, a star on GitHub helps more people find it.":
-    "一张为你画的新面孔。如果你喜欢 Quanti 现在的样子，到 GitHub 点一颗 Star，更多人就能遇见它。",
-  "The free allowance is used up. Thank you for coming this far. If Quanti has earned it, a star on GitHub keeps the project in view for the next person.":
-    "免费额度用完了，谢谢你一路用到这里。如果 Quanti 值得，到 GitHub 点一颗 Star，下一个人也能找到它。",
-  "Use Quanti Cloud this time": "这次改用 Quanti Cloud",
-  "Answered by Quanti Cloud this time ({model})": "这次由 Quanti Cloud 回答（{model}）",
-  "Hi, I'm {name}, a personal AI agent. Meet Quanti: open source, runs on your phone.":
-    "你好，我是你的个人 AI 智能体 {name}。认识一下 Quanti：开源，在手机上本地运行。",
-  "Quanti for Android {version}": "Quanti Android 版 {version}",
-  "Quanti {version}": "Quanti {version}",
-  "Meet your Quanti": "认识你的 Quanti",
-  "Turn on the Quanti accessibility service; that is how it sees the screen and taps for you, only while a task runs, with a Stop button on screen.":
-    "打开 Quanti 的无障碍服务，它靠这个看屏幕、替你点击，只在任务进行时工作，屏幕上始终有停止按钮。",
-  "Quanti Cloud": "Quanti Cloud",
-  "Sign out of Quanti Cloud on this device? The hub and the Cloud model stop working here until you sign in again.":
-    "在这台设备上退出 Quanti Cloud？重新登录之前，这里的中继和 Cloud 模型都会停用。",
-  "Quanti is a non-profit open-source community project, free forever.":
-    "Quanti 是非营利的开源社区项目，永久免费。",
-  "Quanti is the QuantOS sovereign personal agent: you sign in with QuantID at id.quantmail.in, and every model call routes through Quantrinity /v1 (Bifrost) — your own sovereign inference plane, with no third-party marketplace in the middle. Nothing is sold; what the runtime keeps is yours to see under Settings → Data controls, and the account can be deleted whenever you like.":
-    "Quanti 是 QuantOS 的主权个人智能体：使用 id.quantmail.in 的 QuantID 登录，所有模型调用都经由 Quantrinity /v1（Bifrost）——你自己的主权推理平面，中间没有第三方市场。数据不会出售；运行时保存了什么，都可以在「设置 → 数据控制」里查看，账号随时可以删除。",
-  "Help improve Quanti's AI models": "帮助改进 Quanti 的 AI 模型",
-  "While this is on, the text of your chats with the Quanti Cloud models (what you wrote, what it answered and the tools it chose to call) is kept on the relay to train the community's own open model. Not your memory or SOUL (the system prompt), not what tools returned, not pictures, and never next to who you are. Your own API key never passes through the relay.":
-    "开启后，你与 Quanti Cloud 模型对话的文字（你写的、它回答的，以及它选择调用的工具）会保存在中继上，用来训练社区自己的开源模型。不保存你的记忆和 SOUL（系统提示）、工具返回的内容和图片，也不和你的身份放在一起。用自己的 API key 时，对话不经过中继。",
-  "Sign in to Quanti Cloud to use it.": "登录 Quanti Cloud 后可用。",
-  "This Quanti instance has no sign-in route yet. In a terminal on this computer, run":
-    "这个 Quanti 实例还没有登录接口。在这台电脑的终端里运行",
-  "This Quanti instance runs where the browser cannot reach port 1455, so it cannot pick the sign-in up by itself.":
-    "这个 Quanti 实例运行的机器上，浏览器连不到 1455 端口，所以它没法自己接住登录结果。",
-  "Try Quanti with me, a fully open-source personal agent, free to use. Sign up with my link: {link}":
-    "来和我一起用 Quanti，完全开源的个人智能体，免费使用。用我的链接注册：{link}",
-  "Try Quanti with me, a fully open-source personal agent, free to use. Sign up with my code {code}: {link}":
-    "来和我一起用 Quanti，完全开源的个人智能体，免费使用。用我的邀请码 {code} 注册：{link}",
-  "Signed in to Quanti Cloud.": "已登录 Quanti Cloud。",
-  "Install Quanti on your phone, Mac or PC and sign in as {hint}; it appears here on its own.":
-    "在手机、Mac 或 PC 上安装 Quanti，用 {hint} 登录，它就会自己出现在这里。",
-  "Install Quanti on your phone, Mac or PC and sign in with the same account; it appears here on its own.":
-    "在手机、Mac 或 PC 上安装 Quanti，用同一个账号登录，它就会自己出现在这里。",
-  "On a Mac, allow Quanti under System Settings → Privacy & Security → Accessibility and Screen Recording when macOS asks; without them clicks do nothing and the screenshot is black. The first action in each app asks you once (\"Let {name} use Safari?\") and the answer is kept under Permissions.":
-    "Mac 上，macOS 弹窗询问时请在「系统设置 → 隐私与安全性」的「辅助功能」和「屏幕录制」里允许 Quanti；不允许的话点击没有反应，截图也是黑的。每个应用的第一步会先问你一次（「让 {name} 使用 Safari 吗？」），答复记在「权限」里。",
-  "Sign in to Quanti Cloud": "登录 Quanti Cloud",
-  "Quanti Cloud · one account for all your devices": "Quanti Cloud · 一个账号，所有设备",
-  "Every device of yours, one Quanti": "你的每台设备，同一个 Quanti",
-  "Use the Quanti Cloud model": "使用 Quanti Cloud 模型",
-  "Sent through Quanti": "经 Quanti 发送的",
-  "via Quanti": "经 Quanti",
-  "The agent runs on that computer with its own permissions; Quanti only carries the message and brings the answer back.":
-    "助手在那台电脑上以它自己的权限运行；Quanti 只负责传话和带回结果。",
-  "Sign in to Quanti Cloud first.": "请先登录 Quanti Cloud。",
-  "Quanti fetches whatever address you put here, from this machine; only paste links you trust.":
-    "Quanti 会从这台机器上去取你填的任何地址，只粘贴你信任的链接。",
-  "Could not reach your Quanti.": "连不上你的 Quanti。",
-  "Connecting to your Quanti…": "正在连接你的 Quanti…",
-  "Quanti on DeepSeek Harness": "Quanti 的 DeepSeek Harness 版",
-  "About Quanti": "关于 Quanti",
-  "The text of your chats is kept on Quanti Cloud so every device shows the same conversations. Files and images stay on the device they were made on.":
-    "对话文字会保存在 Quanti Cloud，让每台设备看到同样的对话。文件和图片只留在产生它们的设备上。",
-  "Removes what Quanti Cloud stores for this account; the chats on each device stay, and the switch stays on. Deleting a chat on one device deletes it on all of them.":
-    "删除 Quanti Cloud 为这个账号保存的内容；每台设备上的对话保留，开关也保持打开。在一台设备上删除某个对话，会在所有设备上一起删除。",
-  "Off deletes the synced conversations from Quanti Cloud. The chats on each device stay.":
-    "关闭后会从 Quanti Cloud 删除已同步的对话。每台设备上的对话保留。",
-  "Off. Nothing is kept on Quanti Cloud any more.": "已关闭。Quanti Cloud 不再保存任何对话。",
-  "The synced conversations are removed from Quanti Cloud. The chats on each device stay. This cannot be undone.":
-    "已同步的对话将从 Quanti Cloud 删除。每台设备上的对话保留。此操作无法撤销。",
-  "Only this provider's requests go through it. Quanti Cloud never does.":
-    "只有这个服务商的请求走代理；Quanti Cloud 的请求从不经过它。",
-  "Install on the computer running Quanti, then switch it on again:":
-    "在运行 Quanti 的电脑上安装，再重新开启：",
-  "Use Quanti Cloud models": "使用 Quanti Cloud 模型",
-  "Quanti Cloud is one of the sources for the chat, the hands, pictures and clips; what runs on it comes off your allowance.":
-    "Quanti Cloud 是聊天、双手、图片和短片的来源之一；在它上面运行的内容会消耗你的额度。",
-  "Off: nothing runs on Quanti Cloud unless you choose it yourself. You stay signed in for sync and your devices.":
-    "关闭后，除非你自己选择，否则不会有任何内容在 Quanti Cloud 上运行。账号保持登录，用于同步和你的设备。",
-  "that is Quanti Cloud; it is the account, not an endpoint": "那是 Quanti Cloud；它是账号，不是接口",
+  // ── Quanty / Quanty rebrand & OpenCode / Kilo Code ───────────────────────────
+  "Quanty looks for sources in your context. It checks the sources you follow for changes and can message you in your main chat.":
+    "Quanty 会从上下文里发现可能值得关注的信息源，定期查看已关注来源的变化，有需要时在主要聊天里告诉你。",
+  "If you mentioned waiting for something, Quanty can check in once a day during daytime. You can reply in the chat.":
+    "如果你说过在等谁的回复，Quanty 会在白天来问进展。每天最多一次，你可以直接在聊天里回答。",
+  "Reconnecting to your Quanty…": "正在重新连接你的 Quanty…",
+  "This Quanty instance has stopped. Reload the page once it is running again.":
+    "这个 Quanty 实例已停止。等它重新运行后，刷新页面即可。",
+  "Connect to your Quanty": "连接到你的 Quanty",
+  "This app talks to the Quanty server you run yourself. Scan the QR code printed by":
+    "这个应用连接的是你自己运行的 Quanty 服务器。扫描下面命令打印的二维码",
+  "Welcome. Quanty is free, open source and non-profit, a personal agent for anyone who runs it. If that is worth something to you, a star on GitHub is how the next person finds it.":
+    "欢迎。Quanty 免费、开源、非营利，做的是一个属于每个人的个人智能体。如果你认同，GitHub 上的一颗 Star 能让下一个人也找到这里。",
+  "Three tasks done. If Quanty is useful, a star on GitHub helps the next person find it.":
+    "三个任务完成了。如果 Quanty 用得上，到 GitHub 点一颗 Star，下一个人也能找到它。",
+  "{n} tasks done. If Quanty is useful, a star on GitHub helps the next person find it.":
+    "已经完成 {n} 个任务了。如果 Quanty 用得上，到 GitHub 点一颗 Star，下一个人也能找到它。",
+  "A week with Quanty. If it has earned a place in your day, a star on GitHub helps the next person find it.":
+    "和 Quanty 一起一周了。如果它在你的日常里站住了脚，到 GitHub 点一颗 Star，下一个人也能找到它。",
+  "A month with Quanty. If it has become part of your routine, a star on GitHub tells others it is worth a try.":
+    "和 Quanty 一起一个月了。如果它成了你习惯的一部分，一颗 Star 会让更多人愿意试一试。",
+  "{n} days with Quanty. If it has earned a place in your day, a star on GitHub helps the next person find it.":
+    "和 Quanty 一起 {n} 天了。如果它在你的日常里站住了脚，到 GitHub 点一颗 Star，下一个人也能找到它。",
+  "Goal reached. If Quanty helped you get there, a star on GitHub tells the people building it that it did.":
+    "目标达成了。如果 Quanty 帮你走到了这里，到 GitHub 点一颗 Star，做它的人就知道了。",
+  "Ten tasks together. If Quanty has become part of your day, a star on GitHub tells others it is worth a try.":
+    "已经一起完成十个任务了。如果 Quanty 成了你日常的一部分，一颗 Star 会让更多人愿意试一试。",
+  "A new face, drawn for you. If you like where Quanty is going, a star on GitHub helps more people find it.":
+    "一张为你画的新面孔。如果你喜欢 Quanty 现在的样子，到 GitHub 点一颗 Star，更多人就能遇见它。",
+  "The free allowance is used up. Thank you for coming this far. If Quanty has earned it, a star on GitHub keeps the project in view for the next person.":
+    "免费额度用完了，谢谢你一路用到这里。如果 Quanty 值得，到 GitHub 点一颗 Star，下一个人也能找到它。",
+  "Use Quanty Cloud this time": "这次改用 Quanty Cloud",
+  "Answered by Quanty Cloud this time ({model})": "这次由 Quanty Cloud 回答（{model}）",
+  "Hi, I'm {name}, a personal AI agent. Meet Quanty: open source, runs on your phone.":
+    "你好，我是你的个人 AI 智能体 {name}。认识一下 Quanty：开源，在手机上本地运行。",
+  "Quanty for Android {version}": "Quanty Android 版 {version}",
+  "Quanty {version}": "Quanty {version}",
+  "Meet your Quanty": "认识你的 Quanty",
+  "Turn on the Quanty accessibility service; that is how it sees the screen and taps for you, only while a task runs, with a Stop button on screen.":
+    "打开 Quanty 的无障碍服务，它靠这个看屏幕、替你点击，只在任务进行时工作，屏幕上始终有停止按钮。",
+  "Quanty Cloud": "Quanty Cloud",
+  "Sign out of Quanty Cloud on this device? The hub and the Cloud model stop working here until you sign in again.":
+    "在这台设备上退出 Quanty Cloud？重新登录之前，这里的中继和 Cloud 模型都会停用。",
+  "Quanty is a non-profit open-source community project, free forever.":
+    "Quanty 是非营利的开源社区项目，永久免费。",
+  "Quanty is the QuantOS sovereign personal agent: you sign in with QuantID at id.quantmail.in, and every model call routes through Quantrinity /v1 (Bifrost) — your own sovereign inference plane, with no third-party marketplace in the middle. Nothing is sold; what the runtime keeps is yours to see under Settings → Data controls, and the account can be deleted whenever you like.":
+    "Quanty 是 QuantOS 的主权个人智能体：使用 id.quantmail.in 的 QuantID 登录，所有模型调用都经由 Quantrinity /v1（Bifrost）——你自己的主权推理平面，中间没有第三方市场。数据不会出售；运行时保存了什么，都可以在「设置 → 数据控制」里查看，账号随时可以删除。",
+  "Help improve Quanty's AI models": "帮助改进 Quanty 的 AI 模型",
+  "While this is on, the text of your chats with the Quanty Cloud models (what you wrote, what it answered and the tools it chose to call) is kept on the relay to train the community's own open model. Not your memory or SOUL (the system prompt), not what tools returned, not pictures, and never next to who you are. Your own API key never passes through the relay.":
+    "开启后，你与 Quanty Cloud 模型对话的文字（你写的、它回答的，以及它选择调用的工具）会保存在中继上，用来训练社区自己的开源模型。不保存你的记忆和 SOUL（系统提示）、工具返回的内容和图片，也不和你的身份放在一起。用自己的 API key 时，对话不经过中继。",
+  "Sign in to Quanty Cloud to use it.": "登录 Quanty Cloud 后可用。",
+  "This Quanty instance has no sign-in route yet. In a terminal on this computer, run":
+    "这个 Quanty 实例还没有登录接口。在这台电脑的终端里运行",
+  "This Quanty instance runs where the browser cannot reach port 1455, so it cannot pick the sign-in up by itself.":
+    "这个 Quanty 实例运行的机器上，浏览器连不到 1455 端口，所以它没法自己接住登录结果。",
+  "Try Quanty with me, a fully open-source personal agent, free to use. Sign up with my link: {link}":
+    "来和我一起用 Quanty，完全开源的个人智能体，免费使用。用我的链接注册：{link}",
+  "Try Quanty with me, a fully open-source personal agent, free to use. Sign up with my code {code}: {link}":
+    "来和我一起用 Quanty，完全开源的个人智能体，免费使用。用我的邀请码 {code} 注册：{link}",
+  "Signed in to Quanty Cloud.": "已登录 Quanty Cloud。",
+  "Install Quanty on your phone, Mac or PC and sign in as {hint}; it appears here on its own.":
+    "在手机、Mac 或 PC 上安装 Quanty，用 {hint} 登录，它就会自己出现在这里。",
+  "Install Quanty on your phone, Mac or PC and sign in with the same account; it appears here on its own.":
+    "在手机、Mac 或 PC 上安装 Quanty，用同一个账号登录，它就会自己出现在这里。",
+  "On a Mac, allow Quanty under System Settings → Privacy & Security → Accessibility and Screen Recording when macOS asks; without them clicks do nothing and the screenshot is black. The first action in each app asks you once (\"Let {name} use Safari?\") and the answer is kept under Permissions.":
+    "Mac 上，macOS 弹窗询问时请在「系统设置 → 隐私与安全性」的「辅助功能」和「屏幕录制」里允许 Quanty；不允许的话点击没有反应，截图也是黑的。每个应用的第一步会先问你一次（「让 {name} 使用 Safari 吗？」），答复记在「权限」里。",
+  "Sign in to Quanty Cloud": "登录 Quanty Cloud",
+  "Quanty Cloud · one account for all your devices": "Quanty Cloud · 一个账号，所有设备",
+  "Every device of yours, one Quanty": "你的每台设备，同一个 Quanty",
+  "Use the Quanty Cloud model": "使用 Quanty Cloud 模型",
+  "Sent through Quanty": "经 Quanty 发送的",
+  "via Quanty": "经 Quanty",
+  "The agent runs on that computer with its own permissions; Quanty only carries the message and brings the answer back.":
+    "助手在那台电脑上以它自己的权限运行；Quanty 只负责传话和带回结果。",
+  "Sign in to Quanty Cloud first.": "请先登录 Quanty Cloud。",
+  "Quanty fetches whatever address you put here, from this machine; only paste links you trust.":
+    "Quanty 会从这台机器上去取你填的任何地址，只粘贴你信任的链接。",
+  "Could not reach your Quanty.": "连不上你的 Quanty。",
+  "Connecting to your Quanty…": "正在连接你的 Quanty…",
+  "Quanty on DeepSeek Harness": "Quanty 的 DeepSeek Harness 版",
+  "About Quanty": "关于 Quanty",
+  "The text of your chats is kept on Quanty Cloud so every device shows the same conversations. Files and images stay on the device they were made on.":
+    "对话文字会保存在 Quanty Cloud，让每台设备看到同样的对话。文件和图片只留在产生它们的设备上。",
+  "Removes what Quanty Cloud stores for this account; the chats on each device stay, and the switch stays on. Deleting a chat on one device deletes it on all of them.":
+    "删除 Quanty Cloud 为这个账号保存的内容；每台设备上的对话保留，开关也保持打开。在一台设备上删除某个对话，会在所有设备上一起删除。",
+  "Off deletes the synced conversations from Quanty Cloud. The chats on each device stay.":
+    "关闭后会从 Quanty Cloud 删除已同步的对话。每台设备上的对话保留。",
+  "Off. Nothing is kept on Quanty Cloud any more.": "已关闭。Quanty Cloud 不再保存任何对话。",
+  "The synced conversations are removed from Quanty Cloud. The chats on each device stay. This cannot be undone.":
+    "已同步的对话将从 Quanty Cloud 删除。每台设备上的对话保留。此操作无法撤销。",
+  "Only this provider's requests go through it. Quanty Cloud never does.":
+    "只有这个服务商的请求走代理；Quanty Cloud 的请求从不经过它。",
+  "Install on the computer running Quanty, then switch it on again:":
+    "在运行 Quanty 的电脑上安装，再重新开启：",
+  "Use Quanty Cloud models": "使用 Quanty Cloud 模型",
+  "Quanty Cloud is one of the sources for the chat, the hands, pictures and clips; what runs on it comes off your allowance.":
+    "Quanty Cloud 是聊天、双手、图片和短片的来源之一；在它上面运行的内容会消耗你的额度。",
+  "Off: nothing runs on Quanty Cloud unless you choose it yourself. You stay signed in for sync and your devices.":
+    "关闭后，除非你自己选择，否则不会有任何内容在 Quanty Cloud 上运行。账号保持登录，用于同步和你的设备。",
+  "that is Quanty Cloud; it is the account, not an endpoint": "那是 Quanty Cloud；它是账号，不是接口",
   "Cursor, Codex, Claude Code, OpenCode and Kilo Code: see what they are doing, and tell them things from anywhere.":
     "Cursor、Codex、Claude Code、OpenCode 和 Kilo Code：随时看它们在做什么，在任何地方给它们发消息。",
   "No coding agent found on this computer. Install Cursor, Codex, Claude Code, OpenCode or Kilo Code and their chats appear here.":
@@ -2095,8 +2095,8 @@ const zhCN: Record<string, string> = {
     "桌面版和 iOS 版可在同一代码仓库构建。",
   "That token was not accepted. Check it and try again.":
     "这个访问令牌未被接受，请检查后重试。",
-  "Could not reach the Quanti server. Is it running?":
-    "无法连接 Quanti 服务器，它正在运行吗？",
+  "Could not reach the Quanty server. Is it running?":
+    "无法连接 Quanty 服务器，它正在运行吗？",
   "Your personal AI agent — on every device you own": "你的个人 AI 智能体——在你拥有的每台设备上。",
   "or continue with your server": "或继续使用你的服务器",
   "Phones and tablets": "手机和平板",

@@ -223,7 +223,7 @@ _SHUTDOWN_GRACE_S = 5.0
 
 @dataclass
 class Profile:
-    name: str = "Quanti"
+    name: str = "Quanty"
     # the face: "dragon" (the one the Android app wears; stills per mood), a face drawn in
     # the avatar studio (its id names files under the workspace), or "" for the emoji; the
     # red panda and the dolls of 0.1.22 are gone — a profile naming one wears the dragon
@@ -304,7 +304,7 @@ class Profile:
             p.proactivity = "default" if data["proactive"] else "off"
         if p.proactivity not in PROACTIVITY:
             p.proactivity = "default"
-        p.name = (str(p.name).strip() or "Quanti")[:NAME_MAX]
+        p.name = (str(p.name).strip() or "Quanty")[:NAME_MAX]
         if "avatar" not in data:
             # a profile from before the dolls: keep the emoji it has
             p.avatar = ""
@@ -1342,7 +1342,7 @@ class MuseService:
         on the account there is nothing to switch: the client is None, the id is the
         configured model's."""
         if not self.app.cloud_signed_in():
-            raise CloudError(401, "signed_out", "Sign in to Quanti Cloud first.")
+            raise CloudError(401, "signed_out", "Sign in to Quanty Cloud first.")
         if self.app.llm_is_cloud():
             return None, self.settings.llm.model
         model = self.hub.chat_models[0] if self.hub.chat_models else DEFAULT_CHAT_MODEL

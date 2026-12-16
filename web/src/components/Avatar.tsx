@@ -69,7 +69,7 @@ export function Avatar({
           : "avatar-idle";
   const stillUrl = dragon ? dragonUrl(pose) : studio ? studioUrl(studio, pose) : "";
 
-  const label = t("{name}'s avatar", { name: profile?.name ?? "Quanti" });
+  const label = t("{name}'s avatar", { name: profile?.name ?? "Quanty" });
 
   // The idle clip is decoration: pause it while the tab is hidden so it stops
   // decoding and draining battery in the background, and resume on return.

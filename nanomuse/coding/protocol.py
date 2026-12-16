@@ -82,7 +82,7 @@ def scope(workspace: str, home: Path) -> str:
         home / ".codex" / "threads",
         home / "Documents" / "Codex",
         home / "Documents" / "nanoMuse" / "Chats",
-        home / "Documents" / "Quanti" / "Chats",
+        home / "Documents" / "Quanty" / "Chats",
     ):
         if path.is_relative_to(root):
             return "chats"

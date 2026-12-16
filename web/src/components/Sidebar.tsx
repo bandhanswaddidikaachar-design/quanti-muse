@@ -16,7 +16,7 @@ function bugReportUrl(version: string): string {
   const bridge = desktopBridge();
   const where = bridge ? `Desktop app (${bridge.platform}, shell ${bridge.version})` : `Web app (${navigator.userAgent})`;
   const params = new URLSearchParams({ template: "bug_report.yml", version: version || "", os: where });
-  return `https://github.com/QUANTAI-by-QUANTRINITY/quanti-muse/issues/new?${params.toString()}`;
+  return `https://github.com/bandhanswaddidikaachar-design/quanti-muse/issues/new?${params.toString()}`;
 }
 
 /**
@@ -36,7 +36,7 @@ export function Sidebar() {
   const menuRef = useRef<HTMLDivElement>(null);
   const developer = useDeveloperTools();
   const { profile, status } = state;
-  const name = profile?.name ?? "Quanti";
+  const name = profile?.name ?? "Quanty";
 
   const pendingApprovals = state.pendingApprovals.length;
   const proposals = state.goals.filter((g) => g.proposal && g.status !== "cancelled").length;
@@ -85,7 +85,7 @@ export function Sidebar() {
         <div className="titlebar-room" />
         <div className="mt-3 flex items-center gap-1.5" aria-hidden="true">
           <BrandMark size={20} />
-          <span className="text-[12px] font-extrabold tracking-tight">Quanti</span>
+          <span className="text-[12px] font-extrabold tracking-tight">Quanty</span>
         </div>
         <button
           type="button"
@@ -102,7 +102,7 @@ export function Sidebar() {
           )}
         </button>
         <span className="mt-1.5 max-w-[68px] truncate px-1 text-[11px] font-semibold leading-tight">{name}</span>
-        <span className="text-[9.5px] font-semibold uppercase tracking-[0.18em] text-muted">QuantAI</span>
+        <span className="text-[9.5px] font-semibold uppercase tracking-[0.18em] text-muted">Quanty</span>
 
         <nav className="mt-3 flex w-full flex-1 flex-col items-center gap-0.5 overflow-y-auto overflow-x-hidden px-2">
           {rail.map((item) => {
@@ -172,7 +172,7 @@ export function Sidebar() {
                   <span className="flex-1">{t("Developer tools")}</span>
                   <span className="text-[11.5px] font-normal text-muted">{developer ? t("On") : t("Off")}</span>
                 </button>
-                {state.version && <div className="px-2.5 pb-1 pt-1.5 text-[11.5px] text-muted">Quanti {state.version}</div>}
+                {state.version && <div className="px-2.5 pb-1 pt-1.5 text-[11.5px] text-muted">Quanty {state.version}</div>}
               </div>
             )}
           </div>

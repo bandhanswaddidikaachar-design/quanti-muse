@@ -36,7 +36,7 @@ from nanomuse.gemini_cli import gemini_app
 
 app = typer.Typer(
     name="nanomuse",
-    help="Quanti (QuantAI): an open-source personal agent for every device you own. This is its runtime: the agent, the Sentinel that decides what may run, and the web app.",
+    help="Quanty (Quanty): an open-source personal agent for every device you own. This is its runtime: the agent, the Sentinel that decides what may run, and the web app.",
     no_args_is_help=True,
     rich_markup_mode="rich",
     pretty_exceptions_show_locals=False,
@@ -101,7 +101,7 @@ def _root(
         is_eager=True,
     ),
 ) -> None:
-    """Quanti (QuantAI): an open-source personal agent for every device you own. This is its runtime: the agent, the Sentinel that decides what may run, and the web app."""
+    """Quanty (Quanty): an open-source personal agent for every device you own. This is its runtime: the agent, the Sentinel that decides what may run, and the web app."""
     from nanomuse import loopback
     from nanomuse.stdio import utf8_console
 
@@ -142,7 +142,7 @@ def _settings(config: Path | None, auto: bool = False) -> Settings:
     vault = CredentialVault(settings.vault_file, settings.vault_key_file)
     if not llm_ready(settings.llm, vault, settings.data_dir):
         console.print(
-            "[yellow]No model yet.[/yellow] Sign in to Quanti Cloud in the app, set "
+            "[yellow]No model yet.[/yellow] Sign in to Quanty Cloud in the app, set "
             "[bold]llm.api_key[/bold] in config.toml (run `nanomuse config init`), "
             "or export DEEPSEEK_API_KEY / OPENAI_API_KEY."
         )
@@ -189,9 +189,9 @@ def _agent_name(settings: Settings) -> str:
 
 def _banner(settings: Settings) -> None:
     name = _agent_name(settings)
-    who = f"  ·  [bold]{name}[/bold]" if name and name not in ("Quanti", "nanoMuse") else ""
+    who = f"  ·  [bold]{name}[/bold]" if name and name not in ("Quanty", "nanoMuse") else ""
     console.print(
-        f"[bold magenta]Quanti[/bold magenta] v{__version__}{who}  ·  model [cyan]{settings.llm.model}[/cyan] "
+        f"[bold magenta]Quanty[/bold magenta] v{__version__}{who}  ·  model [cyan]{settings.llm.model}[/cyan] "
         f"via {settings.llm.provider}  ·  sentinel [yellow]{settings.sentinel.mode}[/yellow]  ·  "
         f"config [dim]{settings.source}[/dim]"
     )
@@ -387,7 +387,7 @@ def serve(
     no_qr: Annotated[bool, typer.Option("--no-qr", help="Do not print the QR code")] = False,
     auto: AutoOpt = False,
 ) -> None:
-    """Run the always-on Quanti agent with the mobile-first web app (chat, goals, ideas, memory, approvals)."""
+    """Run the always-on Quanty agent with the mobile-first web app (chat, goals, ideas, memory, approvals)."""
     settings = _settings(config, auto=auto)
     if no_auth:
         settings.server.auth = False
@@ -1143,7 +1143,7 @@ def triggers_add(
         if not CredentialVault(s.vault_file, s.vault_key_file).get(CLOUD_KEY):
             # the same gate as the app and the server (NanoMuseApp.trigger_kinds): with no
             # Cloud key no hub session opens, so the trigger would never fire
-            console.print("[red]join the hub first: sign in to Quanti Cloud in the app[/red]")
+            console.print("[red]join the hub first: sign in to Quanty Cloud in the app[/red]")
             raise typer.Exit(1)
     try:
         item = TriggerStore(s.triggers_db).create(kind, text, match=match, lead_minutes=lead)

@@ -231,7 +231,7 @@ class PushService:
                 logger.warning("push failed: {}", str(exc)[:200])
         return gone
 
-    async def test(self, name: str = "Quanti") -> dict[str, Any]:
+    async def test(self, name: str = "Quanty") -> dict[str, Any]:
         if not self.enabled:
             return {"ok": False, "error": "push is not available on this server"}
         if not self.subscriptions:

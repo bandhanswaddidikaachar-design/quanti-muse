@@ -7,7 +7,7 @@
     <string name="nm_about_upstream">Batay sa OpenMinis 1.13</string>
     <string name="nm_about_upstream_detail">GPL-3.0 · binago mula 2026-09-24 · source sa GitHub</string>
     <string name="nm_about_trademark">Walang kaugnayan sa Meta</string>
-    <string name="nm_about_trademark_detail">Ang Muse ay trademark ng Meta Platforms, Inc. Ang Quanti ay isang independiyenteng proyektong libreng software.</string>
+    <string name="nm_about_trademark_detail">Ang Muse ay trademark ng Meta Platforms, Inc. Ang Quanty ay isang independiyenteng proyektong libreng software.</string>
 
     <!-- Chat header -->
     <string name="nm_avatar_content_description">Ang agent mo. I-tap para palitan ang pangalan, icon o istilo nito.</string>
@@ -22,28 +22,28 @@
     <string name="nm_star_action">Mag-star sa GitHub</string>
     <string name="nm_star_later">Hindi ngayon</string>
     <string name="nm_star_done">Nabigyan ko na ng star</string>
-    <string name="nm_star_signed_in">Maligayang pagdating. Libre, open source at non-profit ang Quanti: isang personal na agent para sa sinumang magpapatakbo nito. Kung may halaga ito sa iyo, ang star sa GitHub ang paraan para mahanap ito ng susunod na tao.</string>
+    <string name="nm_star_signed_in">Maligayang pagdating. Libre, open source at non-profit ang Quanty: isang personal na agent para sa sinumang magpapatakbo nito. Kung may halaga ito sa iyo, ang star sa GitHub ang paraan para mahanap ito ng susunod na tao.</string>
     <plurals name="nm_star_tasks">
-        <item quantity="one">Isang gawain ang tapos na. Kung nakatulong ang Quanti, sinasabi ng star sa GitHub sa mga gumagawa nito na nakatulong nga ito.</item>
-        <item quantity="other">%1$d gawain ang tapos na. Kung kapaki-pakinabang ang Quanti, nakakatulong ang star sa GitHub para mahanap ito ng susunod na tao.</item>
+        <item quantity="one">Isang gawain ang tapos na. Kung nakatulong ang Quanty, sinasabi ng star sa GitHub sa mga gumagawa nito na nakatulong nga ito.</item>
+        <item quantity="other">%1$d gawain ang tapos na. Kung kapaki-pakinabang ang Quanty, nakakatulong ang star sa GitHub para mahanap ito ng susunod na tao.</item>
     </plurals>
-    <string name="nm_star_days_used_week">Isang linggo na kasama ang Quanti. Kung may lugar na ito sa araw mo, nakakatulong ang star sa GitHub para mahanap ito ng susunod na tao.</string>
-    <string name="nm_star_days_used_month">Isang buwan na kasama ang Quanti. Kung bahagi na ito ng routine mo, sinasabi ng star sa GitHub sa iba na sulit itong subukan.</string>
+    <string name="nm_star_days_used_week">Isang linggo na kasama ang Quanty. Kung may lugar na ito sa araw mo, nakakatulong ang star sa GitHub para mahanap ito ng susunod na tao.</string>
+    <string name="nm_star_days_used_month">Isang buwan na kasama ang Quanty. Kung bahagi na ito ng routine mo, sinasabi ng star sa GitHub sa iba na sulit itong subukan.</string>
     <plurals name="nm_star_days_used">
-        <item quantity="one">Isang araw kasama ang Quanti. Kung nakatulong ito, nakakatulong ang star sa GitHub para mahanap ito ng susunod na tao.</item>
-        <item quantity="other">%1$d araw na kasama ang Quanti. Kung may lugar na ito sa araw mo, nakakatulong ang star sa GitHub para mahanap ito ng susunod na tao.</item>
+        <item quantity="one">Isang araw kasama ang Quanty. Kung nakatulong ito, nakakatulong ang star sa GitHub para mahanap ito ng susunod na tao.</item>
+        <item quantity="other">%1$d araw na kasama ang Quanty. Kung may lugar na ito sa araw mo, nakakatulong ang star sa GitHub para mahanap ito ng susunod na tao.</item>
     </plurals>
-    <string name="nm_star_goal_done">Naabot ang layunin. Kung nakatulong ang Quanti para marating mo ito, sinasabi iyon ng star sa GitHub sa mga gumagawa nito.</string>
-    <string name="nm_star_new_look">Isang bagong mukha, iginuhit para sa iyo. Kung gusto mo ang tinatahak ng Quanti, nakakatulong ang star sa GitHub para mas marami ang makahanap nito.</string>
-    <string name="nm_star_exhausted">Naubos na ang libreng allowance. Salamat sa pagdating hanggang dito. Kung karapat-dapat ang Quanti, pinapanatili ng star sa GitHub ang proyekto sa paningin ng susunod na tao.</string>
+    <string name="nm_star_goal_done">Naabot ang layunin. Kung nakatulong ang Quanty para marating mo ito, sinasabi iyon ng star sa GitHub sa mga gumagawa nito.</string>
+    <string name="nm_star_new_look">Isang bagong mukha, iginuhit para sa iyo. Kung gusto mo ang tinatahak ng Quanty, nakakatulong ang star sa GitHub para mas marami ang makahanap nito.</string>
+    <string name="nm_star_exhausted">Naubos na ang libreng allowance. Salamat sa pagdating hanggang dito. Kung karapat-dapat ang Quanty, pinapanatili ng star sa GitHub ang proyekto sa paningin ng susunod na tao.</string>
     <string name="nm_chat_menu_rename">Palitan ang pangalan ng chat</string>
 
     <!-- Foreground-service notification title while no tool is running -->
     <string name="nm_notif_working">Gumagawa si %1$s</string>
 
     <!-- First conversation: the scripted opening (see io.github.nanomuse.onboarding) -->
-    <string name="nm_intro_hello">Hi, ako si Quanti, ang assistant na nakatira sa telepono mo. Hayaan mong bawasan ko ang mga inaasikaso mo.</string>
-    <string name="nm_intro_how_i_work">Kaunti tungkol sa kung paano ako gumagana:\n\n- May sarili akong computer (isang Linux sandbox at isang browser), kaya kaya kong magpatakbo ng mga command, magbukas ng mga website at magpuno ng mga form.\n- Kaya kong basahin at ayusin ang mga file at larawang imo-mount mo para sa akin, at asikasuhin ang mga paalala at naka-iskedyul na gawain.\n- Bago ang anumang mahalagang hakbang, magtatanong muna ako sa iyo.\n- Lahat ay tumatakbo sa teleponong ito. Ang mga mensahe mo ay napupunta sa modelong itinakda mo; kapag naka-sign in sa Quanti Cloud, sumusunod din ang usapang ito sa iba mo pang device; maaari itong patayin sa Mga kontrol sa data.</string>
+    <string name="nm_intro_hello">Hi, ako si Quanty, ang assistant na nakatira sa telepono mo. Hayaan mong bawasan ko ang mga inaasikaso mo.</string>
+    <string name="nm_intro_how_i_work">Kaunti tungkol sa kung paano ako gumagana:\n\n- May sarili akong computer (isang Linux sandbox at isang browser), kaya kaya kong magpatakbo ng mga command, magbukas ng mga website at magpuno ng mga form.\n- Kaya kong basahin at ayusin ang mga file at larawang imo-mount mo para sa akin, at asikasuhin ang mga paalala at naka-iskedyul na gawain.\n- Bago ang anumang mahalagang hakbang, magtatanong muna ako sa iyo.\n- Lahat ay tumatakbo sa teleponong ito. Ang mga mensahe mo ay napupunta sa modelong itinakda mo; kapag naka-sign in sa Quanty Cloud, sumusunod din ang usapang ito sa iba mo pang device; maaari itong patayin sa Mga kontrol sa data.</string>
     <string name="nm_intro_ask_name">Bago tayo magsimula, ano ang itatawag ko sa iyo?</string>
 
     <!-- First conversation: the name chooser -->
@@ -199,7 +199,7 @@
     <string name="nm_risk_class_outbound">Ipadala</string>
     <string name="nm_risk_class_money">Magbayad</string>
     <string name="nm_risk_class_install">I-install</string>
-    <string name="nm_grants_header">Mga naalalang pag-apruba ng Quanti</string>
+    <string name="nm_grants_header">Mga naalalang pag-apruba ng Quanty</string>
     <string name="nm_grants_empty">Wala pang naaalala</string>
     <string name="nm_grants_revoke">Bawiin</string>
     <string name="nm_grants_revoke_confirm">Bawiin ang pag-aprubang ito? Sa susunod na lumabas ito, tatanungin ka ulit.</string>
@@ -207,7 +207,7 @@
     <string name="nm_risk_remember_money_note">Kinukumpirma gamit ang screen lock mo. Tatakbo na ang mga pagbabayad sa iisang app o site na ito nang walang card; nakalista ito sa unahan sa Mga setting → Mga pahintulot, kung saan mababawi mo ito anumang oras.</string>
     <string name="nm_risk_remember_money_needs_lock">Para matandaan ang mga pagbabayad, magtakda muna ng screen lock (Mga setting → Seguridad): doon kinukumpirma ang pagtanda sa isa.</string>
     <string name="nm_risk_lock_title">Kumpirmahing ikaw nga ito</string>
-    <string name="nm_risk_lock_subtitle">Tatandaan ng Quanti ang mga pag-apruba ng pagbabayad para sa %1$s at patatakbuhin ang mga ito nang hindi nagtatanong.</string>
+    <string name="nm_risk_lock_subtitle">Tatandaan ng Quanty ang mga pag-apruba ng pagbabayad para sa %1$s at patatakbuhin ang mga ito nang hindi nagtatanong.</string>
     <string name="nm_risk_remembered_toast">Natandaan · tingnan ang Mga setting → Mga pahintulot para bawiin</string>
     <string name="nm_risk_tier_highest">Tumatakbo nang hindi nagtatanong · mga pagbabayad</string>
     <string name="nm_risk_tier_confirm">Natandaan mula sa card · pagbura at pagpapadala</string>
@@ -279,7 +279,7 @@
     <string name="nm_sysfiles_open_memory">Buksan ang memorya</string>
     <string name="nm_sysfiles_footer">Sa agent ang mga file na ito: kung sino ito, ano ang alam nito tungkol sa iyo, ano ang naaalala nito, ano ang isinusulat nito para sa iyo at kailan ito gumigising. Nakatago ang mga ito sa storage ng telepono mo; binabasa at ine-edit ng agent ang mga ito mula sa shell nito sa ilalim ng /var/minis/memory, at maaari mong i-edit ang kahit ano dito.</string>
     <string name="nm_sysfile_about_lead">Tungkol sa file na ito.</string>
-    <string name="nm_sysfile_about_soul">Ito ang persona ng agent: ang mga pinahahalagahan at gawi na sinisikap nitong panghawakan sa bawat usapan, ang pangalan nito, at ang istilo ng pagsagot nito. Nagsisimula ito mula sa template na kasama ng Quanti; maaaring pinuhin ito ng agent sa paglipas ng panahon at sasabihin nito sa iyo kapag ginawa iyon. Maaari mo itong i-edit anumang oras. Hindi bahagi ng file ang talang ito.</string>
+    <string name="nm_sysfile_about_soul">Ito ang persona ng agent: ang mga pinahahalagahan at gawi na sinisikap nitong panghawakan sa bawat usapan, ang pangalan nito, at ang istilo ng pagsagot nito. Nagsisimula ito mula sa template na kasama ng Quanty; maaaring pinuhin ito ng agent sa paglipas ng panahon at sasabihin nito sa iyo kapag ginawa iyon. Maaari mo itong i-edit anumang oras. Hindi bahagi ng file ang talang ito.</string>
     <string name="nm_sysfile_about_user">Itinatago ng agent ang file na ito bilang mga working note nito tungkol sa iyo: ang pangalan mo, kung paano mo gustong tawagin ka, ang timezone mo, at ang kontekstong kailangan nito para maging kapaki-pakinabang, tulad ng pinagkakaabalahan mo. Pinupunan ito nito sa paglipas ng panahon mula sa mga usapan ninyo at binabasa ito sa simula ng bawat isa. Sumasalamin ito sa kasalukuyang pagkaunawa ng agent, kaya maaari itong kulang o luma na. Maaari mong i-edit ang kahit ano dito, at susundin ng agent ang isinulat mo. Hindi bahagi ng file ang talang ito.</string>
     <string name="nm_sysfile_about_memory">Mga pangmatagalang tala na iniingatan ng agent sa kabila ng mga usapan: ang mga bagay na sulit tandaan, sa sarili nitong mga salita, kasama ang anumang na-import mo mula sa ibang assistant. Ang pang-araw-araw na diary ay nasa tabi nito sa memory folder. Binabasa sa simula ng bawat usapan kapag naka-on ang memorya. Hindi bahagi ng file ang talang ito.</string>
     <string name="nm_sysfile_about_feed">Isang talata na gumagabay sa feed: ano ang gusto mong madagdagan, ano ang lalaktawan, gaano dapat kahaba ang mga post. Binabasa ito ng araw-araw na feed routine bago sumulat. Hindi bahagi ng file ang talang ito.</string>
@@ -373,7 +373,7 @@
     <string name="nm_own_clip_title">Ang sarili mong clip</string>
     <string name="nm_own_clip_body">Isang maikling video mo ang tumutugtog bilang mukha kapag nakapahinga, at ginagamit din ito ng ibang mood. MP4 o MOV na may H.264 na video, hanggang 15 segundo at 30 MB; naka-mute at paulit-ulit itong tumutugtog.</string>
     <string name="nm_own_clip_on">Naka-on ang clip mo at tumutugtog ito sa bawat mood; kung saan ipinapakita ang isang still, ginagamit pa rin ang mga iginuhit na larawan. Inaalis ito ng “Default na mukha”.</string>
-    <string name="nm_own_clip_local">Nananatili ang clip sa teleponong ito. Hindi ito ina-upload sa Quanti Cloud o sini-sync sa iba mong device.</string>
+    <string name="nm_own_clip_local">Nananatili ang clip sa teleponong ito. Hindi ito ina-upload sa Quanty Cloud o sini-sync sa iba mong device.</string>
     <string name="nm_own_clip_choose">Pumili ng clip</string>
     <string name="nm_own_clip_replace">Palitan ang clip</string>
     <string name="nm_own_clip_default">Default na mukha</string>
@@ -391,7 +391,7 @@
     <string name="nm_a11y_own_clip_preview">Preview ng clip mo</string>
 
     <!-- First run (Muse-style welcome; the steps are OpenMinis' provider and model screens) -->
-    <string name="nm_setup_title">Maligayang pagdating sa Quanti</string>
+    <string name="nm_setup_title">Maligayang pagdating sa Quanty</string>
     <string name="nm_setup_step_models">Pumili ng mga modelo</string>
     <string name="nm_setup_step_models_sub">Nakalista para sa iyo ang mga modelong inihahain ng provider mo; pumili ng hanggang tatlo</string>
     <string name="nm_setup_step_start">Kilalanin si %1$s</string>
@@ -407,7 +407,7 @@
     <string name="nm_settings_no_model">Wala pang modelo</string>
     <string name="nm_settings_no_model_sub">Magdagdag ng provider at piliin ang mga modelo nito</string>
     <string name="nm_settings_change_model">Palitan</string>
-    <string name="nm_settings_version">Quanti %1$s (%2$d)</string>
+    <string name="nm_settings_version">Quanty %1$s (%2$d)</string>
     <string name="nm_version_title">Bersyon</string>
     <string name="nm_version_checking">Sinusuri ang pinakabagong release…</string>
     <string name="nm_version_have">Pinakabago ang %1$s, nasa iyo na ito</string>
@@ -487,7 +487,7 @@
     <string name="nm_avatar_share_title">Ibahagi ang avatar ko</string>
     <string name="nm_avatar_share_subtitle">Pumili ng card. Ipapadala ito sa pamamagitan ng share sheet ng system.</string>
     <string name="nm_avatar_share_system">Ibahagi</string>
-    <string name="nm_avatar_share_bubble">Hi, ako si %1$s, isang personal na AI agent. Kilalanin ang Quanti: open source, tumatakbo sa telepono mo.</string>
+    <string name="nm_avatar_share_bubble">Hi, ako si %1$s, isang personal na AI agent. Kilalanin ang Quanty: open source, tumatakbo sa telepono mo.</string>
     <string name="nm_avatar_share_tagline">Ang personal mong AI agent, open source · github.com/nano-muse/nanoMuse</string>
 
     <!-- 0.1.10 · Motion -->
@@ -556,7 +556,7 @@
     <string name="nm_hands_wireless_notification_disabled">Hindi magagamit ang mga notification. Payagan ang mga ito sa mga setting o ilagay ang code dito sa split screen.</string>
     <string name="nm_hands_wireless_notification_again">Walang natanggap na wastong code. Gumamit ng panibagong notification o ilagay ang code dito.</string>
     <string name="nm_hands_wireless_forget">Kalimutan ang pagpapares</string>
-    <string name="nm_hands_wireless_forget_hint">Aalisin ang nakaimbak na key sa Quanti. Maaari mo ring alisin ang Quanti sa Paired devices sa Wireless debugging.</string>
+    <string name="nm_hands_wireless_forget_hint">Aalisin ang nakaimbak na key sa Quanty. Maaari mo ring alisin ang Quanty sa Paired devices sa Wireless debugging.</string>
     <string name="nm_hands_wireless_forget_error">Hindi maalis ang pagpapares. Subukang muli.</string>
     <string name="nm_hands_background_screen">Screen sa background</string>
     <string name="nm_hands_background_detail">Gumagamit ang assistant ng isang katugmang app sa hiwalay na screen habang ginagamit mo ang telepono. Hihinto ang gawain kapag kailangan mong pumalit.</string>
@@ -572,7 +572,7 @@
     <string name="nm_hands_section_needs">Ano ang kailangan nito</string>
     <string name="nm_hands_needs_footer">Kinukuha ng accessibility service ang screenshot at ginagawa ang mga gesture; hindi nito binabasa ang nilalaman ng screen. Ang pagguhit sa ibabaw ng ibang app ay para sa capsule.</string>
     <string name="nm_hands_need_a11y">Serbisyo ng accessibility</string>
-    <string name="nm_hands_need_a11y_fix">I-on ang Quanti sa ilalim ng Mga naka-install na app sa mga setting ng accessibility</string>
+    <string name="nm_hands_need_a11y_fix">I-on ang Quanty sa ilalim ng Mga naka-install na app sa mga setting ng accessibility</string>
     <string name="nm_hands_need_overlay">Ipakita sa ibabaw ng ibang app</string>
     <string name="nm_hands_need_overlay_fix">Payagan ito, para maipakita ang capsule na may Itigil</string>
     <string name="nm_hands_need_model">Isang modelong nakakakita ng larawan</string>
@@ -589,7 +589,7 @@
     <string name="nm_hands_why_default">ang default ng mga kamay sa ilalim ng sarili mong key</string>
     <string name="nm_hands_why_chat">ang chat model na pinili mo</string>
     <string name="nm_hands_why_group">una sa default mong grupo na nakakakita</string>
-    <string name="nm_hands_why_menu">ang screen model ng Quanti Cloud</string>
+    <string name="nm_hands_why_menu">ang screen model ng Quanty Cloud</string>
     <string name="nm_hands_why_vision_group">ang Vision Group mo</string>
     <string name="nm_hands_why_any">ang tanging naka-enable na modelong nakakakita</string>
     <string name="nm_hands_section_rules">Paano ito kumikilos</string>
@@ -610,7 +610,7 @@
     <string name="nm_hands_protected_screen">Protektado ang screen na ito at hindi mababasa. Tapusin mo mismo ang bahaging ito, saka i-tap ang Magpatuloy.</string>
     <string name="nm_hands_secret_field">Isang field ng password o code: pakipunan mo mismo, saka i-tap ang Magpatuloy.</string>
     <string name="nm_hands_approval_title">Naghihintay ng pag-apruba mo</string>
-    <string name="nm_hands_approval_detail">I-tap ang “%1$s”: kumpirmahin sa Quanti (hihingin nito ang screen lock mo).</string>
+    <string name="nm_hands_approval_detail">I-tap ang “%1$s”: kumpirmahin sa Quanty (hihingin nito ang screen lock mo).</string>
     <string name="nm_hands_approval_here">I-tap ang “%1$s”?</string>
     <string name="nm_hands_allow_once">Payagan</string>
     <string name="nm_hands_deny">Tanggihan</string>
@@ -641,10 +641,10 @@
     <!-- Reach (0.1.13): the phone drives your computer -->
     <string name="nm_pc_title">Mga computer</string>
     <string name="nm_pc_none_short">Wala</string>
-    <string name="nm_pc_intro">Sabihin dito, gagawin sa computer mo: isang command, isang file, isang pahina sa browser nito, isang tingin sa screen nito, o isang buong gawain para sa Quanti doon. Ang telepono ang nagpapatakbo sa computer, hindi kailanman kabaligtaran; bawat pag-apruba ay dito muna pinagpapasyahan.</string>
-    <string name="nm_pc_hub_title">Ang madaling paraan: Quanti Desktop, parehong account</string>
-    <string name="nm_pc_hub_body">I-install ang Quanti Desktop sa computer at mag-sign in gamit ang account ng teleponong ito; lalabas ito sa ilalim ng Account → Mga device sa loob ng ilang segundo.</string>
-    <string name="nm_pc_hub_download">Kunin ang Quanti Desktop</string>
+    <string name="nm_pc_intro">Sabihin dito, gagawin sa computer mo: isang command, isang file, isang pahina sa browser nito, isang tingin sa screen nito, o isang buong gawain para sa Quanty doon. Ang telepono ang nagpapatakbo sa computer, hindi kailanman kabaligtaran; bawat pag-apruba ay dito muna pinagpapasyahan.</string>
+    <string name="nm_pc_hub_title">Ang madaling paraan: Quanty Desktop, parehong account</string>
+    <string name="nm_pc_hub_body">I-install ang Quanty Desktop sa computer at mag-sign in gamit ang account ng teleponong ito; lalabas ito sa ilalim ng Account → Mga device sa loob ng ilang segundo.</string>
+    <string name="nm_pc_hub_download">Kunin ang Quanty Desktop</string>
     <string name="nm_pc_hub_account">Account at mga device</string>
     <string name="nm_pc_section_paired">Mga computer sa account na ito</string>
     <string name="nm_pc_none">Wala pang computer</string>
@@ -653,11 +653,11 @@
     <string name="nm_pc_last_seen">nakita %1$s</string>
     <string name="nm_pc_offline">offline</string>
     <string name="nm_pc_online">online</string>
-    <string name="nm_pc_account_none">Hindi pa naka-sign in sa Quanti Cloud ang teleponong ito; mag-sign in muna, saka ang computer gamit ang parehong account.</string>
+    <string name="nm_pc_account_none">Hindi pa naka-sign in sa Quanty Cloud ang teleponong ito; mag-sign in muna, saka ang computer gamit ang parehong account.</string>
     <string name="nm_pc_account_hint">Naka-sign in ang teleponong ito bilang %1$s; dapat mag-sign in ang computer gamit ang parehong account.</string>
     <string name="nm_pc_checking">Sinusuri…</string>
     <string name="nm_pc_answering">Sumasagot ang %1$s</string>
-    <string name="nm_pc_not_answering">Hindi sumasagot ang %1$s. Tumatakbo pa ba doon ang Quanti Desktop?</string>
+    <string name="nm_pc_not_answering">Hindi sumasagot ang %1$s. Tumatakbo pa ba doon ang Quanty Desktop?</string>
 
     <!-- the approval card -->
     <string name="nm_risk_desc_on_computer">Sa computer na “%1$s”, hindi sa teleponong ito.</string>
@@ -685,7 +685,7 @@
     <string name="nm_welcome_fine_print">Isang account ang nagsasama-sama sa mga device mo at nagdadala ng libreng paggamit ng modelo; walang sinisingil. Maidaragdag ang sarili mong API key kaagad pagkatapos.</string>
     <string name="nm_setup_source_title">Aling modelo ang sasagot?</string>
     <string name="nm_setup_source_sub">May dala nang isa ang account mo. Maaari ka ring magdagdag ng sarili mong API key at lumipat anumang oras.</string>
-    <string name="nm_setup_source_cloud">Gamitin ang modelo ng Quanti</string>
+    <string name="nm_setup_source_cloud">Gamitin ang modelo ng Quanty</string>
     <string name="nm_setup_source_cloud_sub">DeepSeek para sa chat at Qwen para sa mga kamay, na may libreng allowance bawat account na binabayaran ng developer. Walang iko-configure.</string>
     <string name="nm_setup_source_own_sub">OpenAI, Anthropic, DeepSeek, Bailian at iba pang OpenAI-compatible na endpoint. Nananatili sa teleponong ito ang key.</string>
     <string name="nm_setup_source_fine_print">Hindi nagtutunggali ang dalawa: nananatiling available ang modelo ng Cloud, at bawat grupo ng modelo ay pumipili ng sarili nito.</string>
@@ -698,8 +698,8 @@
     <string name="nm_welcome_feat_hands">Mga kamay: ginagamit nito ang telepono mo</string>
     <string name="nm_welcome_feat_hands_sub">Nagbu-book ng tren, umoorder ng pagkain, naghahanap ng isang bagay sa isang app; nanonood ka, at maaari mo itong itigil anumang oras</string>
     <string name="nm_welcome_feat_reach">Abot: ang mga computer mo, mula rito</string>
-    <string name="nm_welcome_feat_reach_sub">I-install ang Quanti Desktop sa isang Mac, Windows o Linux machine, mag-sign in gamit ang parehong account, at bigyan ito ng trabaho mula sa telepono</string>
-    <string name="nm_welcome_notice">Ang Quanti ay isang non-profit na open-source na proyekto ng komunidad: libre, habang-buhay. May kasamang libreng allowance ang modelo na binabayaran ng developer; pagkatapos niyon, ang sarili mong key. Walang ibinebenta; nasa patakaran sa privacy kung ano ang itinatago ng relay, at sa iyo ang Mga setting → Mga kontrol sa data.</string>
+    <string name="nm_welcome_feat_reach_sub">I-install ang Quanty Desktop sa isang Mac, Windows o Linux machine, mag-sign in gamit ang parehong account, at bigyan ito ng trabaho mula sa telepono</string>
+    <string name="nm_welcome_notice">Ang Quanty ay isang non-profit na open-source na proyekto ng komunidad: libre, habang-buhay. May kasamang libreng allowance ang modelo na binabayaran ng developer; pagkatapos niyon, ang sarili mong key. Walang ibinebenta; nasa patakaran sa privacy kung ano ang itinatago ng relay, at sa iyo ang Mga setting → Mga kontrol sa data.</string>
     <string name="nm_welcome_hands_title">Hayaan itong gamitin ang telepono mo</string>
     <string name="nm_welcome_hands_sub">Sa dalawang pahintulot, kaya nitong magbukas ng mga app, mag-tap at mag-type para sa iyo. Nananatili sa screen ang isang capsule na may bawat hakbang at isang button na Itigil; laging sa iyo ang mga login, password at code.</string>
     <string name="nm_welcome_hands_turn_on">I-on</string>
@@ -726,13 +726,13 @@
     <string name="nm_cloud_server_check">Suriin</string>
     <string name="nm_cloud_server_use">Gamitin ang server na ito</string>
     <string name="nm_cloud_server_now">Server: %1$s</string>
-    <string name="nm_cloud_server_now_default">Server: Quanti Cloud</string>
+    <string name="nm_cloud_server_now_default">Server: Quanty Cloud</string>
     <string name="nm_cloud_server_ok">Sumagot ang %1$s: relay %2$s.</string>
     <string name="nm_cloud_server_bad_url">Ilagay ang address ng relay, tulad ng https://relay.example.org.</string>
     <string name="nm_cloud_server_https">Gumamit ng https para sa server na nasa labas ng sarili mong network. Puwede ang http para sa pribadong address (10.x, 192.168.x, 172.16-31.x, localhost, isang .local o .ts.net na pangalan).</string>
     <string name="nm_lan_only_https">Gumagana lang ang plain http:// para sa mga address sa sarili mong network (10.x, 172.16-31.x, 192.168.x, mga .local na pangalan); gamitin ang https:// para sa %1$s.</string>
-    <string name="nm_cloud_server_unreachable">Walang server ng Quanti na sumagot sa %1$s. Suriin ang address (dapat itong maghatid ng https) at kung tumatakbo ang server.</string>
-    <string name="nm_cloud_server_default">Bumalik sa Quanti Cloud</string>
+    <string name="nm_cloud_server_unreachable">Walang server ng Quanty na sumagot sa %1$s. Suriin ang address (dapat itong maghatid ng https) at kung tumatakbo ang server.</string>
+    <string name="nm_cloud_server_default">Bumalik sa Quanty Cloud</string>
     <string name="nm_cloud_server_row">Server</string>
     <string name="nm_cloud_server_change">Palitan</string>
     <string name="nm_cloud_server_change_confirm">Ang key ng teleponong ito ay para sa kasalukuyang server. Mag-sign out muna rito, saka mag-sign in sa ibang server mula sa sign-in screen.</string>
@@ -753,11 +753,11 @@
     <string name="nm_cloud_used_today_open">Ngayong araw %1$s</string>
     <string name="nm_cloud_refresh">I-refresh ang balanse</string>
     <string name="nm_cloud_refreshing">Nire-refresh…</string>
-    <string name="nm_cloud_how_it_works">Isang karaniwang provider sa app na ito ang Quanti Cloud: nakalista ang mga modelo nito sa ilalim ng Mga provider at maaaring ihalo sa sarili mo sa isang grupo ng modelo.</string>
+    <string name="nm_cloud_how_it_works">Isang karaniwang provider sa app na ito ang Quanty Cloud: nakalista ang mga modelo nito sa ilalim ng Mga provider at maaaring ihalo sa sarili mo sa isang grupo ng modelo.</string>
     <string name="nm_cloud_open_provider">Mga setting ng provider</string>
     <string name="nm_cloud_sign_out">Mag-sign out</string>
     <string name="nm_cloud_sign_out_sub">Babawiin ang key ng teleponong ito at aalisin ang Cloud provider; mananatili ang allowance sa account mo.</string>
-    <string name="nm_cloud_sign_out_confirm">Aalisin sa teleponong ito ang Quanti Cloud provider at ang mga modelo nito.</string>
+    <string name="nm_cloud_sign_out_confirm">Aalisin sa teleponong ito ang Quanty Cloud provider at ang mga modelo nito.</string>
     <string name="nm_cloud_row_remaining">%1$s ang natitira</string>
     <string name="nm_cloud_row_sign_in">Mag-sign in</string>
     <string name="nm_cloud_err_bad_identifier">Hindi mukhang e-mail address iyan.</string>
@@ -775,7 +775,7 @@
     <string name="nm_cloud_err_allowance_abroad">Naubos na ang libreng allowance. Mag-imbita ng kaibigan (+¥%1$s para sa inyong dalawa) o magdagdag ng sarili mong key sa ilalim ng Mga setting → Mga provider; ang OpenRouter ang mabilis na paraan: isang account, isang key, bayad ayon sa gamit.</string>
     <string name="nm_cloud_warn_line">Malapit nang maubos ang libreng allowance: ¥%1$s sa ¥%2$s ang natitira. Mag-imbita ng kaibigan (+¥%3$s para sa inyong dalawa) o magdagdag ng sarili mong key, pareho sa ilalim ng Account.</string>
     <string name="nm_cloud_err_rate_limited">Masyadong maraming request nang sabay-sabay. Sandali lang.</string>
-    <string name="nm_cloud_err_unreachable">Hindi maabot ang Quanti Cloud. Suriin ang koneksyon.</string>
+    <string name="nm_cloud_err_unreachable">Hindi maabot ang Quanty Cloud. Suriin ang koneksyon.</string>
     <string name="nm_cloud_err_generic">May nagkamali.</string>
     <string name="nm_cloud_err_bad_credentials">Maling e-mail o password.</string>
     <string name="nm_cloud_err_no_password">Wala pang password ang account na ito. Mag-sign in gamit ang code, saka magtakda ng isa sa ilalim ng Account.</string>
@@ -791,10 +791,10 @@
     <string name="nm_cloud_err_content_rejected">Tinanggihan ng content check ng model provider ang kahilingang ito. Subukan ang ibang mga salita, o magsimula ng bagong chat kung paulit-ulit itong nangyayari: ang mga salitang tinutulan nito ay maaaring nasa mas maagang bahagi ng usapan.</string>
     <string name="nm_cloud_err_provider_busy">Abala ngayon ang provider ng model. Subukan muli maya-maya.</string>
     <string name="nm_cloud_err_provider_busy_wait">Abala ngayon ang provider ng model. Subukan muli pagkalipas ng %1$s.</string>
-    <string name="nm_cloud_err_model_not_offered">Hindi na inaalok ng Quanti Cloud ang model na iyan. Pumili ng iba sa Settings → Quanti Cloud.</string>
-    <string name="nm_cloud_err_relay_down">Hindi sumagot ang Quanti Cloud. Subukan muli maya-maya.</string>
-    <string name="nm_cloud_err_allowance_paused">Naka-pause muna ang libreng allowance sa relay na ito, hindi ito naubos. Magdagdag ng sarili mong key o mag-sign in gamit ang plan na binabayaran mo na, sa Settings → Quanti Cloud. Mananatili ang sign-in mo, ang mga device mo at ang natitira.</string>
-    <string name="nm_cloud_err_service_paused">Naka-pause muna ang Quanti Cloud ng operator nito; nakatago ang sign-in at data mo. Subukan muli mamaya.</string>
+    <string name="nm_cloud_err_model_not_offered">Hindi na inaalok ng Quanty Cloud ang model na iyan. Pumili ng iba sa Settings → Quanty Cloud.</string>
+    <string name="nm_cloud_err_relay_down">Hindi sumagot ang Quanty Cloud. Subukan muli maya-maya.</string>
+    <string name="nm_cloud_err_allowance_paused">Naka-pause muna ang libreng allowance sa relay na ito, hindi ito naubos. Magdagdag ng sarili mong key o mag-sign in gamit ang plan na binabayaran mo na, sa Settings → Quanty Cloud. Mananatili ang sign-in mo, ang mga device mo at ang natitira.</string>
+    <string name="nm_cloud_err_service_paused">Naka-pause muna ang Quanty Cloud ng operator nito; nakatago ang sign-in at data mo. Subukan muli mamaya.</string>
     <string name="nm_cloud_err_sync_paused">Naka-pause muna ang pag-sync ng mga usapan sa relay na ito; nananatili ang nakatago, at gumagana pa rin ang mga device mo nang mag-isa.</string>
     <string name="nm_cloud_err_hub_paused">Naka-pause muna ang ugnayan ng mga device sa relay na ito; gumagana pa rin ang bawat device nang mag-isa.</string>
     <string name="nm_refusal_relay_says">Sabi ng relay: %1$s</string>
@@ -838,7 +838,7 @@
     <string name="nm_cloud_invite_share">Ibahagi ang link</string>
     <string name="nm_cloud_invite_copy">Kopyahin</string>
     <string name="nm_cloud_invite_copied">Nakopya</string>
-    <string name="nm_cloud_invite_share_text">Subukan ang Quanti kasama ko: isang ganap na open-source na personal na agent, libreng gamitin. Mag-sign up gamit ang code kong %1$s: %2$s</string>
+    <string name="nm_cloud_invite_share_text">Subukan ang Quanty kasama ko: isang ganap na open-source na personal na agent, libreng gamitin. Mag-sign up gamit ang code kong %1$s: %2$s</string>
     <string name="nm_cloud_invite_count">%1$d kaibigan ang sumali</string>
     <string name="nm_cloud_invite_earned">¥%1$s ang naidagdag mula sa mga imbitasyon</string>
     <string name="nm_cloud_invite_have">May invite code ka?</string>
@@ -879,9 +879,9 @@
     <string name="nm_cloud_ev_contribute_deleted">Mga kontrol sa data: binura ang mga itinagong usapan</string>
     <string name="nm_cloud_ev_contribute_default">Mga kontrol sa data: naka-on para sa mga bagong account</string>
     <string name="nm_data_title">Mga kontrol sa data</string>
-    <string name="nm_data_improve">Tumulong na pagbutihin ang mga AI model ng Quanti</string>
+    <string name="nm_data_improve">Tumulong na pagbutihin ang mga AI model ng Quanty</string>
     <string name="nm_data_why">Habang naka-on ito, ang teksto ng mga chat na iyon (ang isinulat mo, ang isinagot ng modelo at ang mga tool na pinili nitong tawagin) ay pumapasok din sa training set ng sariling open model ng komunidad: wala ang memorya o SOUL mo (ang system prompt), ang ibinalik ng mga tool, ang mga larawan, o kung sino ka. Kapag naka-off, wala nang papasok pa; ang record mismo ay nananatili hanggang burahin mo. Ang mga turn gamit ang sarili mong key ay nasa record, hindi kailanman sa training set.</string>
-    <string name="nm_data_record_why">Itinatago ng Quanti Cloud nang buo ang bawat turn ng mga chat mo sa mga modelo nito bilang record ng account mo: ang ipinadala sa modelo, ang isinagot nito, ang mga tool at ang ibinalik ng mga ito, ang mga larawan bilang file. Mula sa app 1.0.7, kasama na rin ang mga turn na sinagot gamit ang sarili mong key. Data mo ito: ang mga device mo lang at ang nagpapatakbo ng relay ang makakabasa nito.</string>
+    <string name="nm_data_record_why">Itinatago ng Quanty Cloud nang buo ang bawat turn ng mga chat mo sa mga modelo nito bilang record ng account mo: ang ipinadala sa modelo, ang isinagot nito, ang mga tool at ang ibinalik ng mga ito, ang mga larawan bilang file. Mula sa app 1.0.7, kasama na rin ang mga turn na sinagot gamit ang sarili mong key. Data mo ito: ang mga device mo lang at ang nagpapatakbo ng relay ang makakabasa nito.</string>
     <string name="nm_data_record_held">May %1$d turn ng account na ito sa record (%2$d gamit ang sarili mong mga key), na may %3$d larawan.</string>
     <string name="nm_data_record_empty">Wala pang laman ang record mula sa account na ito.</string>
     <string name="nm_data_record_keep_days">Itinatago ng relay na ito ang isang turn nang %1$d araw.</string>
@@ -895,7 +895,7 @@
     <string name="nm_data_delete_sub">Inaalis ang record ng mga chat ng account na ito at bawat training turn na itinago mula rito, naka-on man o naka-off ang switch ngayon. Ang pag-off ng switch ay nag-iiwan ng itinago hanggang burahin mo rito.</string>
     <string name="nm_data_delete_confirm">Aalisin sa server ang record ng mga chat mo at ang mga itinagong training turn. Hindi na ito maibabalik.</string>
     <string name="nm_data_deleted">Binura: %1$d turn ng record, %2$d file, %3$d training turn.</string>
-    <string name="nm_data_sign_in">Mag-sign in sa Quanti Cloud para gamitin ito.</string>
+    <string name="nm_data_sign_in">Mag-sign in sa Quanty Cloud para gamitin ito.</string>
     <string name="nm_data_privacy">Patakaran sa privacy</string>
     <string name="nm_data_status_on">Naka-on</string>
     <string name="nm_data_status_off">Naka-off</string>
@@ -943,7 +943,7 @@
     <!-- 0.1.20: the coding agents on the account's computers -->
     <string name="nm_coding_title">Mga coding agent</string>
     <string name="nm_coding_intro">Cursor, Codex at Claude Code sa mga computer mo: ang mga session nila, ang huling sagot nila, at isang mensahe sa alinman sa kanila, mula rito. Walang kinokopya mula sa kanila papunta sa telepono.</string>
-    <string name="nm_coding_no_computer">Walang online na computer na may coding agent. Patakbuhin ang Quanti sa computer kung saan naka-install ang Cursor, Codex o Claude Code, naka-sign in gamit ang account na ito.</string>
+    <string name="nm_coding_no_computer">Walang online na computer na may coding agent. Patakbuhin ang Quanty sa computer kung saan naka-install ang Cursor, Codex o Claude Code, naka-sign in gamit ang account na ito.</string>
     <string name="nm_coding_account_hint">Naka-sign in ang teleponong ito bilang %1$s; dapat gamitin ng computer ang parehong account.</string>
     <string name="nm_coding_refresh">I-refresh</string>
     <string name="nm_coding_all">Lahat</string>
@@ -977,13 +977,13 @@
     <string name="nm_cloud_tokens_line">%1$s token sa kabuuan · %2$s ngayong araw</string>
     <string name="nm_cloud_notice_title">Libre, open source, non-profit</string>
     <string name="nm_cloud_notice_closing">May nakitang bug, gustong feature, may patch? Ang GitHub repository ang lugar para doon.</string>
-    <string name="nm_cloud_notice">Ang Quanti ay isang non-profit na open-source na proyekto ng komunidad: libre, habang-buhay. May kasamang libreng allowance ang modelo na binabayaran ng developer; pagkatapos niyon, ang sarili mong key. Walang ibinebenta; nasa patakaran sa privacy kung ano ang itinatago ng relay, at sa iyo ang Mga setting → Mga kontrol sa data. Burahin ang account kailan mo man gusto.</string>
+    <string name="nm_cloud_notice">Ang Quanty ay isang non-profit na open-source na proyekto ng komunidad: libre, habang-buhay. May kasamang libreng allowance ang modelo na binabayaran ng developer; pagkatapos niyon, ang sarili mong key. Walang ibinebenta; nasa patakaran sa privacy kung ano ang itinatago ng relay, at sa iyo ang Mga setting → Mga kontrol sa data. Burahin ang account kailan mo man gusto.</string>
 
     <!-- nanoMuse: devices on the hub -->
     <string name="nm_hub_channel">Mga mensahe mula sa mga device mo</string>
     <string name="nm_hub_service_channel">Konektado sa mga device mo</string>
-    <string name="nm_hub_service_title">Quanti · maaabot mula sa mga device mo</string>
-    <string name="nm_hub_service_connecting">Kumokonekta sa Quanti Cloud…</string>
+    <string name="nm_hub_service_title">Quanty · maaabot mula sa mga device mo</string>
+    <string name="nm_hub_service_connecting">Kumokonekta sa Quanty Cloud…</string>
     <string name="nm_hub_service_alone">Walang ibang device na online ngayon</string>
     <plurals name="nm_hub_service_devices">
         <item quantity="one">%d device ang online</item>
@@ -1004,7 +1004,7 @@
     <string name="nm_devices_connected">Konektado</string>
     <string name="nm_devices_connecting">Kumokonekta…</string>
     <string name="nm_devices_off">Naka-off</string>
-    <string name="nm_devices_none">Wala pang ibang device. Sa computer mo, i-install ang Quanti Desktop at mag-sign in gamit ang parehong account; lalabas ito dito sa loob ng ilang segundo.</string>
+    <string name="nm_devices_none">Wala pang ibang device. Sa computer mo, i-install ang Quanty Desktop at mag-sign in gamit ang parehong account; lalabas ito dito sa loob ng ilang segundo.</string>
     <string name="nm_devices_online">online</string>
     <string name="nm_devices_offline">offline</string>
     <string name="nm_devices_web">Web console</string>
@@ -1023,7 +1023,7 @@
     <string name="nm_hub_err_not_controllable">Hindi mahihilingan ng mga gawain ang device na iyon.</string>
     <string name="nm_hub_err_unknown_agent">Wala sa computer ang coding agent na iyon.</string>
     <string name="nm_hub_err_no_session">Wala na sa computer ang session na iyon.</string>
-    <string name="nm_hub_err_unknown_action">Mas lumang Quanti ang tumatakbo sa computer na hindi nakakakilala sa aksyong ito.</string>
+    <string name="nm_hub_err_unknown_action">Mas lumang Quanty ang tumatakbo sa computer na hindi nakakakilala sa aksyong ito.</string>
     <string name="nm_hub_err_bad_key">Na-sign out sa relay; mag-sign in ulit.</string>
     <string name="nm_hub_err_generic">Hindi ito nagawa ng computer.</string>
     <string name="nm_devices_refused">Tinanggihan ng relay; mag-sign in ulit</string>
@@ -1042,7 +1042,7 @@
     <string name="nm_connectors_sign_in">Mag-sign in</string>
     <string name="nm_connectors_disconnect">Idiskonekta</string>
     <string name="nm_connectors_docs">Ang pahina ng vendor tungkol sa server na ito</string>
-    <string name="nm_connectors_how_oauth">Nagsa-sign in gamit ang %1$s account mo sa browser; nagrerehistro ang Quanti ng sarili nito sa serbisyo, kaya walang ita-type. Nananatili sa teleponong ito ang token.</string>
+    <string name="nm_connectors_how_oauth">Nagsa-sign in gamit ang %1$s account mo sa browser; nagrerehistro ang Quanty ng sarili nito sa serbisyo, kaya walang ita-type. Nananatili sa teleponong ito ang token.</string>
     <string name="nm_connectors_how_key">Nangangailangan ng key mula sa serbisyo: %1$s. Itinatago lang ito sa MCP entry sa teleponong ito.</string>
     <string name="nm_connectors_how_none">Bukas sa lahat; hindi kailangang mag-sign in.</string>
     <string name="nm_connectors_how_auto">Sinusuri muna kung ano ang kailangan ng server: wala, isang sign-in, o isang key.</string>
@@ -1086,13 +1086,13 @@
 
     <!-- Conversation sync between the account's devices (contract C7) -->
     <string name="nm_sync_title">I-sync ang mga usapan sa pagitan ng mga device ko</string>
-    <string name="nm_sync_caption">Itinatago sa Quanti Cloud ang teksto ng mga chat mo para ipakita ng bawat device ang parehong mga usapan. Nananatili ang mga file at larawan sa device kung saan ginawa ang mga ito.</string>
+    <string name="nm_sync_caption">Itinatago sa Quanty Cloud ang teksto ng mga chat mo para ipakita ng bawat device ang parehong mga usapan. Nananatili ang mga file at larawan sa device kung saan ginawa ang mga ito.</string>
     <string name="nm_sync_sign_in">Mag-sign in para mag-sync</string>
     <string name="nm_sync_on_toast">Naka-on. Ipinapadala na ang mga usapan ng teleponong ito.</string>
     <string name="nm_sync_off_toast">Naka-off. Nabura na ang naitago.</string>
     <string name="nm_sync_delete">Burahin ang mga na-sync na usapan</string>
-    <string name="nm_sync_delete_sub">Inaalis sa Quanti Cloud ang teksto ng mga usapan mo. Pinapanatili ng bawat device ang mayroon na ito; nananatiling naka-on ang sync.</string>
-    <string name="nm_sync_delete_confirm">Aalisin ang mga usapang itinago sa Quanti Cloud. Mananatili kung ano ang mga chat sa mga device mo.</string>
+    <string name="nm_sync_delete_sub">Inaalis sa Quanty Cloud ang teksto ng mga usapan mo. Pinapanatili ng bawat device ang mayroon na ito; nananatiling naka-on ang sync.</string>
+    <string name="nm_sync_delete_confirm">Aalisin ang mga usapang itinago sa Quanty Cloud. Mananatili kung ano ang mga chat sa mga device mo.</string>
     <string name="nm_sync_deleted">Nabura ang mga na-sync na usapan.</string>
     <string name="nm_sync_from">Mula sa %1$s</string>
     <string name="nm_sync_attachment_note">[Attachment %1$s, nananatili sa device kung saan ito ginawa]</string>
@@ -1107,7 +1107,7 @@
     <string name="nm_devices_ask_hint">I-tap ang isang device na online para sulatan ito mula sa chat: magsisimula ang mensahe sa @ at pangalan nito, at ang device na iyon ang gagawa ng trabaho.</string>
     <string name="nm_reach_the_provider">ang provider</string>
     <string name="nm_reach_unreachable_title">Hindi maabot ang %1$s mula sa network na ito</string>
-    <string name="nm_reach_unreachable_body">Walang sumagot sa %1$s. Tungkol ito sa daan mula sa teleponong ito papunta sa provider; hindi kasali ang mga server ng Quanti.</string>
+    <string name="nm_reach_unreachable_body">Walang sumagot sa %1$s. Tungkol ito sa daan mula sa teleponong ito papunta sa provider; hindi kasali ang mga server ng Quanty.</string>
     <string name="nm_reach_region_title">Hindi nagbibigay ng serbisyo ang OpenAI sa rehiyong ito</string>
     <string name="nm_reach_region_body">Umabot ang kahilingan sa OpenAI, na sumagot na hindi nito inaalok ang serbisyo sa pinagmulan ng koneksyong ito.</string>
     <string name="nm_reach_signed_out_title">Hindi na balido ang pag-sign in sa ChatGPT</string>
@@ -1150,7 +1150,7 @@
     <string name="nm_network_test_fail">Hindi maabot ang %1$s sa pamamagitan ng proxy: %2$s</string>
     <string name="nm_network_test_status">HTTP %1$d</string>
     <string name="nm_network_invalid">Maglagay ng host at port na nasa pagitan ng 1 at 65535.</string>
-    <string name="nm_network_proxy_caption">Tanging ang mga kahilingan sa mga provider na idinagdag mo gamit ang sariling key, at sa ChatGPT plan, ang dumadaan dito. Hindi kailanman ang Quanti Cloud, ang iyong mga computer at ang lokal na network. Nakatago lang sa teleponong ito.</string>
+    <string name="nm_network_proxy_caption">Tanging ang mga kahilingan sa mga provider na idinagdag mo gamit ang sariling key, at sa ChatGPT plan, ang dumadaan dito. Hindi kailanman ang Quanty Cloud, ang iyong mga computer at ang lokal na network. Nakatago lang sa teleponong ito.</string>
     <string name="nm_network_hosts_caption">Dumadaan sa proxy: %1$s</string>
     <string name="nm_ways_title_day">Ubos na ang bahagi ngayong araw ng libreng allowance.</string>
     <string name="nm_ways_day_sub">Babalik ito sa bagong araw; gumagana na ngayon ang mga paraan sa ibaba.</string>
@@ -1161,7 +1161,7 @@
     <string name="nm_ways_devices">Mga device</string>
     <!-- 0.1.41 Choice: Settings → Models, the "Use it for" card, one turn on the Cloud -->
     <string name="nm_models_title">Mga modelo</string>
-    <string name="nm_models_intro">Aling modelo ang gumagawa ng ano. Bawat hilera ay nagbubukas ng pipilian; lalabas doon ang Quanti Cloud at ang mga provider na idinagdag mo, kasama ang mga modelong akma.</string>
+    <string name="nm_models_intro">Aling modelo ang gumagawa ng ano. Bawat hilera ay nagbubukas ng pipilian; lalabas doon ang Quanty Cloud at ang mga provider na idinagdag mo, kasama ang mga modelong akma.</string>
     <string name="nm_models_chat_title">Chat</string>
     <string name="nm_models_chat_sub">Ang modelong kumakausap sa iyo.</string>
     <string name="nm_models_hands_title">Paggamit ng screen</string>
@@ -1173,19 +1173,19 @@
     <string name="nm_models_chat_applies">Para sa pangunahing chat at sa mga bagong chat; pinapanatili ng side chat ang sarili nitong model.</string>
     <string name="nm_models_media_more">Higit pang opsyon sa larawan at clip</string>
     <string name="nm_models_media_more_sub">Mag-type ng pangalan ng modelo, tingnan kung ano ang hihinto kung wala ang bawat modelo, o suriin muli kung aling mga video model ang magagamit ng isang key.</string>
-    <string name="nm_models_cloud_switch">Gamitin ang mga modelo ng Quanti Cloud</string>
-    <string name="nm_models_cloud_on_sub">Isa ang Quanti Cloud sa mga pinagmumulan ng mga row sa ibaba; ang tumatakbo dito ay ibinabawas sa iyong allowance.</string>
-    <string name="nm_models_cloud_off_sub">Naka-off: walang tatakbo sa Quanti Cloud maliban kung i-tap mo ang \"Gamitin ang Quanti Cloud ngayon\". Mananatili kang naka-sign in para sa sync at sa iyong mga device.</string>
-    <string name="nm_models_cloud_off_refused">Magdagdag muna ng sarili mong provider; kapag naka-off ang Quanti Cloud, wala nang ibang makakasagot.</string>
+    <string name="nm_models_cloud_switch">Gamitin ang mga modelo ng Quanty Cloud</string>
+    <string name="nm_models_cloud_on_sub">Isa ang Quanty Cloud sa mga pinagmumulan ng mga row sa ibaba; ang tumatakbo dito ay ibinabawas sa iyong allowance.</string>
+    <string name="nm_models_cloud_off_sub">Naka-off: walang tatakbo sa Quanty Cloud maliban kung i-tap mo ang \"Gamitin ang Quanty Cloud ngayon\". Mananatili kang naka-sign in para sa sync at sa iyong mga device.</string>
+    <string name="nm_models_cloud_off_refused">Magdagdag muna ng sarili mong provider; kapag naka-off ang Quanty Cloud, wala nang ibang makakasagot.</string>
     <string name="nm_chat_no_model">Walang modelong makakasagot ngayon. Pumili ng isa sa Mga Setting › Mga Modelo.</string>
-    <string name="nm_cloud_provider_no_delete">Ang provider na ito ay ang iyong Quanti Cloud account. I-off ito sa itaas para hindi na gamitin ang mga modelo nito; para mag-sign out, buksan ang Mga Setting › Quanti Cloud.</string>
+    <string name="nm_cloud_provider_no_delete">Ang provider na ito ay ang iyong Quanty Cloud account. I-off ito sa itaas para hindi na gamitin ang mga modelo nito; para mag-sign out, buksan ang Mga Setting › Quanty Cloud.</string>
     <string name="nm_welcome_own_key">Gamitin na lang ang sariling API key</string>
     <string name="nm_useit_title">Gamitin ito para sa</string>
     <string name="nm_useit_body_signed_out">Piliin kung ano ang dapat asikasuhin ng key na ito.</string>
     <string name="nm_useit_use">Gamitin</string>
     <string name="nm_useit_not_now">Hindi muna</string>
     <string name="nm_useit_footnote">Puwede mo itong baguhin anumang oras sa Mga setting › Mga modelo.</string>
-    <string name="nm_retry_on_cloud">Gamitin ang Quanti Cloud sa pagkakataong ito</string>
+    <string name="nm_retry_on_cloud">Gamitin ang Quanty Cloud sa pagkakataong ito</string>
     <string name="nm_hands_why_chat_provider">ang default ng mga kamay ng iyong chat provider</string>
     <string name="nm_models_auto">Awtomatiko</string>
     <string name="nm_models_auto_currently">Kasalukuyan: %1$s</string>
@@ -1273,7 +1273,7 @@
     <string name="nm_backup_resume">Ipagpatuloy ang backup</string>
     <string name="nm_backup_discard">Itapon ang naudlot na backup</string>
     <string name="nm_backup_resume_hint">May naudlot na backup. Ipagpatuloy gamit ang orihinal na mga opsyon at ilagay muli ang password kung kailangan, o itapon ito para magsimulang muli.</string>
-<string name="nm_access_locked">Naka-lock ang Quanti</string>
+<string name="nm_access_locked">Naka-lock ang Quanty</string>
 <string name="nm_access_hint">Kumpirmahin gamit ang screen lock ng device na ito.</string>
 <string name="nm_access_unlock">I-unlock</string>
 <string name="nm_access_settings">Lock ng app</string>
@@ -1307,7 +1307,7 @@
     <string name="nm_stream_interrupted">Naputol ang koneksyon bago matapos ang sagot.</string>
     <string name="nm_access_settings_title">Lock ng app at mga chat</string>
     <string name="nm_lock_app_after_background">I-lock pagkalipat sa ibang app</string>
-    <string name="nm_lock_app_hint">Gamitin ang screen lock ng device para i-unlock ang Quanti.</string>
+    <string name="nm_lock_app_hint">Gamitin ang screen lock ng device para i-unlock ang Quanty.</string>
     <string name="nm_lock_chat_group">Mga protektadong pag-uusap</string>
     <string name="nm_lock_chat_relock">I-lock muli</string>
     <string name="nm_lock_chat_hint">Piliin ang “%1$s” sa menu ng chat. Kung nagtakda ka ng tagal, magsisimula ito kapag na-unlock mo ang pag-uusap na iyon.</string>
@@ -1359,9 +1359,9 @@
     <string name="nm_hands_replay_open">Panoorin ang mga hakbang sa screen</string>
     <string name="nm_sandbox_proot_missing">Nawawala ang executable ng PRoot. I-install ang buong arm64 APK sa kasalukuyang bersyon.</string>
     <string name="nm_sandbox_proot_not_executable">Hindi mapatakbo ng Android ang naka-install na PRoot. Tiyaking tugma ang APK sa device na ito.</string>
-    <string name="nm_hands_wireless_intro">Sundin ang mga hakbang na ito upang ipares ang Quanti sa teleponong ito para sa background screen, nang hindi nag-i-install ng Shizuku.</string>
+    <string name="nm_hands_wireless_intro">Sundin ang mga hakbang na ito upang ipares ang Quanty sa teleponong ito para sa background screen, nang hindi nag-i-install ng Shizuku.</string>
     <string name="nm_hands_wireless_success">Handa na ang background screen.</string>
-    <string name="nm_hands_wireless_success_note">Pagkatapos mag-restart ng telepono, i-on ang Wireless debugging at awtomatikong kokonekta muli ang Quanti.</string>
+    <string name="nm_hands_wireless_success_note">Pagkatapos mag-restart ng telepono, i-on ang Wireless debugging at awtomatikong kokonekta muli ang Quanty.</string>
     <string name="nm_hands_wireless_unavailable">Hindi available ang wireless background screen setup sa device na ito.</string>
     <string name="nm_hands_wireless_unavailable_reason">Hindi mabuksan ang Developer options at hindi nakita ang setting na Wireless debugging sa system na ito.</string>
     <string name="nm_hands_wireless_later">I-set up mamaya</string>
@@ -1383,7 +1383,7 @@
     <string name="nm_hands_wireless_step_usb_brief">Pinapanatiling gumagana ang background screen kapag nawala ang Wi-Fi</string>
     <string name="nm_hands_wireless_step_usb_action">Buksan ang Developer options</string>
     <string name="nm_hands_wireless_step_a11y">I-on ang serbisyo ng accessibility</string>
-    <string name="nm_hands_wireless_step_a11y_body">I-on ang Quanti sa ilalim ng Mga naka-install na app. Kapag naka-on, awtomatikong binabasa ng Quanti ang 6-digit na pairing code.</string>
+    <string name="nm_hands_wireless_step_a11y_body">I-on ang Quanty sa ilalim ng Mga naka-install na app. Kapag naka-on, awtomatikong binabasa ng Quanty ang 6-digit na pairing code.</string>
     <string name="nm_hands_wireless_step_a11y_brief">Awtomatikong nagbabasa ng pairing code at gumagawa ng mga kilos</string>
     <string name="nm_hands_wireless_step_a11y_action">Buksan ang mga setting ng accessibility</string>
     <string name="nm_hands_wireless_a11y_skip">Laktawan at ilagay ang code sa notification</string>
@@ -1397,15 +1397,15 @@
     <string name="nm_hands_wireless_step_pair_brief">Isang beses na pagpapares gamit ang 6-digit na code</string>
     <string name="nm_hands_wireless_step_pair_action">Buksan ang Wireless debugging</string>
     <string name="nm_hands_wireless_step_connect">Awtomatikong kumonekta</string>
-    <string name="nm_hands_wireless_step_connect_body">Pagkatapos magpares, awtomatikong kokonekta ang Quanti at sisimulan ang background screen helper.</string>
+    <string name="nm_hands_wireless_step_connect_body">Pagkatapos magpares, awtomatikong kokonekta ang Quanty at sisimulan ang background screen helper.</string>
     <string name="nm_hands_wireless_step_connect_brief">Awtomatikong kokonekta pagkatapos magpares</string>
-    <string name="nm_hands_wireless_auto_read">Maghintay ng ilang segundo sa dialog ng pairing code. Awtomatikong babasahin ng Quanti ang code at tatapusin ang pagpapares nang hindi umaalis sa screen na iyon.</string>
+    <string name="nm_hands_wireless_auto_read">Maghintay ng ilang segundo sa dialog ng pairing code. Awtomatikong babasahin ng Quanty ang code at tatapusin ang pagpapares nang hindi umaalis sa screen na iyon.</string>
     <string name="nm_hands_wireless_auto_read_fallback">Kung walang nangyari pagkalipas ng ilang segundo, hilahin pababa ang notification shade at sumagot sa “%1$s”.</string>
     <string name="nm_hands_wireless_guide_1">I-tap ang Ipares ang device gamit ang pairing code</string>
     <string name="nm_hands_wireless_guide_2">Tingnan ang notification sa itaas ng screen</string>
     <string name="nm_hands_wireless_guide_3">I-tap ang “%1$s” sa notification at ilagay ang 6-digit na code</string>
     <string name="nm_hands_wireless_port_found">Nakita ang dialog ng pagpapares. Maaari mo nang ilagay ang code sa notification.</string>
-    <string name="nm_hands_wireless_need_notif">Payagan ang mga notification upang makahingi ang Quanti ng code nang hindi umaalis sa Mga Setting.</string>
+    <string name="nm_hands_wireless_need_notif">Payagan ang mga notification upang makahingi ang Quanty ng code nang hindi umaalis sa Mga Setting.</string>
     <string name="nm_hands_wireless_allow_notif">Payagan ang mga notification</string>
     <string name="nm_hands_wireless_channel_off">Naka-off ang channel ng notification na “%1$s”. I-on ito upang matanggap ang prompt ng pagpapares.</string>
     <string name="nm_hands_wireless_open_channel">I-on ang mga notification ng “%1$s”</string>
@@ -1457,8 +1457,8 @@
     <string name="nm_hands_wireless_notify_input">6-digit na pairing code</string>
     <string name="nm_hands_wireless_notify_working">Nagpapares at kumokonekta…</string>
     <string name="nm_hands_wireless_notify_done_title">Matagumpay ang pagpapares</string>
-    <string name="nm_hands_wireless_notify_done_text">Handa na ang background screen. Maaari ka nang bumalik sa Quanti.</string>
-    <string name="nm_hands_wireless_notify_problem">Bumalik sa Quanti upang makita kung paano magpatuloy.</string>
+    <string name="nm_hands_wireless_notify_done_text">Handa na ang background screen. Maaari ka nang bumalik sa Quanty.</string>
+    <string name="nm_hands_wireless_notify_problem">Bumalik sa Quanty upang makita kung paano magpatuloy.</string>
     <string name="nm_hands_wireless_repair">Ipares muli</string>
     <string name="nm_hands_wireless_repair_sub">Ulitin ang pagpapares kung binura ng Android ang mga nakapares na device o nag-expire ang pahintulot</string>
     <string name="nm_codex_catalogue_fallback">Hindi ma-refresh ang listahan ng mga modelo ng Codex. Ipinapakita ang mga naka-save o built-in na modelo.</string>
@@ -1510,23 +1510,23 @@
     <string name="nm_voice_input_button_title">Built-in na voice input button</string>
     <string name="nm_voice_input_button_sub">Naka-off bilang default; gamitin ang dictation ng keyboard o i-on ito upang ipakita ang built-in na voice panel</string>
     <string name="nm_psync_title">I-sync ang mga API provider sa aking mga device</string>
-    <string name="nm_psync_caption">Naka-encrypt sa AES-256-GCM sa Quanti Cloud ang iyong mga API endpoint, modelo, at key para magamit sa lahat ng naka-sign in na device. Mananatili sa device na ito ang lokal na loopback at OAuth sign-in.</string>
+    <string name="nm_psync_caption">Naka-encrypt sa AES-256-GCM sa Quanty Cloud ang iyong mga API endpoint, modelo, at key para magamit sa lahat ng naka-sign in na device. Mananatili sa device na ito ang lokal na loopback at OAuth sign-in.</string>
     <string name="nm_psync_sign_in">Mag-sign in para mag-sync.</string>
     <string name="nm_psync_kept">%1$d ang naka-sync sa ngayon.</string>
     <string name="nm_psync_on_toast">Naka-on. Sini-sync na ang iyong mga API provider.</string>
-    <string name="nm_psync_off_toast">Naka-off. Nabura na sa Quanti Cloud ang mga naka-sync na API provider.</string>
-    <string name="nm_psync_off_confirm">Agad nitong buburahin ang lahat ng naka-sync na API provider sa Quanti Cloud. Mananatili ang mga naka-set sa bawat device.</string>
+    <string name="nm_psync_off_toast">Naka-off. Nabura na sa Quanty Cloud ang mga naka-sync na API provider.</string>
+    <string name="nm_psync_off_confirm">Agad nitong buburahin ang lahat ng naka-sync na API provider sa Quanty Cloud. Mananatili ang mga naka-set sa bawat device.</string>
     <string name="nm_psync_turn_off">I-off</string>
     <string name="nm_psync_delete">Burahin ang naka-sync na mga API provider</string>
-    <string name="nm_psync_delete_sub">Tatanggalin ang mga naka-encrypt na kopya sa Quanti Cloud. Mananatili ang nasa bawat device; mananatiling naka-on ang sync.</string>
-    <string name="nm_psync_delete_confirm">Tatanggalin sa Quanti Cloud ang mga naka-sync na API provider at naka-encrypt na key. Mananatili ang naka-set sa iyong mga device.</string>
+    <string name="nm_psync_delete_sub">Tatanggalin ang mga naka-encrypt na kopya sa Quanty Cloud. Mananatili ang nasa bawat device; mananatiling naka-on ang sync.</string>
+    <string name="nm_psync_delete_confirm">Tatanggalin sa Quanty Cloud ang mga naka-sync na API provider at naka-encrypt na key. Mananatili ang naka-set sa iyong mga device.</string>
     <string name="nm_psync_deleted">Nabura na ang naka-sync na mga API provider.</string>
 
     <string name="nm_data_deleted_simple">Nabura ang mga naka-save na tala.</string>
     <string name="nm_data_keep_on">Panatilihing naka-on</string>
     <string name="nm_data_off_action">I-off</string>
     <string name="nm_data_off_confirm">Kapag ini-off ito, lilipat ang iyong account mula sa walang limitasyong libreng allowance patungo sa karaniwang limitadong libreng allowance. Maaari mo itong i-on muli anumang oras. I-off pa rin?</string>
-    <string name="nm_data_off_title">I-off ang “Tumulong na pagbutihin ang Quanti”?</string>
+    <string name="nm_data_off_title">I-off ang “Tumulong na pagbutihin ang Quanty”?</string>
     <string name="nm_hands_overlay_scale_title">Laki ng lumulutang na preview</string>
     <string name="nm_sync_media_sub">Naka-on bilang default. Sini-sync ang mga larawan, screenshot, at audio o video media sa iyong mga chat sa mga device. I-off upang text at mga pangalan ng file lang ang i-sync.</string>
     <string name="nm_sync_media_title">I-sync ang mga larawan at media</string>

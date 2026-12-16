@@ -133,7 +133,7 @@ export function SettingsScreen() {
 
   const saved = identityOf(state.profile, "", AVATAR_COLORS[0]);
   const dirty = !!state.profile && (Object.keys(identity) as (keyof Identity)[]).some((k) => identity[k] !== saved[k]);
-  const name = state.profile?.name ?? "Quanti";
+  const name = state.profile?.name ?? "Quanty";
   const developer = useDeveloperTools();
   const steps = useShowSteps();
   // One page on a wide window (the sections down the left, the way Muse's desktop settings
@@ -435,14 +435,14 @@ export function SettingsScreen() {
         {/* Notifications */}
         {show("notifications") && (
         <Section title={t("Notifications")} id="notifications" plain={!wide}>
-          {androidApp() ? <PhoneAppSettings name={state.profile?.name ?? "Quanti"} /> : <PushSettings name={state.profile?.name ?? "Quanti"} />}
+          {androidApp() ? <PhoneAppSettings name={state.profile?.name ?? "Quanty"} /> : <PushSettings name={state.profile?.name ?? "Quanty"} />}
         </Section>
         )}
 
         {/* Keep it running: only the Android app has anything to say here */}
         {keepRunningStatus() && show("keep-running") && (
           <Section title={t("Keep it running")} id="keep-running" plain={!wide}>
-            <KeepRunningSettings name={state.profile?.name ?? "Quanti"} />
+            <KeepRunningSettings name={state.profile?.name ?? "Quanty"} />
           </Section>
         )}
 
@@ -526,7 +526,7 @@ export function SettingsScreen() {
           <div className="flex items-center gap-3">
             <label htmlFor={replyLangId} className="text-[13.5px] flex-1">
               {t("Reply language")}
-              <span className="block text-[12px] text-muted">{t("What {name} writes in", { name: state.profile?.name ?? "Quanti" })}</span>
+              <span className="block text-[12px] text-muted">{t("What {name} writes in", { name: state.profile?.name ?? "Quanty" })}</span>
             </label>
             <select
               id={replyLangId}
@@ -575,12 +575,12 @@ export function SettingsScreen() {
                 {t("Runtime:")} {window.location.origin} · <span className="text-fg/70">{t("the token is in the server_token file in the data folder")}</span>
               </div>
               <div>
-                <a href="https://github.com/QUANTAI-by-QUANTRINITY/quanti-muse/blob/main/docs/cli.md" target="_blank" rel="noreferrer" className="text-accent underline-offset-2 hover:underline">
+                <a href="https://github.com/bandhanswaddidikaachar-design/quanti-muse/blob/main/docs/cli.md" target="_blank" rel="noreferrer" className="text-accent underline-offset-2 hover:underline">
                   {t("The command line and the API")}
                 </a>
                 {" · "}
-                <a href="https://github.com/QUANTAI-by-QUANTRINITY/quanti-muse/blob/main/docs/harness.md" target="_blank" rel="noreferrer" className="text-accent underline-offset-2 hover:underline">
-                  {t("Quanti on DeepSeek Harness")}
+                <a href="https://github.com/bandhanswaddidikaachar-design/quanti-muse/blob/main/docs/harness.md" target="_blank" rel="noreferrer" className="text-accent underline-offset-2 hover:underline">
+                  {t("Quanty on DeepSeek Harness")}
                 </a>
               </div>
             </div>
@@ -656,7 +656,7 @@ function VersionRows({ installed, release, checking, onCheck }: { installed: str
   else latest = <>{t("Could not check")} · {checkNow}</>;
   return (
     <div className="rounded-2xl bg-surface-2/60 px-3.5 py-2.5 text-[13px]">
-      <div className="font-medium">{t("Quanti {version}", { version: installed })}</div>
+      <div className="font-medium">{t("Quanty {version}", { version: installed })}</div>
       <div className="mt-0.5 text-muted">{latest}</div>
       {!phone && release?.latest && release.newer && <div className="mt-1 text-[12px] text-muted">{t("To update: pip install -U nanomuse, pull the new image, or use the desktop app's Update.")}</div>}
       {!phone && release?.checked_at && <div className="mt-1 text-[12px] text-muted">{t("Checked {when}", { when: relativeTime(release.checked_at) })}</div>}
@@ -688,7 +688,7 @@ function SettingsHome({
   const hub = state.hub;
   // what the configured providers cover (contract C11), from the runtime; null on an older one
   const providers = useProviders();
-  const name = state.profile?.name ?? "Quanti";
+  const name = state.profile?.name ?? "Quanty";
   const themeSetting = useThemeSetting();
   const others = hub?.devices.filter((d) => !d.this && d.kind !== "web") ?? [];
   const computers = others.filter((d) => d.kind === "computer");
@@ -768,13 +768,13 @@ function SettingsHome({
             <span className="min-w-0 flex-1">
               <span className="block truncate text-[16px] font-medium leading-[21px]">{s?.llm.model || t("No model yet")}</span>
               <span className="mt-0.5 block truncate text-[12.5px] leading-4 text-muted">
-                {s ? (s.llm.cloud ? "Quanti Cloud" : s.llm.provider) : t("Add a provider and pick its models")}
+                {s ? (s.llm.cloud ? "Quanty Cloud" : s.llm.provider) : t("Add a provider and pick its models")}
               </span>
             </span>
             <span className="text-[14px] font-medium text-accent">{t("Change")}</span>
           </button>
           <MuseDivider />
-          <MuseRow icon={<Cloud size={22} />} label="Quanti Cloud" value={hub?.account.signed_in ? hub.account.hint : t("Sign in")} onClick={() => setTab("account")} />
+          <MuseRow icon={<Cloud size={22} />} label="Quanty Cloud" value={hub?.account.signed_in ? hub.account.hint : t("Sign in")} onClick={() => setTab("account")} />
           <MuseDivider />
           <MuseRow
             icon={<Clapperboard size={22} />}
@@ -847,13 +847,13 @@ function SettingsHome({
 
         {/* about */}
         <MuseCard className="mb-3">
-          <MuseRow icon={<Info size={22} />} label={t("About Quanti")} value={release?.newer && release.latest ? t("{version} is out", { version: release.latest }) : undefined} onClick={() => onOpen("about")} />
+          <MuseRow icon={<Info size={22} />} label={t("About Quanty")} value={release?.newer && release.latest ? t("{version} is out", { version: release.latest }) : undefined} onClick={() => onOpen("about")} />
           <MuseDivider />
           <MuseRow icon={<Hand size={22} />} label={t("Privacy policy")} onClick={() => window.open(PRIVACY_URL, "_blank", "noopener")} external />
           <MuseDivider />
-          <MuseRow icon={<MessageSquareWarning size={22} />} label={t("Feedback")} onClick={() => window.open("https://github.com/QUANTAI-by-QUANTRINITY/quanti-muse/issues/new/choose", "_blank", "noopener")} external />
+          <MuseRow icon={<MessageSquareWarning size={22} />} label={t("Feedback")} onClick={() => window.open("https://github.com/bandhanswaddidikaachar-design/quanti-muse/issues/new/choose", "_blank", "noopener")} external />
         </MuseCard>
-        <MuseCaption>Quanti {state.version}</MuseCaption>
+        <MuseCaption>Quanty {state.version}</MuseCaption>
       </div>
     </div>
   );
@@ -876,7 +876,7 @@ function PhoneAppSettings({ name }: { name: string }) {
           setOn(v);
         }}
       />
-      <div className="text-[12.5px] text-muted">{t("Quanti for Android {version}", { version: phone.version() })}</div>
+      <div className="text-[12.5px] text-muted">{t("Quanty for Android {version}", { version: phone.version() })}</div>
     </>
   );
 }

@@ -166,7 +166,7 @@ def _oidc_error_page(title: str, detail: str, status_code: int) -> HTMLResponse:
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{safe_title} · Quanti AI</title>
+  <title>{safe_title} · Quanty AI</title>
   <style>
     :root {{ color-scheme: dark; }}
     body {{
@@ -193,7 +193,7 @@ def _oidc_error_page(title: str, detail: str, status_code: int) -> HTMLResponse:
   <main>
     <h1>{safe_title}</h1>
     <p>{safe_detail}</p>
-    <a href="/">Back to Quanti AI</a>
+    <a href="/">Back to Quanty AI</a>
   </main>
 </body>
 </html>"""
@@ -674,12 +674,12 @@ class AskDeviceBody(BaseModel):
     text: str = Field(default="", max_length=20_000)
 
 
-# ----------------------------------------------------------------------------- Quanti routes
+# ----------------------------------------------------------------------------- Quanty routes
 # Wave 1B clean-room subsystems: QuantVoice, the Hermes memory bridge, the OpenClaw
 # notification router, coding-agent discovery and the license replacement roadmap. Each
 # clean-room module is permissively licensed (MIT / Apache-2.0) and lives outside the
 # GPL-3.0 runtime imports except for this wiring.
-class QuantiVoiceSessionBody(BaseModel):
+class QuantyVoiceSessionBody(BaseModel):
     owner_id: str | None = Field(default=None, min_length=1, max_length=200)
     voice_id: str = Field(default="preset:nova", min_length=1, max_length=120)
     asr_engine: str | None = None
@@ -687,16 +687,16 @@ class QuantiVoiceSessionBody(BaseModel):
     retain_mic_audio: bool = False
 
 
-class QuantiVoiceTurnBody(BaseModel):
+class QuantyVoiceTurnBody(BaseModel):
     session_id: str = Field(min_length=1, max_length=120)
     text: str = Field(min_length=1, max_length=8_000)
 
 
-class QuantiVoiceInterruptBody(BaseModel):
+class QuantyVoiceInterruptBody(BaseModel):
     session_id: str | None = Field(default=None, min_length=1, max_length=120)
 
 
-class QuantiHermesRememberBody(BaseModel):
+class QuantyHermesRememberBody(BaseModel):
     owner_id: str | None = Field(default=None, min_length=1, max_length=200)
     content: str = Field(min_length=1, max_length=20_000)
     category: str = Field(default="fact", max_length=60)
@@ -704,7 +704,7 @@ class QuantiHermesRememberBody(BaseModel):
     importance: float = Field(default=0.6, ge=0.0, le=1.0)
 
 
-class QuantiOpenClawEmitBody(BaseModel):
+class QuantyOpenClawEmitBody(BaseModel):
     owner_id: str | None = Field(default=None, min_length=1, max_length=200)
     tier: str = Field(min_length=1, max_length=40)
     title: str = Field(min_length=1, max_length=200)
@@ -837,7 +837,7 @@ def _install_quanti_routes(app: FastAPI, svc: MuseService, dep: list[Any]) -> No
     app.state.quanti_voice = voice
 
     @app.post("/api/quanti/voice/session", dependencies=dep)
-    async def quanti_voice_session(body: QuantiVoiceSessionBody) -> dict[str, Any]:
+    async def quanti_voice_session(body: QuantyVoiceSessionBody) -> dict[str, Any]:
         owner = _assert_owner_matches(body.owner_id)
         try:
             return voice.start_session(
@@ -851,7 +851,7 @@ def _install_quanti_routes(app: FastAPI, svc: MuseService, dep: list[Any]) -> No
             raise _quanti_http_error(exc) from exc
 
     @app.post("/api/quanti/voice/turn", dependencies=dep)
-    async def quanti_voice_turn(body: QuantiVoiceTurnBody) -> dict[str, Any]:
+    async def quanti_voice_turn(body: QuantyVoiceTurnBody) -> dict[str, Any]:
         owner = _derived_owner_id()
         existing = voice.get_session(body.session_id)
         if existing is None or existing.get("owner_id") != owner:
@@ -875,7 +875,7 @@ def _install_quanti_routes(app: FastAPI, svc: MuseService, dep: list[Any]) -> No
         return turn
 
     @app.post("/api/quanti/voice/interrupt", dependencies=dep)
-    async def quanti_voice_interrupt(body: QuantiVoiceInterruptBody) -> dict[str, Any]:
+    async def quanti_voice_interrupt(body: QuantyVoiceInterruptBody) -> dict[str, Any]:
         if not body.session_id:
             # Nothing to interrupt (the panel opened with no session yet): ok, not 422.
             return {"ok": True}
@@ -885,7 +885,7 @@ def _install_quanti_routes(app: FastAPI, svc: MuseService, dep: list[Any]) -> No
             raise _quanti_http_error(exc) from exc
 
     @app.post("/api/quanti/hermes/remember", dependencies=dep)
-    async def quanti_hermes_remember(body: QuantiHermesRememberBody) -> dict[str, Any]:
+    async def quanti_hermes_remember(body: QuantyHermesRememberBody) -> dict[str, Any]:
         try:
             return hermes.remember(
                 _assert_owner_matches(body.owner_id),
@@ -927,7 +927,7 @@ def _install_quanti_routes(app: FastAPI, svc: MuseService, dep: list[Any]) -> No
         return {"owner_id": owner, "stats": stats}
 
     @app.post("/api/quanti/openclaw/emit", dependencies=dep)
-    async def quanti_openclaw_emit(body: QuantiOpenClawEmitBody) -> dict[str, Any]:
+    async def quanti_openclaw_emit(body: QuantyOpenClawEmitBody) -> dict[str, Any]:
         try:
             owner = _assert_owner_matches(body.owner_id)
             result = openclaw.emit(owner, body.tier, body.title, body.summary)
@@ -997,7 +997,7 @@ def create_app(settings: Settings, service: MuseService | None = None) -> FastAP
             await svc.stop()
 
     app = FastAPI(
-        title="Quanti",
+        title="Quanty",
         version=svc.settings_view()["version"],
         lifespan=lifespan,
         docs_url=None,
@@ -1359,7 +1359,7 @@ def create_app(settings: Settings, service: MuseService | None = None) -> FastAP
         if not oidc_enabled:
             return _oidc_error_page(
                 "QuantID sign-in unavailable",
-                "QuantID SSO is not configured on this Quanti instance.",
+                "QuantID SSO is not configured on this Quanty instance.",
                 503,
             )
         now = time.monotonic()
@@ -1410,7 +1410,7 @@ def create_app(settings: Settings, service: MuseService | None = None) -> FastAP
         if not oidc_enabled:
             return _oidc_error_page(
                 "QuantID sign-in unavailable",
-                "QuantID SSO is not configured on this Quanti instance.",
+                "QuantID SSO is not configured on this Quanty instance.",
                 503,
             )
 
@@ -1474,7 +1474,7 @@ def create_app(settings: Settings, service: MuseService | None = None) -> FastAP
         if not oidc_allowed or not (candidates & oidc_allowed):
             resp = _oidc_error_page(
                 "Access denied",
-                "This QuantID account is not authorized to access this Quanti instance.",
+                "This QuantID account is not authorized to access this Quanty instance.",
                 403,
             )
             _clear_oidc_cookie(resp, secure_cookie)
@@ -2541,7 +2541,7 @@ def create_app(settings: Settings, service: MuseService | None = None) -> FastAP
     @app.post("/api/hub/join", dependencies=dep)
     async def hub_join() -> dict[str, Any]:
         if not svc.hub.signed_in:
-            raise HTTPException(401, "Sign in to Quanti Cloud first.")
+            raise HTTPException(401, "Sign in to Quanty Cloud first.")
         await svc.hub.set_enabled(True)
         return svc.hub.view()
 
@@ -3107,7 +3107,7 @@ def create_app(settings: Settings, service: MuseService | None = None) -> FastAP
             svc.bus.unsubscribe(queue)
             svc.phone.detach(conn_id)
 
-    # ------------------------------------------------------------ Quanti clean-room API
+    # ------------------------------------------------------------ Quanty clean-room API
     # Registered before the SPA catch-all so /api/quanti/* is never shadowed by it.
     _install_quanti_routes(app, svc, dep)
 
@@ -3177,7 +3177,7 @@ def create_app(settings: Settings, service: MuseService | None = None) -> FastAP
         async def no_frontend() -> Response:
             return JSONResponse(
                 {
-                    "message": "Quanti API is running, but the web app is not built. "
+                    "message": "Quanty API is running, but the web app is not built. "
                     "Run `cd web && npm install && npm run build` or use the CLI (`nanomuse chat`).",
                 }
             )
