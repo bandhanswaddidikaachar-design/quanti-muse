@@ -86,6 +86,48 @@ export function Avatar({
     apply();
     return () => document.removeEventListener("visibilitychange", apply);
   }, [clip]);
+
+  // The clip is not on the critical path: the still shows first and the video only
+  // arms when the browser is idle (255 KB of mp4 no longer races the first paint).
+  const [armed, setArmed] = useState(false);
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const done = () => setArmed(true);
+    const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback;
+    if (typeof ric === "function") {
+      const id = ric(done, { timeout: 1500 });
+      return () => {
+        try {
+          (window as unknown as { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback?.(id);
+        } catch {
+          /* ignore */
+        }
+      };
+    }
+    const timer = window.setTimeout(done, 900);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  // Off-screen avatars do not decode either: play only while in the viewport.
+  useEffect(() => {
+    if (!armed || typeof IntersectionObserver === "undefined") return;
+    const v = videoRef.current;
+    if (!v) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting && !document.hidden) {
+            if (typeof v.play === "function") void v.play().catch(() => undefined);
+          } else {
+            v.pause();
+          }
+        }
+      },
+      { threshold: 0.01 },
+    );
+    io.observe(v);
+    return () => io.disconnect();
+  }, [armed, clip]);
   const box = cx("relative inline-block shrink-0 select-none rounded-full", className);
   const face = (
     <>
@@ -94,22 +136,26 @@ export function Avatar({
         style={dragon || studio ? { background: "#f1efeb" } : { background: `linear-gradient(135deg, ${color}, color-mix(in srgb, ${color} 60%, #ffffff))` }}
       >
         {clip ? (
-          <video
-            ref={videoRef}
-            key={clip}
-            src={clip}
-            poster={stillUrl}
-            autoPlay
-            loop
-            muted
-            playsInline
-            disablePictureInPicture
-            onError={() => {
-              noClip.add(clip);
-              bump((n) => n + 1);
-            }}
-            className="h-full w-full object-cover"
-          />
+          armed ? (
+            <video
+              ref={videoRef}
+              key={clip}
+              src={clip}
+              poster={stillUrl}
+              autoPlay
+              loop
+              muted
+              playsInline
+              disablePictureInPicture
+              onError={() => {
+                noClip.add(clip);
+                bump((n) => n + 1);
+              }}
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            <img src={stillUrl} alt="" draggable={false} className="h-full w-full object-cover" />
+          )
         ) : dragon || studio ? (
           <img src={stillUrl} alt="" draggable={false} className="h-full w-full object-cover" />
         ) : (

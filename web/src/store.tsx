@@ -702,10 +702,17 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const loadGeneration = useRef<Record<string, number>>({});
+  // A fresh load that was just asked for (same tick: "loaded" flips while "connected"
+  // flips, so both effects ask): the second identical fetch is skipped instead of
+  // costing a request. A real later reconnect (more than a moment after) still goes.
+  const loadStarted = useRef<Record<string, number>>({});
   const loadEvents = useCallback(async (thread: string, before?: string) => {
+    const now = Date.now();
+    if (!before && loadStarted.current[thread] && now - loadStarted.current[thread] < 600) return;
     // a fresh load (not a scroll-back) supersedes any earlier one still in flight for
     // the same thread: the older answer is dropped when it finally comes
     const generation = before ? undefined : (loadGeneration.current[thread] = (loadGeneration.current[thread] ?? 0) + 1);
+    if (!before) loadStarted.current[thread] = now;
     try {
       const data = await api.events(thread, 150, before);
       if (generation !== undefined && loadGeneration.current[thread] !== generation) return;
@@ -713,6 +720,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     } catch (e) {
       if (e instanceof AuthError) dispatch({ type: "authError" });
       else dispatch({ type: "eventsFailed", thread });
+    } finally {
+      if (!before && loadStarted.current[thread] === now) loadStarted.current[thread] = 0;
     }
   }, []);
 
