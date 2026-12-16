@@ -45,7 +45,10 @@ export function relativeTime(ts: string | null | undefined): string {
   const diff = Date.now() - new Date(ts).getTime();
   if (Number.isNaN(diff)) return "";
   const s = Math.round(Math.abs(diff) / 1000);
-  if (s < 45) return diff >= 0 ? t("just now") : t("any moment");
+  // A timestamp a few seconds in the future is clock skew between this device
+  // and the server (a goal just created, a message just stored): read it as
+  // now, not as "any moment". Further ahead keeps the future wording.
+  if (s < 45) return diff >= -15_000 ? t("just now") : t("any moment");
   const m = Math.round(s / 60);
   const h = Math.round(m / 60);
   const d = Math.round(h / 24);
