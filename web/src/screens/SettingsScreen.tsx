@@ -321,6 +321,10 @@ export function SettingsScreen() {
           >
             {t("Save")}
           </button>
+          {/* The phone layout reaches Memory straight from Settings; the wide page
+              keeps the same door (the memory list, its add form and its undo). */}
+          <MuseDivider />
+          <MuseRow icon={<Brain size={22} />} label={t("Memory")} value={s?.memory_enabled === false ? t("Off") : undefined} onClick={() => setTab("memory")} />
         </Section>
         )}
 
