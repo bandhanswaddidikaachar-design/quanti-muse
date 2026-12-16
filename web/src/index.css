@@ -58,28 +58,28 @@
    Obsidian Dark is the default everywhere (src/theme.ts). */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* Quanti identity: calm ink with a blue undertone, layered surfaces a step apart,
-   hairline borders, and one warm ember reserved for the moments that act — the
-   primary call to action, the thing you sent, the tab you are on. Never neon. */
+/* Quanti identity, Muse-benchmarked: pure OLED black, monochrome type, one blue
+   for the send action and the brand ember kept for the mark itself. Primary
+   actions are white pills (black text) — the calm, typographic Muse look. */
 :root,
 html[data-theme="dark"] {
-  --om-bg: #0a0b10;
-  --om-surface: #11131b;
-  --om-surface-2: #181b25;
-  --om-border: rgba(255, 255, 255, 0.08);
-  --om-fg: #f5f6fa;
-  --om-muted: #9ba3b4;
-  --om-accent: #ff7a1a;
-  --om-accent-fg: #1c0e02;
+  --om-bg: #000000;
+  --om-surface: #131315;
+  --om-surface-2: #1c1c1f;
+  --om-border: rgba(255, 255, 255, 0.1);
+  --om-fg: #ffffff;
+  --om-muted: #9c9ca3;
+  --om-accent: #ffffff;
+  --om-accent-fg: #000000;
   --om-cyan: #38bdf8;
-  --om-accent-soft: rgb(255 122 26 / 0.14);
-  --om-accent-soft-fg: #ffb37a;
-  --om-ink: #ff7a1a;
-  --om-ink-fg: #1c0e02;
-  --om-bubble-user: rgb(255 122 26 / 0.18);
-  --om-bubble-user-fg: #f5f6fa;
-  --om-bubble-user-selection: rgb(255 122 26 / 0.35);
-  --om-bubble-agent: #11131b;
+  --om-accent-soft: rgb(255 255 255 / 0.1);
+  --om-accent-soft-fg: #e7e7ea;
+  --om-ink: #3b82f6;
+  --om-ink-fg: #ffffff;
+  --om-bubble-user: rgb(255 255 255 / 0.14);
+  --om-bubble-user-fg: #ffffff;
+  --om-bubble-user-selection: rgb(255 255 255 / 0.28);
+  --om-bubble-agent: #161619;
   color-scheme: dark;
 }
 
@@ -129,27 +129,31 @@ body {
   border-radius: 3px;
 }
 
-/* The one loud thing: the primary call to action (sign in with QuantID). Ember
-   gradient, ink text on it, a whisper of glow — used sparingly, never as decoration. */
+/* The one loud thing: the primary call to action (sign in with QuantID).
+   Muse-style: a solid white pill with black text, no gradient, no glow. */
 .ember-cta {
-  background-image: linear-gradient(135deg, #ff7a1a, #ff9d4d);
-  color: #1c0e02;
-  box-shadow: 0 10px 28px -10px rgb(255 122 26 / 0.5);
+  background-image: none;
+  background-color: #ffffff;
+  color: #000000;
+  box-shadow: none;
 }
 .ember-cta:hover {
-  filter: brightness(1.06);
+  background-color: #ededed;
+  filter: none;
 }
 html[data-theme="light"] .ember-cta {
-  background-image: linear-gradient(135deg, #e85d04, #ff7a1a);
+  background-image: none;
+  background-color: #17141c;
   color: #ffffff;
 }
 
 ::selection {
-  background: rgb(255 122 26 / 0.32);
+  background: rgb(255 255 255 / 0.24);
 }
 
-/* Keyboard focus you can see, in the brand ember. Inputs keep their own ring
-   utilities; buttons and links get a clear outline that follows their radius. */
+/* Keyboard focus you can see: a white outline in the dark theme (Muse's calm
+   monochrome), the warmer one in the light theme. Inputs keep their own ring
+   utilities; buttons and links get an outline that follows their radius. */
 button:focus-visible,
 a:focus-visible,
 select:focus-visible,
@@ -157,8 +161,11 @@ summary:focus-visible,
 [role="button"]:focus-visible,
 [role="menuitem"]:focus-visible,
 [role="switch"]:focus-visible {
-  outline: 2px solid rgb(255 122 26 / 0.7);
+  outline: 2px solid rgb(255 255 255 / 0.7);
   outline-offset: 2px;
+}
+html[data-theme="light"] :is(button, a, select, summary, [role="button"], [role="menuitem"], [role="switch"]):focus-visible {
+  outline-color: rgb(255 122 26 / 0.7);
 }
 
 .safe-top {

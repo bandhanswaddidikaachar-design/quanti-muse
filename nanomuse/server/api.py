@@ -1223,7 +1223,7 @@ def create_app(settings: Settings, service: MuseService | None = None) -> FastAP
         owner_id = _derived_owner_id()
         exp_unix = int(time.time()) + QUANTI_SESSION_MAX_AGE
         resp = RedirectResponse(
-            url="/",
+            url="/?session=1",
             status_code=303,
             headers={"Cache-Control": "no-store"},
         )

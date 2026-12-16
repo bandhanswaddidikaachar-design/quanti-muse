@@ -152,7 +152,7 @@ def test_quantid_callback_allows_owner_by_email_or_handle_and_is_single_use(
     )
     assert ok1.status_code == 303
     assert ok1.headers["cache-control"] == "no-store"
-    assert ok1.headers["location"] == "/"
+    assert ok1.headers["location"] == "/?session=1"
     assert "quanti-secret-token" not in ok1.headers["location"]
     set_cookie1 = ok1.headers.get("set-cookie", "")
     assert "quanti_session=" in set_cookie1
@@ -173,7 +173,7 @@ def test_quantid_callback_allows_owner_by_email_or_handle_and_is_single_use(
         f"/auth/quantid/callback?code=owner-handle&state={state2}", follow_redirects=False
     )
     assert ok2.status_code == 303
-    assert ok2.headers["location"] == "/"
+    assert ok2.headers["location"] == "/?session=1"
     assert "quanti_session=" in ok2.headers.get("set-cookie", "")
 
     # 3) Stranger gets 403 fail-closed

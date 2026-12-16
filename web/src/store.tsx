@@ -620,6 +620,18 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     getToken();
+    // The QuantID callback lands on /?session=1: a session cookie was just
+    // issued, so remember that and strip the marker from the address.
+    try {
+      const u = new URL(window.location.href);
+      if (u.searchParams.get("session") === "1") {
+        localStorage.setItem("quanti_session_hint", "1");
+        u.searchParams.delete("session");
+        window.history.replaceState({}, "", u.toString());
+      }
+    } catch {
+      /* private mode */
+    }
     // Frames that arrive together are applied together: a first pull brings 300 rows as 300
     // `event` frames in a burst (C9 tail), and one render for the burst is smooth where one
     // per frame is not. Deltas of a streaming reply wait a few milliseconds at most.
@@ -644,13 +656,43 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     void (async () => {
       // A runtime may accept a bearer token, the HttpOnly session cookie from
       // /api/auth/token or the QuantID callback, or both — so a missing
-      // in-memory token says nothing. Ask the state; a 401 lands on the gate.
+      // in-memory token says nothing. But ask /api/health first: with no token
+      // and no cookie hint a guaranteed 401 in the console is noise, so a fresh
+      // visitor goes straight to the gate. The hint is set after a state loads.
+      const readHint = () => {
+        try {
+          return localStorage.getItem("quanti_session_hint") === "1";
+        } catch {
+          return false;
+        }
+      };
+      let health: { auth?: boolean } | null = null;
+      try {
+        health = await api.health();
+      } catch {
+        /* health itself failed: let /api/state below report the truth */
+      }
+      if (health?.auth === true && !getToken() && !readHint()) {
+        dispatch({ type: "authError" });
+        return;
+      }
       try {
         const snapshot = await api.state();
+        try {
+          localStorage.setItem("quanti_session_hint", "1");
+        } catch {
+          /* private mode */
+        }
         dispatch({ type: "hello", state: snapshot });
       } catch (e) {
-        if (e instanceof AuthError) dispatch({ type: "authError" });
-        else dispatch({ type: "error", error: String((e as Error).message ?? e) });
+        if (e instanceof AuthError) {
+          try {
+            localStorage.removeItem("quanti_session_hint");
+          } catch {
+            /* private mode */
+          }
+          dispatch({ type: "authError" });
+        } else dispatch({ type: "error", error: String((e as Error).message ?? e) });
       }
     })();
     return () => {

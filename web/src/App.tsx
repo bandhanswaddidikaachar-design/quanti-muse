@@ -324,6 +324,7 @@ function TokenGate() {
             // writes) and land straight in the app.
             try {
               localStorage.setItem("nanomuse_sign_in_skipped", "1");
+              localStorage.setItem("quanti_session_hint", "1");
             } catch {
               /* private mode */
             }
