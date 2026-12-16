@@ -50,11 +50,30 @@ export function splitAround(text: string, query: string): { text: string; hit: b
   return parts;
 }
 
-/** The pages whose title answers the query, in the order they came in. */
-export function filterPages<T extends { label: string }>(pages: readonly T[], query: string): T[] {
+/** The pages whose title (or keywords) answers the query, in the order they came in. */
+export function filterPages<T extends { label: string; keywords?: string }>(pages: readonly T[], query: string): T[] {
   if (queryWords(query).length === 0) return [...pages];
-  return pages.filter((page) => matches(page.label, query));
+  return pages.filter((page) => matches(`${page.label} ${page.keywords ?? ""}`, query));
 }
+
+/**
+ * The words a person actually types for a section that its title does not say:
+ * "theme" for Appearance, "memory" for the agent, "key" for the model. Kept here
+ * so both layouts and the tests read the same table.
+ */
+export const SECTION_KEYWORDS: Record<string, string> = {
+  who: "profile personality name avatar tone voice how much it says memory soul",
+  sentinel: "safety approvals sandbox permissions security careful",
+  proactivity: "proactive check in interval goals reminders",
+  notifications: "push sound alerts email notify",
+  "keep-running": "background start on boot battery tray running",
+  model: "llm provider api key model connection keys usage",
+  appearance: "theme dark light mode language colour color font size looks",
+  desktop: "desktop app mac windows tray shortcut",
+  data: "privacy export delete retention backup memory soul data controls",
+  developer: "developer tools logs debug api steps",
+  about: "version update github license credits about",
+};
 
 /** The class a matched word carries while the query stands. */
 export const HIT_CLASS = "nm-settings-hit";

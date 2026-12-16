@@ -36,7 +36,7 @@ import { DRAGON } from "../avatars";
 import { desktopBridge, isDesktopApp } from "../desktop";
 import { setDeveloperTools, useDeveloperTools } from "../devtools";
 import { setShowSteps, useShowSteps } from "../steps";
-import { clearMarks, filterPages, hitLabel, markMatches, queryWords } from "../settings-search";
+import { clearMarks, filterPages, hitLabel, markMatches, queryWords, SECTION_KEYWORDS } from "../settings-search";
 import { openOwnKeySetup } from "../components/AllowanceWays";
 import { AVATAR_COLORS } from "../components/AvatarPicker";
 import { IdentityForm, identityBody, identityOf, type Identity } from "../components/IdentityForm";
@@ -146,23 +146,23 @@ export function SettingsScreen() {
   const [hits, setHits] = useState<Array<{ element: HTMLElement; label: string }>>([]);
   const bodyRef = useRef<HTMLDivElement | null>(null);
   const navRef = useRef<HTMLElement | null>(null);
-  const sections: Array<{ id: SectionId; title: string }> = [
-    { id: "who", title: name },
-    { id: "sentinel", title: t("Safety · Sentinel") },
-    { id: "proactivity", title: t("Proactivity") },
-    { id: "notifications", title: t("Notifications") },
-    ...(keepRunningStatus() ? [{ id: "keep-running" as const, title: t("Keep it running") }] : []),
-    { id: "model", title: t("Model") },
-    { id: "appearance", title: t("Appearance") },
-    ...(isDesktopApp() ? [{ id: "desktop" as const, title: t("Desktop app") }] : []),
-    { id: "data", title: t("Data controls") },
-    { id: "developer", title: t("Developer") },
-    { id: "about", title: t("About") },
+  const sections: Array<{ id: SectionId; title: string; keywords: string }> = [
+    { id: "who", title: name, keywords: SECTION_KEYWORDS.who },
+    { id: "sentinel", title: t("Safety · Sentinel"), keywords: SECTION_KEYWORDS.sentinel },
+    { id: "proactivity", title: t("Proactivity"), keywords: SECTION_KEYWORDS.proactivity },
+    { id: "notifications", title: t("Notifications"), keywords: SECTION_KEYWORDS.notifications },
+    ...(keepRunningStatus() ? [{ id: "keep-running" as const, title: t("Keep it running"), keywords: SECTION_KEYWORDS["keep-running"] }] : []),
+    { id: "model", title: t("Model"), keywords: SECTION_KEYWORDS.model },
+    { id: "appearance", title: t("Appearance"), keywords: SECTION_KEYWORDS.appearance },
+    ...(isDesktopApp() ? [{ id: "desktop" as const, title: t("Desktop app"), keywords: SECTION_KEYWORDS.desktop }] : []),
+    { id: "data", title: t("Data controls"), keywords: SECTION_KEYWORDS.data },
+    { id: "developer", title: t("Developer"), keywords: SECTION_KEYWORDS.developer },
+    { id: "about", title: t("About"), keywords: SECTION_KEYWORDS.about },
   ];
   const show = (id: SectionId) => wide || page === id;
   const searching = queryWords(query).length > 0;
   const pageHits = filterPages(
-    sections.map((sec) => ({ id: sec.id, label: sec.title })),
+    sections.map((sec) => ({ id: sec.id, label: sec.title, keywords: sec.keywords })),
     query,
   );
   const matching = new Set(pageHits.map((p) => p.id));
@@ -666,7 +666,7 @@ function SettingsHome({
 }: {
   release: UpdateView | null;
   onOpen: (id: SectionId) => void;
-  sections: Array<{ id: SectionId; title: string }>;
+  sections: Array<{ id: SectionId; title: string; keywords: string }>;
   query: string;
   onQuery: (value: string) => void;
 }) {
@@ -692,7 +692,7 @@ function SettingsHome({
   // query stands when a section opens, and its words are marked on that page.
   const homeSearching = queryWords(query).length > 0;
   const sectionHits = filterPages(
-    sections.map((sec) => ({ id: sec.id, label: sec.title })),
+    sections.map((sec) => ({ id: sec.id, label: sec.title, keywords: sec.keywords })),
     query,
   );
   const onHomeSearchKey = (event: React.KeyboardEvent) => {

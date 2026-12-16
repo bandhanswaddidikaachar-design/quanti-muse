@@ -178,3 +178,17 @@ describe("markMatches", () => {
     });
   });
 });
+
+describe("filterPages keywords", () => {
+  it("a section answers a word its title does not say", () => {
+    const pages = [
+      { id: "appearance", label: "Appearance", keywords: "theme dark light mode colour" },
+      { id: "model", label: "Model", keywords: "llm provider api key" },
+      { id: "sentinel", label: "Safety · Sentinel", keywords: "approvals sandbox" },
+    ];
+    expect(filterPages(pages, "theme").map((p) => p.id)).toEqual(["appearance"]);
+    expect(filterPages(pages, "api key").map((p) => p.id)).toEqual(["model"]);
+    expect(filterPages(pages, "approval").map((p) => p.id)).toEqual(["sentinel"]);
+    expect(filterPages(pages, "zzz")).toEqual([]);
+  });
+});
