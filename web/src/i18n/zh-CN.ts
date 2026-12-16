@@ -2101,6 +2101,12 @@ const zhCN: Record<string, string> = {
   "or continue with your server": "或继续使用你的服务器",
   "Phones and tablets": "手机和平板",
   "Desktop & iOS": "桌面版与 iOS",
+  "This screen could not load.":
+    "这个页面无法加载。",
+  "The connection dropped or an update replaced its files. Reload to continue.":
+    "连接中断了，或者更新替换了它的文件。请重新加载继续。",
+  "Reload":
+    "重新加载",
 };
 
 export default zhCN;

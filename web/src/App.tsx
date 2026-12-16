@@ -2,6 +2,7 @@ import { Download, Smartphone, KeyRound, LayoutGrid, Lightbulb, Loader2, Message
 import { lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from "react";
 import { api } from "./api";
 import { BrandMark } from "./components/BrandMark";
+import { ScreenBoundary } from "./components/ScreenBoundary";
 import { QuantiLiveVoice } from "./components/QuantiLiveVoice";
 import { DesktopRemoteHint } from "./components/DesktopRemoteHint";
 import { ChatsDrawer } from "./components/ChatsDrawer";
@@ -149,6 +150,7 @@ export default function App() {
         {/* `tabbar-room` keeps the screens, the chat's composer included, above the floating bar;
             a wide window has the sidebar instead and gives the room back. */}
         <main className={cx("tabbar-room mx-auto min-h-0 w-full flex-1 wide:max-w-[900px]", !state.lite && "wide:pb-0")}>
+          <ScreenBoundary key={state.tab}>
           <Suspense fallback={<Loading />}>
             {state.tab === "chat" && <ChatScreen key={composerDrafts.scope} drafts={composerDrafts.texts} />}
             {state.tab === "feed" && <FeedScreen />}
@@ -165,6 +167,7 @@ export default function App() {
             {state.tab === "coding" && <CodingScreen />}
             {state.tab === "avatar" && <AvatarStudioScreen />}
           </Suspense>
+          </ScreenBoundary>
         </main>
         {/* Muse's bottom bar, as the Android app draws it: a floating frosted-glass pill, five glyphs,
             icons only. The pill sits 12px above the bottom edge, blurs what is behind it and carries

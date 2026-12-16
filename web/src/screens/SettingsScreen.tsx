@@ -321,10 +321,22 @@ export function SettingsScreen() {
           >
             {t("Save")}
           </button>
-          {/* The phone layout reaches Memory straight from Settings; the wide page
-              keeps the same door (the memory list, its add form and its undo). */}
+          {/* The phone layout reaches Memory, Skills, Chat apps, Devices and Coding
+              agents straight from Settings; the wide page keeps the same doors. */}
           <MuseDivider />
           <MuseRow icon={<Brain size={22} />} label={t("Memory")} value={s?.memory_enabled === false ? t("Off") : undefined} onClick={() => setTab("memory")} />
+          {s?.skills?.enabled !== false && (
+            <>
+              <MuseDivider />
+              <MuseRow icon={<Puzzle size={22} />} label={t("Skills")} value={s ? String(s.skills.count) : undefined} onClick={() => setTab("skills")} />
+            </>
+          )}
+          <MuseDivider />
+          <MuseRow icon={<MessageSquare size={22} />} label={t("Chat apps")} onClick={() => setTab("channels")} />
+          <MuseDivider />
+          <MuseRow icon={<Monitor size={22} />} label={t("Devices")} onClick={() => setTab("devices")} />
+          <MuseDivider />
+          <MuseRow icon={<TerminalSquare size={22} />} label={t("Coding agents")} onClick={() => setTab("coding")} />
         </Section>
         )}
 
