@@ -502,11 +502,12 @@ private fun Page(
 ) {
     val onSurface = MaterialTheme.colorScheme.onSurface
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
+    // One scrollable flow: hero, content and the actions follow each other with no pinned
+    // footer, so nothing can sit over or clip the last card (WAVE 10C-AND-FIX P2).
     Column(modifier = Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth()
+                .fillMaxSize()
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -533,15 +534,7 @@ private fun Page(
             )
             Spacer(Modifier.height(24.dp))
             content()
-            Spacer(Modifier.height(20.dp))
-        }
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 24.dp)
-                .padding(bottom = 16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
+            Spacer(Modifier.height(16.dp))
             Button(
                 onClick = onPrimary,
                 shape = RoundedCornerShape(50),
@@ -583,6 +576,7 @@ private fun Page(
                     Text(stringResource(R.string.nm_setup_learn_more), color = MuseTones.action, fontSize = 12.sp)
                 }
             }
+            Spacer(Modifier.height(16.dp))
         }
     }
 }

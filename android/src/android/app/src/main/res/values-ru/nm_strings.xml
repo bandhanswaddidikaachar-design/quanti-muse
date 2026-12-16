@@ -732,6 +732,7 @@
     <string name="nm_cloud_server_check">Проверить</string>
     <string name="nm_cloud_server_use">Использовать этот сервер</string>
     <string name="nm_cloud_server_now">Сервер: %1$s</string>
+    <string name="nm_cloud_server_now_default">Сервер: Quanti Cloud</string>
     <string name="nm_cloud_server_ok">%1$s ответил: релей %2$s.</string>
     <string name="nm_cloud_server_bad_url">Введите адрес релея, например https://relay.example.org.</string>
     <string name="nm_cloud_server_https">Для сервера вне вашей собственной сети используйте https. Для частного адреса (10.x, 192.168.x, 172.16-31.x, localhost, имя .local или .ts.net) подойдёт и http.</string>

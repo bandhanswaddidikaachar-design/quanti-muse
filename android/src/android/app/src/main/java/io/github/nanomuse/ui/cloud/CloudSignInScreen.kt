@@ -521,7 +521,13 @@ private fun RelayServerForm(enabled: Boolean, onClose: () -> Unit) {
 
     // While a custom address is being typed, the "Server:" line names the typed host, not the
     // saved one: D-024 showed the stale default label confusing people mid-typing.
-    val shownServer = RelayAddress.normalize(text)?.let { RelayAddress.display(it) } ?: RelayAddress.display(inUse)
+    val shownUrl = RelayAddress.normalize(text) ?: inUse
+    val shownServer = RelayAddress.display(shownUrl)
+    // The default relay reads by its brand, not its host (WAVE 10C-AND-FIX): the functional
+    // address stays cloud.nanomuse.cn, only this label changes. A typed or saved custom
+    // address still names itself.
+    val serverLabel = if (RelayAddress.isDefault(shownUrl)) stringResource(R.string.nm_cloud_server_now_default)
+        else stringResource(R.string.nm_cloud_server_now, shownServer)
 
     Column(Modifier.fillMaxWidth().imePadding()) {
         OutlinedTextField(
@@ -543,7 +549,7 @@ private fun RelayServerForm(enabled: Boolean, onClose: () -> Unit) {
         )
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(
-                text = stringResource(R.string.nm_cloud_server_now, shownServer),
+                text = serverLabel,
                 fontSize = 12.sp,
                 color = muted,
                 modifier = Modifier.weight(1f).padding(start = 4.dp),

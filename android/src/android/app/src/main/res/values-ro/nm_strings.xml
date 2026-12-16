@@ -729,6 +729,7 @@
     <string name="nm_cloud_server_check">Verifică</string>
     <string name="nm_cloud_server_use">Folosește acest server</string>
     <string name="nm_cloud_server_now">Server: %1$s</string>
+    <string name="nm_cloud_server_now_default">Server: Quanti Cloud</string>
     <string name="nm_cloud_server_ok">%1$s a răspuns: relay %2$s.</string>
     <string name="nm_cloud_server_bad_url">Introdu adresa relay-ului, de exemplu https://relay.example.org.</string>
     <string name="nm_cloud_server_https">Folosește https pentru un server din afara propriei rețele. http e în regulă pentru o adresă privată (10.x, 192.168.x, 172.16-31.x, localhost, un nume .local sau .ts.net).</string>

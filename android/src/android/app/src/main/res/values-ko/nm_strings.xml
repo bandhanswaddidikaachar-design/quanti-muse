@@ -723,6 +723,7 @@
     <string name="nm_cloud_server_check">확인</string>
     <string name="nm_cloud_server_use">이 서버 사용</string>
     <string name="nm_cloud_server_now">서버: %1$s</string>
+    <string name="nm_cloud_server_now_default">서버: Quanti Cloud</string>
     <string name="nm_cloud_server_ok">%1$s이(가) 응답했습니다: 릴레이 %2$s.</string>
     <string name="nm_cloud_server_bad_url">릴레이 주소를 입력하세요. 예: https://relay.example.org</string>
     <string name="nm_cloud_server_https">내 네트워크 밖의 서버에는 https를 사용하세요. 사설 주소(10.x, 192.168.x, 172.16-31.x, localhost, .local 또는 .ts.net 이름)에는 http도 괜찮습니다.</string>

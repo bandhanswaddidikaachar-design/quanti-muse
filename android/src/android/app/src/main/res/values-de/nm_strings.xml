@@ -726,6 +726,7 @@
     <string name="nm_cloud_server_check">Prüfen</string>
     <string name="nm_cloud_server_use">Diesen Server verwenden</string>
     <string name="nm_cloud_server_now">Server: %1$s</string>
+    <string name="nm_cloud_server_now_default">Server: Quanti Cloud</string>
     <string name="nm_cloud_server_ok">%1$s hat geantwortet: Relay %2$s.</string>
     <string name="nm_cloud_server_bad_url">Gib die Adresse des Relays ein, etwa https://relay.example.org.</string>
     <string name="nm_cloud_server_https">Für einen Server außerhalb deines eigenen Netzes https verwenden. http reicht bei einer privaten Adresse (10.x, 192.168.x, 172.16-31.x, localhost, ein .local- oder .ts.net-Name).</string>

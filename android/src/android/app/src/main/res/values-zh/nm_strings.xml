@@ -707,6 +707,7 @@
     <string name="nm_cloud_server_check">检查</string>
     <string name="nm_cloud_server_use">使用这个服务器</string>
     <string name="nm_cloud_server_now">服务器：%1$s</string>
+    <string name="nm_cloud_server_now_default">服务器：Quanti Cloud</string>
     <string name="nm_cloud_server_ok">%1$s 已响应：中继服务 %2$s。</string>
     <string name="nm_cloud_server_bad_url">请填写服务器地址，例如 https://relay.example.org。</string>
     <string name="nm_cloud_server_https">本机网络之外的服务器请用 https。内网地址（10.x、192.168.x、172.16-31.x、localhost、.local 或 .ts.net 域名）可以用 http。</string>
