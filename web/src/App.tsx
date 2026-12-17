@@ -1,6 +1,6 @@
 import { Brain, Download, Globe, LayoutGrid, Lightbulb, Loader2, MessageCircle, MonitorSmartphone, MoreHorizontal, Newspaper, Send, SlidersHorizontal, Smartphone, SquareCheckBig, UserRound, Wand2, WifiOff, KeyRound } from "lucide-react";
 import { lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from "react";
-import { api } from "./api";
+import { api, lastHealth } from "./api";
 import { BrandMark } from "./components/BrandMark";
 import { Sheet } from "./components/Sheet";
 import { ScreenBoundary } from "./components/ScreenBoundary";
@@ -295,18 +295,24 @@ function Connecting({ error }: { error: string | null }) {
 
 function TokenGate() {
   const [value, setValue] = useState("");
-  const [quantIdEnabled, setQuantIdEnabled] = useState(false);
+  // Seeded from the boot health probe (already fetched by the store): the door
+  // paints with its QuantID pill on the first frame — no second request, no
+  // layout shift when the pill would otherwise appear a moment later.
+  const [quantIdEnabled, setQuantIdEnabled] = useState(() => lastHealth()?.quantid_oidc === true);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const t = useT();
 
   useEffect(() => {
+    const known = lastHealth();
+    if (known) {
+      setQuantIdEnabled(known.quantid_oidc === true);
+      return;
+    }
     let active = true;
     void (async () => {
       try {
-        const res = await fetch("/api/health");
-        if (!res.ok) return;
-        const data = (await res.json()) as { quantid_oidc?: boolean } | null;
+        const data = await api.health();
         if (active && data?.quantid_oidc) setQuantIdEnabled(true);
       } catch {
         // Ignore network errors while checking optional QuantID SSO

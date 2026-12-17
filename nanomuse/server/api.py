@@ -3155,9 +3155,9 @@ def create_app(settings: Settings, service: MuseService | None = None) -> FastAP
                         media_type="application/javascript",
                         headers={"Cache-Control": "no-cache"},
                     )
-                if full_path.startswith("fonts/") or candidate.name.startswith("icon"):
-                    # Fonts and the brand icons rarely change, and the icon URLs carry
-                    # ?v=N: keep them a year (the LCP logo was the weakest-cached asset).
+                if full_path.startswith("fonts/") or full_path.startswith("avatars/") or candidate.name.startswith("icon"):
+                    # Fonts, brand icons and the built-in avatar clips rarely change: keep
+                    # them a year (the avatar clips were 4h-cached; the icon URLs carry ?v=N).
                     return FileResponse(
                         candidate,
                         headers={"Cache-Control": "public, max-age=31536000, immutable"},

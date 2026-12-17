@@ -179,6 +179,15 @@ export function failureDetail(status: number, data: unknown): string {
 
 const json = (body: unknown): RequestInit => ({ method: "POST", body: JSON.stringify(body) });
 
+// The boot health probe is asked ONCE: the store reads `auth`, the sign-in door
+// reads `quantid_oidc`. A second fetch on the door cost an RTT and made the
+// QuantID pill pop in after mount (the one layout shift on the landing).
+export type HealthInfo = { ok: boolean; version: string; auth: boolean; quantid_oidc?: boolean };
+let lastHealthInfo: HealthInfo | null = null;
+export function lastHealth(): HealthInfo | null {
+  return lastHealthInfo;
+}
+
 export const api = {
   state: () => request<StateSnapshot>("/api/state"),
   // ---- nanoMuse Cloud (the account) and the hub (the other devices)
@@ -255,7 +264,11 @@ export const api = {
   openHold: (thread: string, tool: "browser" | "computer" | "phone", reason = "") =>
     request<HoldEvent>("/api/holds", json({ thread, tool, reason })),
   doneHold: (id: string) => request<HoldEvent>(`/api/holds/${encodeURIComponent(id)}/done`, json({})),
-  health: () => request<{ ok: boolean; version: string; auth: boolean; quantid_oidc?: boolean }>("/api/health"),
+  health: async () => {
+    const data = await request<HealthInfo>("/api/health");
+    lastHealthInfo = data;
+    return data;
+  },
   threads: () => request<ThreadMeta[]>("/api/threads"),
   createThread: (title: string) => request<ThreadMeta>("/api/threads", json({ title })),
   renameThread: (id: string, title: string) =>

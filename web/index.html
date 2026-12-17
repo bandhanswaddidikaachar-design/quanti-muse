@@ -29,26 +29,95 @@
     <link rel="apple-touch-icon" href="/icon-192.png" />
     <title>Quanty</title>
     <style>
-      /* First paint before the JS bundle runs: the same hero the sign-in door shows
-         (preloaded logo, wordmark, one line), so a phone paints in a few hundred ms
-         instead of waiting ~2.8 s for React to mount. React replaces #root's children
-         on its first render; the theme script above already set data-theme. */
-      html, body { margin: 0; background: #000; color: #ffffff; }
+      /* The signed-out door, painted from plain HTML+CSS before the JS bundle runs:
+         preloaded logo + wordmark + the copy + the QuantID pill + the token shell +
+         the app cards, with the same geometry TokenGate renders, so the phone paints
+         in about a second and React's first render causes no layout shift. React
+         replaces #root's children on mount; the theme script above set data-theme. */
+      @font-face {
+        font-family: "Figtree"; font-style: normal; font-weight: 300 900; font-display: swap;
+        src: url("/fonts/figtree-latin.woff2") format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+          U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Figtree"; font-style: normal; font-weight: 300 900; font-display: swap;
+        src: url("/fonts/figtree-latin-ext.woff2") format("woff2");
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+          U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      :root {
+        --q-bg: #000000; --q-fg: #ffffff; --q-muted: #9c9ca3;
+        --q-surface: #131315; --q-surface2: #1c1c1f; --q-border: rgba(255, 255, 255, 0.1);
+        --q-accent: #ffffff; --q-accent-fg: #000000; --q-accent-soft: rgb(255 255 255 / 0.1);
+        --q-cta-bg: #ffffff; --q-cta-fg: #000000;
+      }
+      html[data-theme="light"] {
+        --q-bg: #fbfaf7; --q-fg: #17141c; --q-muted: #6e6a75;
+        --q-surface: #ffffff; --q-surface2: #f3f1ea; --q-border: rgba(23, 20, 28, 0.09);
+        --q-accent: #c05621; --q-accent-fg: #ffffff; --q-accent-soft: #fff0e0;
+        --q-cta-bg: #17141c; --q-cta-fg: #ffffff;
+      }
+      html, body { margin: 0; background: var(--q-bg); color: var(--q-fg); }
       #root { min-height: 100dvh; }
-      .qs { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 24px; box-sizing: border-box; background: radial-gradient(ellipse at top, rgb(139 108 255 / 0.14), transparent 65%); font-family: Figtree, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-      .qs-mark { width: 96px; height: 96px; display: block; filter: drop-shadow(0 16px 36px rgb(139 108 255 / 0.30)); }
+      .qs { position: relative; margin: 0 auto; min-height: 100dvh; max-width: 448px; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow-y: auto; box-sizing: border-box; padding: 40px 24px; text-align: center; font-family: Figtree, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+      .qs-glow { position: absolute; left: 0; right: 0; top: 0; height: 42vh; pointer-events: none; background: radial-gradient(ellipse at top, rgb(139 108 255 / 0.14), transparent 65%); }
+      .qs-in { position: relative; display: flex; flex-direction: column; align-items: center; width: 100%; }
+      .qs-mark { width: 96px; height: 96px; display: block; filter: drop-shadow(0 16px 36px rgb(139 108 255 / 0.3)); }
       .qs-name { margin-top: 20px; font-size: 38px; font-weight: 800; line-height: 1; letter-spacing: -0.025em; }
-      .qs-tag { margin-top: 10px; font-size: 14.5px; color: #9c9ca3; }
-      html[data-theme="light"] body { background: #fbfaf7; color: #17141c; }
-      html[data-theme="light"] .qs-tag { color: #6e6a75; }
+      .qs-tag { margin-top: 10px; font-size: 14.5px; color: var(--q-muted); }
+      .qs-sub { margin-top: 20px; max-width: 340px; font-size: 13px; line-height: 1.6; color: var(--q-muted); }
+      .qs-sub code { border-radius: 4px; background: var(--q-surface2); padding: 0 4px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .qs-id { margin-top: 24px; width: 100%; }
+      .qs-cta { display: inline-flex; box-sizing: border-box; min-height: 48px; width: 100%; align-items: center; justify-content: center; gap: 8px; border-radius: 9999px; padding: 12px 20px; font-size: 15px; font-weight: 600; background: var(--q-cta-bg); color: var(--q-cta-fg); }
+      .qs-cta svg { width: 17px; height: 17px; }
+      .qs-cta-sub { display: block; margin-top: 8px; font-size: 12.5px; color: var(--q-muted); }
+      .qs-or { margin: 20px 0; display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--q-muted); }
+      .qs-or i { height: 1px; flex: 1; display: block; background: var(--q-border); }
+      .qs-or em { font-style: normal; }
+      .qs-form { display: flex; align-items: center; gap: 6px; width: 100%; box-sizing: border-box; border: 1px solid var(--q-border); border-radius: 9999px; background: var(--q-surface2); padding: 6px; }
+      .qs-input { min-height: 44px; min-width: 0; flex: 1; border: 0; outline: 0; background: transparent; color: var(--q-fg); padding: 0 14px; font-size: 15px; font-family: inherit; }
+      .qs-input::placeholder { color: var(--q-muted); }
+      .qs-connect { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 9999px; background: var(--q-accent); color: var(--q-accent-fg); font-size: 14.5px; font-weight: 600; }
+      .qs-apps { margin-top: 40px; width: 100%; }
+      .qs-apps-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; color: var(--q-muted); }
+      .qs-cards { margin-top: 12px; display: grid; grid-template-columns: 1fr; gap: 10px; }
+      @media (min-width: 640px) { .qs-cards { grid-template-columns: 1fr 1fr; } }
+      .qs-card { display: flex; align-items: center; gap: 12px; box-sizing: border-box; border: 1px solid var(--q-border); border-radius: 20px; background: var(--q-surface); padding: 12px 14px; text-align: left; box-shadow: 0 2px 16px -8px rgba(0, 0, 0, 0.25); }
+      .qs-ico { display: flex; width: 40px; height: 40px; flex: none; align-items: center; justify-content: center; border-radius: 16px; background: var(--q-accent-soft); color: var(--q-accent); }
+      .qs-ico svg { width: 18px; height: 18px; }
+      .qs-card b { display: block; font-size: 13.5px; font-weight: 600; }
+      .qs-card small { display: block; font-size: 11.5px; color: var(--q-muted); }
+      .qs-foot { margin-top: 12px; font-size: 11.5px; color: var(--q-muted); }
     </style>
   </head>
   <body>
     <div id="root">
       <div class="qs" aria-hidden="true">
-        <img class="qs-mark" src="/icon.svg?v=5" alt="" width="96" height="96" />
-        <div class="qs-name">Quanty</div>
-        <div class="qs-tag">Your personal AI agent — on every device you own</div>
+        <div class="qs-glow"></div>
+        <div class="qs-in">
+          <img class="qs-mark" src="/icon.svg?v=5" alt="" width="96" height="96" />
+          <div class="qs-name">Quanty</div>
+          <div class="qs-tag">Your personal AI agent — on every device you own</div>
+          <div class="qs-sub">This app talks to the Quanty server you run yourself. Scan the QR code printed by <code>quanty serve</code>, or paste the access token below.</div>
+          <div class="qs-id">
+            <span class="qs-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg>Continue with QuantID</span>
+            <span class="qs-cta-sub">Sign in with Passkey or QuantMail SSO</span>
+            <div class="qs-or"><i></i><em>or continue with your server</em><i></i></div>
+          </div>
+          <div class="qs-form">
+            <span class="qs-input" style="display:flex;align-items:center;color:var(--q-muted)">Access token</span>
+            <span class="qs-connect">Connect</span>
+          </div>
+          <div class="qs-apps">
+            <div class="qs-apps-title">Get the apps</div>
+            <div class="qs-cards">
+              <span class="qs-card"><span class="qs-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg></span><span><b>Android APK</b><small>Phones and tablets</small></span></span>
+              <span class="qs-card"><span class="qs-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></span><span><b>All downloads</b><small>Desktop &amp; iOS</small></span></span>
+            </div>
+            <div class="qs-foot">Desktop and iOS builds ship from the same repository.</div>
+          </div>
+        </div>
       </div>
     </div>
     <script type="module" src="/src/main.tsx"></script>

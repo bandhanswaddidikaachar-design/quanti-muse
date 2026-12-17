@@ -88,14 +88,17 @@ export function Avatar({
   }, [clip]);
 
   // The clip is not on the critical path: the still shows first and the video only
-  // arms when the browser is idle (255 KB of mp4 no longer races the first paint).
+  // arms once the browser has been idle a moment (after the composer is up on a
+  // phone) — Data-Saver and 2G never load it at all.
   const [armed, setArmed] = useState(false);
   useEffect(() => {
     if (typeof window === "undefined") return;
+    const conn = (navigator as unknown as { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    if (conn?.saveData || (conn?.effectiveType && /(^|-)2g$/.test(conn.effectiveType))) return;
     const done = () => setArmed(true);
     const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback;
     if (typeof ric === "function") {
-      const id = ric(done, { timeout: 1500 });
+      const id = ric(done, { timeout: 3000 });
       return () => {
         try {
           (window as unknown as { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback?.(id);
@@ -104,7 +107,7 @@ export function Avatar({
         }
       };
     }
-    const timer = window.setTimeout(done, 900);
+    const timer = window.setTimeout(done, 2500);
     return () => window.clearTimeout(timer);
   }, []);
 
