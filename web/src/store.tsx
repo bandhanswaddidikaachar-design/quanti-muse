@@ -671,15 +671,20 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           return false;
         }
       };
-      let health: { auth?: boolean } | null = null;
-      try {
-        health = await api.health();
-      } catch {
-        /* health itself failed: let /api/state below report the truth */
-      }
-      if (health?.auth === true && !getToken() && !readHint()) {
-        dispatch({ type: "authError" });
-        return;
+      // A hinted visitor has a session cookie: go straight to /api/state and let
+      // its 401 decide (saves an RTT on every returning boot). A fresh visitor is
+      // asked /api/health so the gate paints without a guaranteed 401 in the console.
+      if (!readHint()) {
+        let health: { auth?: boolean } | null = null;
+        try {
+          health = await api.health();
+        } catch {
+          /* health itself failed: let /api/state below report the truth */
+        }
+        if (health?.auth === true && !getToken()) {
+          dispatch({ type: "authError" });
+          return;
+        }
       }
       try {
         const snapshot = await api.state();

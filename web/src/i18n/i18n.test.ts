@@ -1,5 +1,5 @@
-import { afterEach, describe, expect, it } from "vitest";
-import { dictionaryKeys, getLocale, setLocaleSetting, t } from "./index";
+import { afterEach, beforeAll, describe, expect, it } from "vitest";
+import { dictionaryKeys, ensureLocaleLoaded, getLocale, setLocaleSetting, t } from "./index";
 import zhCN from "./zh-CN";
 
 // The app's source, as text, so the dictionary can be checked against what is actually rendered.
@@ -10,6 +10,13 @@ const SOURCES = import.meta.glob<string>(["../**/*.ts", "../**/*.tsx", "!../**/*
 });
 
 afterEach(() => setLocaleSetting("en"));
+
+// zh-CN loads on demand: warm it once so the sync tests below can switch and read it.
+beforeAll(async () => {
+  setLocaleSetting("zh-CN");
+  await ensureLocaleLoaded();
+  setLocaleSetting("en");
+});
 
 describe("t", () => {
   it("returns the English key when there is no translation", () => {

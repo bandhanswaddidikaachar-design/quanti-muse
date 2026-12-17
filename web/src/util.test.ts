@@ -1,6 +1,14 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { intlLocale, setLocaleSetting } from "./i18n";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { ensureLocaleLoaded, intlLocale, setLocaleSetting } from "./i18n";
 import { cx, fileKind, relativeSeconds, relativeTime, safeDecodeURIComponent, timeShort, truncate } from "./util";
+
+
+// zh-CN is an on-demand chunk now: warm it once so switching to zh-CN reads it synchronously.
+beforeAll(async () => {
+  setLocaleSetting("zh-CN");
+  await ensureLocaleLoaded();
+  setLocaleSetting("en");
+});
 
 describe("relativeTime", () => {
   beforeEach(() => {

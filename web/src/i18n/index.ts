@@ -7,7 +7,6 @@
  * in Settings: "auto" follows the browser, otherwise English or 简体中文.
  */
 import { useSyncExternalStore } from "react";
-import zhCN from "./zh-CN";
 
 export type Locale = "en" | "zh-CN";
 export type LocaleSetting = Locale | "auto";
@@ -19,7 +18,27 @@ export const LOCALES: Array<{ value: LocaleSetting; label: string }> = [
 ];
 
 const STORAGE_KEY = "nanomuse_locale";
-const DICTS: Record<Locale, Record<string, string>> = { en: {}, "zh-CN": zhCN };
+const DICTS: Record<Locale, Record<string, string>> = { en: {}, "zh-CN": {} };
+
+// The Chinese dictionary is ~160 KB of source: its own chunk, fetched the first
+// time the device asks for zh-CN (the entry bundle carries English only).
+let zhLoading: Promise<void> | null = null;
+function loadZh(): Promise<void> {
+  if (Object.keys(DICTS["zh-CN"]).length > 0) return Promise.resolve();
+  if (!zhLoading) {
+    zhLoading = import("./zh-CN").then((m) => {
+      DICTS["zh-CN"] = m.default as Record<string, string>;
+      zhLoading = null;
+      listeners.forEach((fn) => fn());
+    });
+  }
+  return zhLoading;
+}
+
+/** Resolves once the current locale's dictionary is in memory (main.tsx awaits it before rendering). */
+export function ensureLocaleLoaded(): Promise<void> {
+  return getLocale() === "zh-CN" ? loadZh() : Promise.resolve();
+}
 
 function load(): LocaleSetting {
   try {
@@ -56,6 +75,7 @@ export function setLocaleSetting(next: LocaleSetting): void {
     // fine — the choice lasts for this page then
   }
   applyLang();
+  if (getLocale() === "zh-CN") void loadZh();
   listeners.forEach((fn) => fn());
 }
 

@@ -1,9 +1,17 @@
 import { act } from "react";
 import { create, type ReactTestRenderer } from "react-test-renderer";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { setLocaleSetting } from "../i18n";
+import { afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { ensureLocaleLoaded, setLocaleSetting } from "../i18n";
 import type { AuditEntry } from "../types";
 import { SentinelReviewRow } from "./SentinelReviewRow";
+
+
+// zh-CN is an on-demand chunk now: warm it once so switching to zh-CN reads it synchronously.
+beforeAll(async () => {
+  setLocaleSetting("zh-CN");
+  await ensureLocaleLoaded();
+  setLocaleSetting("en");
+});
 
 (globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true;
 const mounted: ReactTestRenderer[] = [];

@@ -4,15 +4,11 @@ import { api, lastHealth } from "./api";
 import { BrandMark } from "./components/BrandMark";
 import { Sheet } from "./components/Sheet";
 import { ScreenBoundary } from "./components/ScreenBoundary";
-import { QuantyLiveVoice } from "./components/QuantyLiveVoice";
 import { DesktopRemoteHint } from "./components/DesktopRemoteHint";
-import { ChatsDrawer } from "./components/ChatsDrawer";
-import { FileViewer } from "./components/FileViewer";
 import { FirstSignInSteps, useFirstSignIn } from "./components/FirstSignInSteps";
 import { desktopBridge } from "./desktop";
 import { Sidebar } from "./components/Sidebar";
 import { ChatScreen } from "./screens/ChatScreen";
-import { FeedScreen } from "./screens/FeedScreen";
 import { SignInGate } from "./screens/SignInGate";
 import { signInDoorNeeded } from "./gate";
 import { useStore, type Tab } from "./store";
@@ -23,6 +19,10 @@ import { cx } from "./util";
 // the first time it is shown, so the first paint does not carry the provider form or the
 // coding console.
 const AccountScreen = lazy(() => import("./screens/AccountScreen").then((m) => ({ default: m.AccountScreen })));
+const FeedScreen = lazy(() => import("./screens/FeedScreen").then((m) => ({ default: m.FeedScreen })));
+const QuantyLiveVoice = lazy(() => import("./components/QuantyLiveVoice").then((m) => ({ default: m.QuantyLiveVoice })));
+const ChatsDrawer = lazy(() => import("./components/ChatsDrawer").then((m) => ({ default: m.ChatsDrawer })));
+const FileViewer = lazy(() => import("./components/FileViewer").then((m) => ({ default: m.FileViewer })));
 const AvatarStudioScreen = lazy(() => import("./screens/AvatarStudioScreen").then((m) => ({ default: m.AvatarStudioScreen })));
 const ChannelsScreen = lazy(() => import("./screens/ChannelsScreen").then((m) => ({ default: m.ChannelsScreen })));
 const CodingScreen = lazy(() => import("./screens/CodingScreen").then((m) => ({ default: m.CodingScreen })));
@@ -230,7 +230,7 @@ export default function App() {
           </ul>
         </nav>
       </div>
-      <ChatsDrawer />
+      <Suspense fallback={null}><ChatsDrawer /></Suspense>
       <Sheet open={moreOpen} onClose={() => setMoreOpen(false)} title={t("More")}>
         <nav aria-label={t("More")} className="space-y-0.5 pb-2">
           {moreLinks.map((item) => {
@@ -256,8 +256,8 @@ export default function App() {
           })}
         </nav>
       </Sheet>
-      <FileViewer path={state.viewer} onClose={() => openFile(null)} />
-      <QuantyLiveVoice />
+      <Suspense fallback={null}><FileViewer path={state.viewer} onClose={() => openFile(null)} /></Suspense>
+      <Suspense fallback={null}><QuantyLiveVoice /></Suspense>
       {firstSteps}
       {state.toast && (
         <div className="pointer-events-none fixed inset-x-0 bottom-[calc(6rem+env(safe-area-inset-bottom))] z-[70] flex justify-center px-4">

@@ -1,10 +1,18 @@
 import { createElement } from "react";
 import { act, create, type ReactTestRenderer } from "react-test-renderer";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { api } from "../api";
-import { setLocaleSetting } from "../i18n";
+import { ensureLocaleLoaded, setLocaleSetting } from "../i18n";
 import type { MemoryChange, MemoryItem } from "../types";
 import { MemoryScreen } from "./MemoryScreen";
+
+
+// zh-CN is an on-demand chunk now: warm it once so switching to zh-CN reads it synchronously.
+beforeAll(async () => {
+  setLocaleSetting("zh-CN");
+  await ensureLocaleLoaded();
+  setLocaleSetting("en");
+});
 
 const store = vi.hoisted(() => ({
   state: { profile: null as null, memoryVersion: 0 },

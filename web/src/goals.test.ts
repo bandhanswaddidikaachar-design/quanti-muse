@@ -1,7 +1,15 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { CADENCES, CATEGORIES, categoryOf, describeCadence, dueLabel, joinCadence, ordinal, splitCadence } from "./goals";
-import { setLocaleSetting } from "./i18n";
+import { ensureLocaleLoaded, setLocaleSetting } from "./i18n";
 import zhCN from "./i18n/zh-CN";
+
+
+// zh-CN is an on-demand chunk now: warm it once so switching to zh-CN reads it synchronously.
+beforeAll(async () => {
+  setLocaleSetting("zh-CN");
+  await ensureLocaleLoaded();
+  setLocaleSetting("en");
+});
 
 describe("the cadence spec", () => {
   beforeEach(() => setLocaleSetting("en"));
