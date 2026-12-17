@@ -12,6 +12,7 @@ import {
   FileText,
   Globe,
   Hand,
+  KeyRound,
   Loader2,
   Mail,
   MessageCircleQuestion,
@@ -455,7 +456,16 @@ function noticeText(event: NoticeEvent): string {
  * when the person is signed in, the chat is not the account's and the failed turn was not
  * on the account already.
  */
-export function Notice({ event, onCloudRetry }: { event: NoticeEvent; onCloudRetry?: () => Promise<void> }) {
+export function Notice({
+  event,
+  onCloudRetry,
+  onOpenConnections,
+}: {
+  event: NoticeEvent;
+  onCloudRetry?: () => Promise<void>;
+  /** the primary action of a failed turn: the Connections page, where the key lives */
+  onOpenConnections?: () => void;
+}) {
   const t = useT();
   const [showDetail, setShowDetail] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -480,6 +490,69 @@ export function Notice({ event, onCloudRetry }: { event: NoticeEvent; onCloudRet
       </div>
     );
   }
+  // A failed turn is a card, not a bare line: what happened, the way to Connections where
+  // the key or provider is fixed, and the raw exception folded behind Details. Works for
+  // any provider's failure; only the icon follows the failure's code.
+  if (event.level === "error") {
+    const Icon = event.code === "key" ? KeyRound : AlertTriangle;
+    return (
+      <div className="rise flex justify-start pr-8">
+        <div
+          role="alert"
+          className="w-full max-w-[520px] rounded-[20px] border border-border bg-surface px-4 py-3 shadow-[0_2px_16px_-10px_rgba(0,0,0,0.35)]"
+        >
+          <div className="flex items-start gap-3">
+            <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-rose-500/12 text-rose-700 dark:text-rose-300">
+              <Icon size={16} />
+            </span>
+            <div className="min-w-0 flex-1">
+              <div className="text-[14.5px] font-semibold leading-snug">{t("The model could not answer")}</div>
+              <p className="mt-0.5 text-[13.5px] leading-snug text-muted break-words whitespace-pre-wrap">{noticeText(event)}</p>
+            </div>
+          </div>
+          {(onOpenConnections || detail || onCloudRetry) && (
+            <div className="mt-3 flex flex-wrap items-center gap-2 pl-11">
+              {onOpenConnections && (
+                <button
+                  type="button"
+                  onClick={onOpenConnections}
+                  className="min-h-9 rounded-full bg-fg px-4 py-1.5 text-[13px] font-semibold text-bg transition active:scale-[0.98]"
+                >
+                  {t("Open Connections")}
+                </button>
+              )}
+              {detail && (
+                <button
+                  type="button"
+                  aria-expanded={showDetail}
+                  onClick={() => setShowDetail((v) => !v)}
+                  className="min-h-9 rounded-full bg-surface-2 px-3.5 py-1.5 text-[13px] font-medium text-muted transition hover:text-fg"
+                >
+                  {showDetail ? t("Hide details") : t("Details")}
+                </button>
+              )}
+              {onCloudRetry && (
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={retryOnCloud}
+                  className="min-h-9 rounded-full bg-accent/12 px-3.5 py-1.5 text-[13px] font-medium text-accent disabled:opacity-50"
+                >
+                  {t("Use Quanty Cloud this time")}
+                </button>
+              )}
+            </div>
+          )}
+          {detail && showDetail && (
+            <pre className="mt-2.5 ml-11 max-h-48 overflow-auto rounded-xl bg-surface-2 px-3 py-2 font-mono text-[11px] leading-snug text-muted break-all whitespace-pre-wrap">
+              {detail}
+            </pre>
+          )}
+          {cloudError && <div className="mt-1.5 pl-11 text-[12px] text-rose-700 dark:text-rose-300">{cloudError}</div>}
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="rise flex justify-center px-6">
       <div
@@ -487,7 +560,6 @@ export function Notice({ event, onCloudRetry }: { event: NoticeEvent; onCloudRet
           "max-w-full rounded-2xl px-3 py-1.5 text-center text-[12.5px] leading-snug",
           event.level === "info" && "bg-surface-2/70 text-muted",
           event.level === "warn" && "bg-amber-500/12 text-amber-700 dark:text-amber-300",
-          event.level === "error" && "bg-rose-500/12 text-rose-700 dark:text-rose-300",
         )}
       >
         {noticeText(event)}

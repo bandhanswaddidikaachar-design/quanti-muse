@@ -1,4 +1,4 @@
-import { ArrowUp, ChevronDown, FileText, Loader2, Menu, MessageSquarePlus, Monitor, MonitorSmartphone, Moon, Phone, Plus, Smartphone, Square, Table2, Trash2, Wand2, X } from "lucide-react";
+import { ArrowUp, Check, ChevronDown, FileText, Loader2, Menu, MessageSquarePlus, Monitor, MonitorSmartphone, Moon, Phone, Plus, Smartphone, Square, Table2, Trash2, Wand2, X } from "lucide-react";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { api, fileUrl } from "../api";
 import { AllowanceHeadsUp } from "../components/AllowanceWays";
@@ -17,7 +17,7 @@ import { mentionSuggestions, mentionTarget } from "../mention";
 import { WORKING_TTL_MS } from "../presence";
 import { useStore, type Stream } from "../store";
 import type { AttachmentInfo, HubDevice, SkillInfo, ThreadMeta, TimelineEvent, UserEvent, WorkingPresence } from "../types";
-import { cx, timeDivider, timeShort } from "../util";
+import { cx, relativeTime, timeDivider, timeShort } from "../util";
 import { MuseSheet } from "./MuseSheet";
 import { countDay, countTask, StarNudgeOnce } from "../components/StarNudge";
 import { noteStopped, StopAskCard, Thumbs, useStopAsk } from "../components/Feedback";
@@ -289,6 +289,7 @@ export function ChatScreen({ drafts }: { drafts: Map<string, string> }) {
           {eventsLoaded && events.length === 0 && !stream && !bound && (
             <EmptyChat
               name={name}
+              userName={profile?.user_name?.trim() || undefined}
               device={thread?.device ? thread.device_name || thread.device : undefined}
               onSend={(text) => send(activeThread, text).catch((e: Error) => toast(e.message || t("Could not send")))}
             />
@@ -306,6 +307,7 @@ export function ChatScreen({ drafts }: { drafts: Map<string, string> }) {
               onOpenBrowser={setBrowserView}
               files={files}
               onCloudRetry={cloudRetryFor(i)}
+              onOpenConnections={() => setTab("connections")}
               thread={activeThread}
               newestReplyId={newestReplyId}
             />
@@ -380,6 +382,7 @@ function EventView({
   onOpenBrowser,
   files,
   onCloudRetry,
+  onOpenConnections,
   thread,
   newestReplyId,
 }: {
@@ -392,6 +395,8 @@ function EventView({
   files: readonly string[];
   /** a failed turn's *Use nanoMuse Cloud this time*, when it applies */
   onCloudRetry?: () => Promise<void>;
+  /** a failed turn's primary action: the Connections page */
+  onOpenConnections?: () => void;
   /** the chat this list is of, and the reply the thumbs go under (none while a run is on) */
   thread?: string;
   newestReplyId?: string | null;
@@ -423,7 +428,7 @@ function EventView({
       case "question":
         return <QuestionCard event={event} name={name} />;
       case "notice":
-        return <Notice event={event} onCloudRetry={onCloudRetry} />;
+        return <Notice event={event} onCloudRetry={onCloudRetry} onOpenConnections={onOpenConnections} />;
       case "artifact":
         return <ArtifactCard event={event} onOpen={onOpenFile} />;
       case "browser":
@@ -722,7 +727,15 @@ export function WorkingLine({ who }: { who: WorkingPresence }) {
   );
 }
 
-function EmptyChat({ name, device, onSend }: { name: string; device?: string; onSend: (text: string) => void }) {
+/** The greeting an empty chat opens on: the time of day, as the phone app says it. */
+export function greetingFor(now: Date = new Date()): "Good morning" | "Good afternoon" | "Good evening" {
+  const hour = now.getHours();
+  if (hour < 12) return "Good morning";
+  if (hour < 18) return "Good afternoon";
+  return "Good evening";
+}
+
+function EmptyChat({ name, userName, device, onSend }: { name: string; userName?: string; device?: string; onSend: (text: string) => void }) {
   const t = useT();
   const starters = device
     ? [t("What is on your screen right now?"), t("Which folder are you in, and what is in it?"), t("Check for updates and tell me what needs a restart")]
@@ -733,13 +746,19 @@ function EmptyChat({ name, device, onSend }: { name: string; device?: string; on
         t("Set up a long-term goal and track it"),
       ];
   // The face is already in the header above; here the agent speaks, as it does on the phone.
+  const greeting = t(greetingFor());
+  const title = device
+    ? t("This chat goes to {device}.", { device })
+    : userName
+      ? t("{greeting}, {name}", { greeting, name: userName })
+      : greeting;
   return (
     <div className="flex flex-col items-center text-center px-6 pt-10 pb-6 gap-3">
-      <div className="text-[20px] font-semibold">{device ? t("This chat goes to {device}.", { device }) : t("Hi, I'm {name}.", { name })}</div>
+      <div className="text-[20px] font-semibold">{title}</div>
       <p className="text-muted text-[14.5px] leading-snug max-w-sm">
         {device
           ? t("Whatever you ask here, the {name} on {device} does where it is: its shell, its files, its screen. Every step shows up here, and anything that needs an approval asks you here.", { name, device })
-          : t("I don't just answer; I get things done: research, plans, files, code, email, long-running goals. Everything I do shows up here, and anything hard to undo waits for your approval.")}
+          : `${t("Hi, I'm {name}.", { name })} ${t("I don't just answer; I get things done: research, plans, files, code, email, long-running goals. Everything I do shows up here, and anything hard to undo waits for your approval.")}`}
       </p>
       <div className="mt-2 flex flex-wrap justify-center gap-2">
         {starters.map((s) => (
@@ -774,7 +793,7 @@ export function Composer({
   onSend: (text: string, files: string[]) => Promise<void>;
   onStop?: () => Promise<void>;
 }) {
-  const { state, draft, draftFiles, toast } = useStore();
+  const { state, draft, draftFiles, toast, setTab, refreshSettings } = useStore();
   const [text, setText] = useState(() => thread ? drafts?.get(thread) ?? "" : "");
   useEffect(() => {
     if (!thread || !drafts) return;
@@ -800,6 +819,84 @@ export function Composer({
   };
   const [skills, setSkills] = useState<SkillInfo[]>([]);
   const [pending, setPending] = useState<Pending[]>([]);
+  const t = useT();
+
+  // The chat model as a compact muted pill inside the composer row: the active model here,
+  // opening a short menu of what the provider serves (and the way to Connections for the
+  // full provider, key and endpoint setup).
+  const currentModel = state.settings?.llm?.model?.trim() ?? "";
+  const [modelOpen, setModelOpen] = useState(false);
+  const [modelList, setModelList] = useState<string[] | null>(null);
+  const [modelBusy, setModelBusy] = useState(false);
+  const modelMenuRef = useRef<HTMLDivElement>(null);
+  const modelLabel = currentModel || t("No model yet");
+  useEffect(() => {
+    if (!modelOpen) return;
+    let alive = true;
+    setModelList(null);
+    void (async () => {
+      try {
+        const data = await api.connections();
+        if (!alive) return;
+        const ep = (data.endpoints ?? []).find((e) => e.id === data.llm.endpoint);
+        const presetId = ep
+          ? ""
+          : (Object.entries(data.providers).find(
+              ([id, p]) => id !== "custom" && p.base_url && data.llm.base_url.startsWith(p.base_url) && p.provider === data.llm.provider,
+            )?.[0] ??
+            Object.entries(data.providers).find(([id, p]) => id !== "custom" && p.base_url && data.llm.base_url.startsWith(p.base_url))?.[0] ??
+            (data.llm.base_url ? "custom" : "deepseek"));
+        const r = await api.llmModels(ep ? { endpoint: ep.id } : { preset: presetId, base_url: data.llm.base_url });
+        if (!alive) return;
+        const names = [...r.models, ...(r.menu ?? []), ...(r.catalog ?? [])];
+        const items = Array.from(new Set([...(currentModel ? [currentModel] : []), ...names])).filter(Boolean);
+        setModelList(items.slice(0, 40));
+      } catch {
+        if (alive) setModelList(currentModel ? [currentModel] : []);
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [modelOpen, currentModel]);
+
+  // Esc and a click elsewhere close the model menu
+  useEffect(() => {
+    if (!modelOpen) return;
+    const onDown = (e: PointerEvent) => {
+      if (!modelMenuRef.current?.contains(e.target as Node)) setModelOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setModelOpen(false);
+    };
+    document.addEventListener("pointerdown", onDown, true);
+    document.addEventListener("keydown", onKey, true);
+    return () => {
+      document.removeEventListener("pointerdown", onDown, true);
+      document.removeEventListener("keydown", onKey, true);
+    };
+  }, [modelOpen]);
+
+  const pickModel = async (next: string) => {
+    if (!next) return;
+    if (next === currentModel) {
+      setModelOpen(false);
+      return;
+    }
+    setModelBusy(true);
+    try {
+      const data = await api.connections();
+      if (data.llm.cloud) await api.cloudUseAsModel(next);
+      else if (data.llm.endpoint) await api.setLLM({ endpoint: data.llm.endpoint, model: next });
+      else await api.setLLM({ model: next });
+      if (typeof refreshSettings === "function") await refreshSettings();
+      setModelOpen(false);
+    } catch (e) {
+      toast((e as Error).message);
+    } finally {
+      setModelBusy(false);
+    }
+  };
 
   // files shared from another app on the phone: uploaded already, they only need chips
   useEffect(() => {
@@ -817,7 +914,6 @@ export function Composer({
   }, [state.draftFiles]);
   const ref = useRef<HTMLTextAreaElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
-  const t = useT();
 
   // previews are object URLs; let them go when the chip goes (remove, a sent message) and
   // whatever is still waiting when the composer goes away
@@ -1039,6 +1135,62 @@ export function Composer({
         >
           <Plus size={22} />
         </button>
+        <div ref={modelMenuRef} className="relative shrink-0">
+          <button
+            type="button"
+            onClick={() => setModelOpen((v) => !v)}
+            aria-label={t("Chat model")}
+            aria-haspopup="listbox"
+            aria-expanded={modelOpen}
+            title={modelLabel}
+            className="flex h-9 max-w-[128px] items-center gap-0.5 rounded-full bg-surface-2 px-3 text-[12px] font-medium text-muted transition hover:text-fg"
+          >
+            <span className="min-w-0 truncate">{modelLabel}</span>
+            <ChevronDown size={13} className={cx("shrink-0 transition", modelOpen && "rotate-180")} />
+          </button>
+          {modelOpen && (
+            <div className="absolute bottom-full left-0 z-30 mb-2 flex max-h-[280px] w-[260px] max-w-[78vw] flex-col overflow-hidden rounded-2xl border border-border bg-surface p-1.5 shadow-xl">
+              <div className="px-3 pb-1 pt-1 text-[11px] font-semibold uppercase tracking-wide text-muted">{t("Chat model")}</div>
+              <div role="listbox" aria-label={t("Chat model")} className="min-h-0 flex-1 overflow-y-auto">
+                {modelList === null ? (
+                  <div className="flex items-center gap-2 px-3 py-2 text-[12.5px] text-muted">
+                    <Loader2 size={14} className="animate-spin" /> {t("Loading models…")}
+                  </div>
+                ) : modelList.length === 0 ? (
+                  <div className="px-3 py-2 text-[12.5px] text-muted">{t("No model yet")}</div>
+                ) : (
+                  modelList.map((m) => (
+                    <button
+                      key={m}
+                      type="button"
+                      role="option"
+                      aria-selected={m === currentModel}
+                      disabled={modelBusy}
+                      onClick={() => void pickModel(m)}
+                      className={cx(
+                        "flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-[13px] hover:bg-surface-2 focus:bg-surface-2 focus:outline-none disabled:opacity-60",
+                        m === currentModel && "font-medium text-fg",
+                      )}
+                    >
+                      <span className="min-w-0 flex-1 truncate">{m}</span>
+                      {m === currentModel && <Check size={14} className="shrink-0" />}
+                    </button>
+                  ))
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setModelOpen(false);
+                  setTab("connections");
+                }}
+                className="mt-1 flex w-full items-center gap-2 rounded-xl border-t border-border px-3 pb-1.5 pt-2.5 text-left text-[12.5px] font-medium text-muted hover:text-fg"
+              >
+                {t("Change model in Connections")}
+              </button>
+            </div>
+          )}
+        </div>
         <textarea
           ref={ref}
           value={text}
@@ -1069,7 +1221,7 @@ export function Composer({
           rows={1}
           placeholder={waiting ? t("Answer {name}…", { name }) : pending.length > 0 ? t("Say what to do with it…") : t("Message")}
           aria-label={t("Message")}
-          className="flex-1 resize-none bg-transparent px-1 py-2 text-[15px] leading-[1.4] outline-none placeholder:text-muted"
+          className="min-w-0 flex-1 resize-none bg-transparent px-1 py-2 text-[15px] leading-[1.4] outline-none placeholder:text-muted"
         />
         {dictation.supported && <MicButton listening={dictation.listening} onClick={toggleDictation} />}
         {canStop ? (
@@ -1186,8 +1338,9 @@ export function ThreadList({
                 <span className="truncate">{th.id === "main" ? t(th.title) : th.title}</span>
                 {th.busy && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400 animate-pulse" />}
               </div>
-              <div className={cx("text-muted", compact ? "text-[11.5px]" : "text-[12px]")}>
-                {t("{n} events", { n: th.events })}{th.queued ? ` · ${t("{n} queued", { n: th.queued })}` : ""} · {timeShort(th.updated_at)}
+              <div className={cx("text-muted", compact ? "text-[11.5px]" : "text-[12px]")} title={timeShort(th.updated_at)}>
+                {t("{n} events", { n: th.events })}{th.queued ? ` · ${t("{n} queued", { n: th.queued })}` : ""}
+                {th.updated_at ? ` · ${relativeTime(th.updated_at) || timeShort(th.updated_at)}` : ""}
               </div>
             </button>
             <button type="button" aria-label={t("Clear")} onClick={() => void clear(th.id)} className={cx("p-2 text-muted hover:text-fg", compact && "opacity-0 group-hover:opacity-100 focus:opacity-100")}>

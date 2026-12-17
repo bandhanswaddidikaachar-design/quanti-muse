@@ -2110,6 +2110,15 @@ const zhCN: Record<string, string> = {
     "连接中断了，或者更新替换了它的文件。请重新加载继续。",
   "Reload":
     "重新加载",
+  // -- Wave 22A quick wins: failed-turn card, empty-chat greeting, composer model pill --
+  "The model could not answer": "模型没能回答",
+  "Open Connections": "打开「连接」",
+  "Good morning": "早上好",
+  "Good afternoon": "下午好",
+  "Good evening": "晚上好",
+  "{greeting}, {name}": "{greeting}，{name}",
+  "Loading models…": "正在加载模型…",
+  "Change model in Connections": "在「连接」里更换模型",
 };
 
 export default zhCN;
