@@ -96,10 +96,10 @@ export function LibraryScreen() {
   );
 }
 
-/** Muse's pill-shaped two-way control: white track with a hairline, grey pill on the active side. */
+/** Muse's pill-shaped two-way control: a soft track with the active side as a filled pill. */
 export function Segmented({ labels, selected, onSelect }: { labels: string[]; selected: number; onSelect: (i: number) => void }) {
   return (
-    <div role="tablist" className="flex h-12 w-full rounded-full border border-border bg-surface p-1">
+    <div role="tablist" className="flex h-12 w-full rounded-full bg-surface-2 p-1">
       {labels.map((label, i) => (
         <button
           key={label}
@@ -107,7 +107,10 @@ export function Segmented({ labels, selected, onSelect }: { labels: string[]; se
           role="tab"
           aria-selected={i === selected}
           onClick={() => onSelect(i)}
-          className={cx("flex-1 rounded-full text-[14px] font-semibold transition", i === selected ? "bg-surface-2" : "bg-transparent")}
+          className={cx(
+            "flex-1 rounded-full text-[14px] font-semibold transition",
+            i === selected ? "bg-fg/10 text-fg shadow-sm dark:bg-white/12" : "text-muted hover:text-fg",
+          )}
         >
           {label}
         </button>

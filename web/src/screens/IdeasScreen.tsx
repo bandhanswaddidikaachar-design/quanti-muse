@@ -115,8 +115,8 @@ export function IdeasScreen() {
                   <button type="button" onClick={() => setSelected({ idea, emoji: idea.emoji })} className="flex w-full items-start gap-4 px-5 py-3.5 text-left active:bg-surface-2/70">
                     <span className="flex w-10 shrink-0 justify-center text-[28px] leading-[34px]">{idea.emoji}</span>
                     <span className="min-w-0 flex-1 space-y-1">
-                      <span className="block text-[16px] font-semibold leading-[22px]">{idea.title}</span>
-                      {idea.detail && <span className="line-clamp-4 block text-[13.5px] leading-[19px] text-muted">{idea.detail}</span>}
+                      <span className="line-clamp-2 block text-[16px] font-semibold leading-[22px]">{idea.title}</span>
+                      {idea.detail && <span className="line-clamp-2 block text-[13.5px] leading-[19px] text-muted">{idea.detail}</span>}
                     </span>
                   </button>
                   <div className="ml-[76px] mr-5 border-b border-border/70" />

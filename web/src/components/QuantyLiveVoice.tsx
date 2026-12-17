@@ -331,7 +331,7 @@ export function QuantyLiveVoice() {
   const status = speaking ? "Speaking — tap the mic to barge in." : listening ? "Listening…" : busy ? "Thinking…" : "Tap the mic and talk.";
 
   return (
-        <div className={cx("fixed z-30 flex flex-col items-end gap-2", "right-3 bottom-[calc(7rem+env(safe-area-inset-bottom))] wide:bottom-24 wide:right-4")}>
+          <div className={cx("fixed z-30 flex flex-col items-end gap-2", "right-3 bottom-[calc(9.75rem+env(safe-area-inset-bottom))] wide:bottom-24 wide:right-4")}>
       {open && (
         <div
           role="dialog"

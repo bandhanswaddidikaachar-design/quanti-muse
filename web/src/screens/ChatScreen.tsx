@@ -1019,7 +1019,7 @@ export function Composer({
           ))}
         </div>
       )}
-      <div className="flex items-end gap-2 rounded-[28px] border border-border bg-surface/90 px-1.5 py-1.5 shadow-[0_10px_36px_-16px_rgba(0,0,0,0.4)] backdrop-blur transition focus-within:border-accent/40 focus-within:ring-2 focus-within:ring-accent/20">
+      <div className="flex items-end gap-2 rounded-[26px] border border-border bg-surface px-1.5 py-1.5 shadow-[0_10px_36px_-16px_rgba(0,0,0,0.4)] backdrop-blur transition focus-within:border-accent/40 focus-within:ring-2 focus-within:ring-accent/20">
         <input
           ref={fileRef}
           type="file"

@@ -1,6 +1,5 @@
 import {
   AlertTriangle,
-  Ban,
   Bell,
   Bot,
   Brain,
@@ -146,34 +145,31 @@ function ArgsList({ args }: { args: Record<string, unknown> }) {
 
 // ------------------------------------------------------------------ tool activity chip
 export function ToolChip({ event }: { event: ToolEvent }) {
+  const t = useT();
   const [open, setOpen] = useState(false);
-  const icon =
-    event.status === "running" ? (
-      <Loader2 size={14} className="animate-spin text-accent" />
-    ) : event.status === "ok" ? (
-      <Check size={14} className="text-emerald-500" />
-    ) : event.status === "blocked" ? (
-      <Ban size={14} className="text-rose-500" />
-    ) : (
-      <X size={14} className="text-rose-500" />
-    );
+  const running = event.status === "running";
+  const failed = event.status === "error" || event.status === "blocked";
   return (
     <div className="rise flex justify-start pr-8">
-      <button
-        type="button"
-        onClick={() => setOpen((o) => !o)}
-        aria-expanded={event.output ? open : undefined}
-        className="max-w-full text-left rounded-2xl bg-surface-2/80 border border-border/60 px-3 py-1.5 text-[13px] text-muted hover:text-fg transition"
-      >
-        <span className="flex items-center gap-2">
-          <span className="text-muted">{toolIcon(event.tool)}</span>
-          <span className="truncate flex-1">{event.title || event.summary || event.tool}</span>
+      <div className="max-w-full overflow-hidden rounded-[18px] border border-border/60 bg-surface-2/70 transition hover:bg-surface-2/90">
+        <button
+          type="button"
+          onClick={() => setOpen((o) => !o)}
+          aria-expanded={event.output ? open : undefined}
+          className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-[13px] text-fg transition"
+        >
+          <span aria-hidden className={cx("h-2 w-2 shrink-0 rounded-full", running ? "animate-pulse bg-accent" : failed ? "bg-rose-500" : "bg-emerald-500")} />
+          <span className="shrink-0 text-muted">{toolIcon(event.tool)}</span>
+          <span className="min-w-0 flex-1 truncate font-medium">{event.title || event.summary || event.tool}</span>
           {event.device && <DevicePill device={event.device} />}
-          {icon}
-          {event.output ? open ? <ChevronDown size={13} /> : <ChevronRight size={13} /> : null}
-        </span>
+          {event.output ? (
+            <span className={cx("shrink-0 rounded-full px-2.5 py-0.5 text-[11.5px] font-medium transition", open ? "bg-surface text-muted" : "bg-fg/10 text-fg dark:bg-white/12")}>
+              {open ? t("Hide details") : t("Open")}
+            </span>
+          ) : null}
+        </button>
         {open && (
-          <div className="mt-2 text-fg">
+          <div className="border-t border-border/60 px-3 pb-3 pt-2 text-[13px] text-fg">
             <ArgsList args={event.args} />
             {event.output && (
               <pre className="mt-2 max-h-52 overflow-auto whitespace-pre-wrap break-words rounded-xl bg-bg p-2 text-[12px] leading-snug">
@@ -182,7 +178,7 @@ export function ToolChip({ event }: { event: ToolEvent }) {
             )}
           </div>
         )}
-      </button>
+      </div>
     </div>
   );
 }
@@ -842,18 +838,19 @@ export function ArtifactCard({ event, onOpen }: { event: ArtifactEvent; onOpen: 
         )}
       >
         {preview && <ArtifactPreview path={event.path} kind={kind} />}
-        <div className="flex items-center gap-3 px-4 py-3">
+        <div className="flex items-center gap-3 px-3.5 py-3">
           {!preview && (
-            <div className="rounded-2xl bg-accent/12 p-2.5 text-accent">
-              {kind === "code" ? <Code2 size={20} /> : kind === "event" ? <CalendarDays size={20} /> : <FileText size={20} />}
-            </div>
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] bg-surface-2 text-fg">
+              {kind === "code" ? <Code2 size={19} /> : kind === "event" ? <CalendarDays size={19} /> : <FileText size={19} />}
+            </span>
           )}
-          <div className="min-w-0 flex-1">
-            <div className="text-[11px] font-semibold uppercase tracking-wide text-muted">{label}</div>
-            <div className="truncate text-[14.5px] font-medium">{event.name}</div>
-            <div className="truncate text-[12px] text-muted">{event.path}</div>
-          </div>
-          <ChevronRight size={16} className="ml-1 shrink-0 text-muted" />
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-[15px] font-semibold">{event.name}</span>
+            <span className="block truncate text-[12px] text-muted">{`${label} · ${event.path}`}</span>
+          </span>
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-2 text-muted">
+            <ChevronRight size={16} />
+          </span>
         </div>
       </button>
     </div>
