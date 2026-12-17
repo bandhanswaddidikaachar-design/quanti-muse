@@ -1,7 +1,7 @@
 """Structured coding history shared by the hub's read-only detail actions.
 
 The apply_patch conversion is adapted from Remodex's apply-patch-changes.js,
-Copyright 2025-2026 Emanuele Di Pietro, Apache-2.0. nanoMuse modifications:
+Copyright 2025-2026 Emanuele Di Pietro, Apache-2.0. Quanty modifications:
 provider-neutral records, unknown line counts, bounded output and stable identities.
 """
 

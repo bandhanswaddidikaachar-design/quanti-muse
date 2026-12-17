@@ -42,7 +42,7 @@ SCOPE = (
     "https://www.googleapis.com/auth/userinfo.email "
     "https://www.googleapis.com/auth/userinfo.profile"
 )
-CLI_USER_AGENT = "nanoMuse-GeminiOAuth/1.0"
+CLI_USER_AGENT = "Quanty-GeminiOAuth/1.0"
 
 DEFAULT_MODEL = "gemini-3.8-flash"
 BUILTIN_MODELS: tuple[str, ...] = (
@@ -492,7 +492,7 @@ class LoopbackCallbackServer:
                 self.result.set_result(f"http://localhost:{self.port}{target}")
                 body = (
                     "<html><body><h2>Sign-in received</h2>"
-                    "<p>You can close this tab and return to nanoMuse.</p></body></html>"
+                    "<p>You can close this tab and return to Quanty.</p></body></html>"
                 )
                 status = "200 OK"
             else:

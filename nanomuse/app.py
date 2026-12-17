@@ -333,7 +333,7 @@ class NanoMuseApp:
 
     def cloud_models_on(self) -> bool:
         """Whether the account's models are a source: signed in and ``[cloud] models`` not
-        switched off (the apps' *Use nanoMuse Cloud models*). Every automatic rung that
+        switched off (the apps' *Use Quanty Cloud models*). Every automatic rung that
         would reach the relay (the hands, pictures, clips, the providers' listing) asks
         this, not :meth:`cloud_signed_in`; the sign-in is a different question."""
         return self.cloud_signed_in() and self.settings.cloud.models

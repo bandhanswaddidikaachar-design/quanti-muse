@@ -56,7 +56,7 @@ async def _download(target: str) -> tuple[bytes, str]:
     # Use only the resolved addresses for the whole read. Verify TLS for the original host.
     headers = {
         "Host": host,
-        "User-Agent": "nanoMuse/public-watch",
+        "User-Agent": "Quanty/public-watch",
         "Accept-Encoding": "identity",
         "Accept": "application/atom+xml, application/rss+xml, application/xml, text/xml, text/html",
     }

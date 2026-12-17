@@ -58,7 +58,7 @@ def _settings(config: Path | None) -> Settings:
         raise typer.Exit(1) from exc
     except ValidationError as exc:
         console.print(
-            f"[red]config.toml has {exc.error_count()} setting(s) nanoMuse does not understand[/red] "
+            f"[red]config.toml has {exc.error_count()} setting(s) Quanty does not understand[/red] "
             f"({find_config_file(config)}):"
         )
         for err in exc.errors():

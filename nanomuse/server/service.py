@@ -1,4 +1,4 @@
-"""The always-on nanoMuse: threads, background workers, goals scheduler, ideas, profile.
+"""The always-on Quanty: threads, background workers, goals scheduler, ideas, profile.
 
 This is the piece that keeps working after you close the app. It owns one
 :class:`~nanomuse.app.NanoMuseApp` (LLM, tools, Sentinel, vault, memory, goals)
@@ -1219,7 +1219,7 @@ class MuseService:
         ``files`` are workspace paths of attachments (uploaded first with ``save_upload``);
         a message may be attachments alone. ``language`` is the BCP-47 tag of the client's
         screens when the client said; the agent answers in it (see MuseAgent.run).
-        ``via="cloud"`` is *Use nanoMuse Cloud this time*: this one turn runs on the
+        ``via="cloud"`` is *Use Quanty Cloud this time*: this one turn runs on the
         account's recommended chat model (see :meth:`cloud_once`); the next is back on
         the configured model. A CloudError when that is not possible."""
         if self.hub.turns.owns_input(thread_id):
@@ -1295,7 +1295,7 @@ class MuseService:
             self.sync.message_sent(thread)
             if not attachments and self.ui.answer_question(thread_id, text):
                 return event
-            # nanoMuse: a request for a new look (or the pick among four candidates) is the
+            # Quanty: a request for a new look (or the pick among four candidates) is the
             # studio's, not the agent's — the card in the chat takes it from here; a picture
             # attached to the request is the reference the candidates are drawn from
             if (
@@ -1334,7 +1334,7 @@ class MuseService:
         return event
 
     def cloud_once(self) -> tuple[BaseLLM | None, str]:
-        """The client for *Use nanoMuse Cloud this time* (the own-key models contract, §4)
+        """The client for *Use Quanty Cloud this time* (the own-key models contract, §4)
         and the model's id: the account's recommended chat model under the Cloud key from
         the vault, for one turn. ``[llm]``, ``[cloud] models`` and the conversation stay as
         they are; a turn later the thread is back on the configured model. Refused with a
@@ -1492,7 +1492,7 @@ class MuseService:
                 thread.busy = True
                 thread.agent.inbox = thread.inbox
                 if incoming.llm is not None:
-                    # *Use nanoMuse Cloud this time*: this turn on the account's model, the
+                    # *Use Quanty Cloud this time*: this turn on the account's model, the
                     # configured client back when it ends (or whatever a switch meanwhile set)
                     thread.agent.llm = incoming.llm
                 self.bus.publish({"kind": "thread", "thread": thread.meta()})
@@ -1608,7 +1608,7 @@ class MuseService:
 
     def _release_llm(self, thread: Thread) -> None:
         """A run ended: the thread goes back to the configured model client. The client the
-        run held, when it is another one (the one-turn Cloud client of *Use nanoMuse Cloud
+        run held, when it is another one (the one-turn Cloud client of *Use Quanty Cloud
         this time*, or the client a model switch replaced while this turn was running; see
         ``Connections._swap_llm``), is closed once no other running turn still holds it."""
         held = thread.agent.llm

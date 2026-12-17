@@ -109,7 +109,7 @@ class OpenAIChatLLM(BaseLLM):
         if key := cache_key(str(self.client.base_url), self._session_fallback):
             # Check the resolved SDK endpoint, including its default and OPENAI_BASE_URL.
             params["extra_body"] = {"prompt_cache_key": key, **(self.settings.extra_body or {})}
-        # where the call sits (relay 0.31: the X-NanoMuse-* headers, to the relay only) and
+        # where the call sits (relay 0.31: the X-Quanty-* headers, to the relay only) and
         # the vendor's own session header, when it has one
         call = begin_call(self.settings.base_url)
         extra_headers = dict(call.headers)

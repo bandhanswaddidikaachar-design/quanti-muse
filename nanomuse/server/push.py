@@ -1,4 +1,4 @@
-"""Web Push: the phone buzzes when your nanoMuse needs you or has something to say.
+"""Web Push: the phone buzzes when your Quanty needs you or has something to say.
 
 Standard Web Push (VAPID + RFC 8291 payload encryption, via ``pywebpush``), so it works
 with the browser's own push service — no account, no third party of ours. The VAPID key

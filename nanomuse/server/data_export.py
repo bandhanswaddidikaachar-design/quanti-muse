@@ -67,7 +67,7 @@ DATABASE_WAIT_S = 5.0
 # Folders of the chats, as the runtime keeps them.
 DIRS = ("threads", "sessions", "skills", "contacts", "phone-traces", "computer-traces")
 
-README = """Your nanoMuse data, exported {when}
+README = """Your Quanty data, exported {when}
 
 profile.json              the agent's name and look
 feed_posts.json           the Feed as it was written

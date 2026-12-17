@@ -3,7 +3,7 @@
 OpenCode Go asks every client to name itself with its own user agent and to send one stable id
 per conversation in ``x-opencode-session`` (opencode.ai/docs/go, "Where can I use it?"). The
 catalogue names such a header in an entry's ``session_header``; the chat clients add it to each
-request with :func:`session_id`, and name nanoMuse with :data:`USER_AGENT`.
+request with :func:`session_id`, and name Quanty with :data:`USER_AGENT`.
 
 The agent loop says which conversation it is working on with :func:`conversation`, a context
 variable, so every call made while the turn runs (the hands' model included) carries the same
@@ -11,11 +11,11 @@ id without threading it through each ``ask``. A call made outside a conversation
 test, a background summary) carries the client's own id instead, stable for as long as the
 client lives.
 
-nanoMuse Cloud wants more than the conversation (relay 0.31, docs/cloud.md "Provenance"):
+Quanty Cloud wants more than the conversation (relay 0.31, docs/cloud.md "Provenance"):
 who started the turn (:func:`turn`: a person, a scheduled task, the feed's routine, a goal's
 check, another device through the hub), which turn of the conversation it is and which model
 call within it, and for a screen operation which task and step (:func:`trajectory`). The
-same context variables carry them; :func:`relay_headers` writes them as the ``X-NanoMuse-*``
+same context variables carry them; :func:`relay_headers` writes them as the ``X-Quanty-*``
 headers for a call to the relay, and :func:`provenance` as the fields of a turn sent up from
 a key of the person's own. The relay's answer names the turn it kept
 (``x-nanomuse-request``); :func:`note_response` keeps that id for the turn's later word on
@@ -42,8 +42,8 @@ _conversation: ContextVar[str | None] = ContextVar("nanomuse_conversation", defa
 _HEADER_SAFE = re.compile(r"^[\x21-\x7e]{1,128}$")
 _NAMESPACE = uuid.UUID("5b0f7c1e-3a52-4f4e-9d0e-6e616e6f4d75")
 
-#: the user agent nanoMuse names itself with on every model call, as the phone apps do
-USER_AGENT = f"nanoMuse/{__version__}"
+#: the user agent Quanty names itself with on every model call, as the phone apps do
+USER_AGENT = f"Quanty/{__version__}"
 
 
 @contextmanager
@@ -90,9 +90,9 @@ def cache_key(base_url: str | None, fallback: str) -> str | None:
 
 def client_headers(extra: dict[str, str] | None, session_header: str = "") -> dict[str, str]:
     """The headers a client sends on every request: the slot's ``extra_headers``, plus
-    nanoMuse's own user agent (one the person set in ``extra_headers`` stands). Every vendor
-    is told the client's name, as the phone apps and the desktop tell it: nanoMuse Cloud
-    answers the nanoMuse clients only and would take the SDK's own string for a script, and
+    Quanty's own user agent (one the person set in ``extra_headers`` stands). Every vendor
+    is told the client's name, as the phone apps and the desktop tell it: Quanty Cloud
+    answers the Quanty clients only and would take the SDK's own string for a script, and
     a vendor with a session header (OpenCode Go) asks for the name outright."""
     headers = dict(extra or {})
     if not any(k.lower() == "user-agent" for k in headers):
@@ -221,7 +221,7 @@ def next_call() -> int:
 
 
 def set_device(device_id: str) -> None:
-    """This runtime's device id on the hub, sent as ``X-NanoMuse-Device``."""
+    """This runtime's device id on the hub, sent as ``X-Quanty-Device``."""
     global _device_id
     _device_id = _ident(device_id)
 
@@ -236,12 +236,12 @@ def set_cloud_base(base_url: str) -> None:
 
 
 def is_cloud(base_url: str | None) -> bool:
-    """Whether a slot's endpoint is nanoMuse Cloud (its models, under the account's key)."""
+    """Whether a slot's endpoint is Quanty Cloud (its models, under the account's key)."""
     return (urlparse(base_url or "").hostname or "").lower() == _cloud_host
 
 
 def runtime_platform() -> str:
-    """The relay's word for the system this runtime is on (``X-NanoMuse-Platform``)."""
+    """The relay's word for the system this runtime is on (``X-Quanty-Platform``)."""
     system = _platform.system().lower()
     return {"darwin": "macos", "windows": "windows", "linux": "linux"}.get(system, "runtime")
 
@@ -271,24 +271,24 @@ def provenance(call_number: int | None = None) -> dict[str, Any]:
 
 
 _HEADER_OF = {
-    "run": "X-NanoMuse-Run",
-    "turn": "X-NanoMuse-Turn",
-    "step": "X-NanoMuse-Step",
-    "trajectory": "X-NanoMuse-Trajectory",
-    "trajectory_step": "X-NanoMuse-Trajectory-Step",
-    "platform": "X-NanoMuse-Platform",
+    "run": "X-Quanty-Run",
+    "turn": "X-Quanty-Turn",
+    "step": "X-Quanty-Step",
+    "trajectory": "X-Quanty-Trajectory",
+    "trajectory_step": "X-Quanty-Trajectory-Step",
+    "platform": "X-Quanty-Platform",
 }
 
 
 def relay_headers(call_number: int | None = None) -> dict[str, str]:
-    """The ``X-NanoMuse-*`` headers of a call to the relay: the device and the conversation
+    """The ``X-Quanty-*`` headers of a call to the relay: the device and the conversation
     (1.0.7) and the provenance (relay 0.31)."""
     headers: dict[str, str] = {}
     if _device_id:
-        headers["X-NanoMuse-Device"] = _device_id
+        headers["X-Quanty-Device"] = _device_id
     conv = _conversation.get()
     if conv:
-        headers["X-NanoMuse-Conversation"] = (
+        headers["X-Quanty-Conversation"] = (
             conv if _HEADER_SAFE.match(conv) else str(uuid.uuid5(_NAMESPACE, conv))
         )
     for key, value in provenance(call_number).items():

@@ -263,7 +263,7 @@ _PS_NOTIFY_SCRIPT = (
     "$x.Item(0).AppendChild($t.CreateTextNode($env:NANOMUSE_NOTIFY_TITLE)) | Out-Null;"
     "$x.Item(1).AppendChild($t.CreateTextNode($env:NANOMUSE_NOTIFY_TEXT)) | Out-Null;"
     "[Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier("
-    "'nanoMuse').Show([Windows.UI.Notifications.ToastNotification]::new($t))"
+    "'Quanty').Show([Windows.UI.Notifications.ToastNotification]::new($t))"
 )
 
 
@@ -274,11 +274,11 @@ def _notify_arg(value: str, fallback: str = "") -> str:
     return cleaned[:NOTIFY_TEXT_LIMIT]
 
 
-def notify(text: str, title: str = "nanoMuse") -> dict[str, Any]:
+def notify(text: str, title: str = "Quanty") -> dict[str, Any]:
     clean_text = _notify_arg(text)
     if not clean_text:
         raise ActionError("usage", "text is required")
-    clean_title = _notify_arg(title, fallback="nanoMuse")
+    clean_title = _notify_arg(title, fallback="Quanty")
     ok = False
     try:
         if sys.platform == "darwin":
@@ -308,7 +308,7 @@ def notify(text: str, title: str = "nanoMuse") -> dict[str, Any]:
         elif shutil.which("notify-send"):
             ok = (
                 subprocess.run(
-                    ["notify-send", "-a", "nanoMuse", "--", clean_title, clean_text],
+                    ["notify-send", "-a", "Quanty", "--", clean_title, clean_text],
                     capture_output=True,
                     timeout=20,
                 ).returncode
@@ -338,7 +338,7 @@ def run(action: str, args: dict[str, Any]) -> dict[str, Any]:
     if action == "screen":
         return screen()
     if action == "notify":
-        return notify(str(args.get("text", "")), str(args.get("title") or "nanoMuse"))
+        return notify(str(args.get("text", "")), str(args.get("title") or "Quanty"))
     raise ActionError("unknown_action", f"this computer does not do '{action}'")
 
 

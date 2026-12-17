@@ -1,4 +1,4 @@
-"""Shared transient-error retry policy for all nanoMuse Python LLM backends.
+"""Shared transient-error retry policy for all Quanty Python LLM backends.
 
 Distinguishes genuinely transient failures (upstream 429 busy/rate-limit, HTTP 5xx,
 embedded SSE ``upstream_busy``/``provider_busy``/``overloaded`` errors, transport drops,

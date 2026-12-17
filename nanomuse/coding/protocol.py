@@ -81,7 +81,7 @@ def scope(workspace: str, home: Path) -> str:
     for root in (
         home / ".codex" / "threads",
         home / "Documents" / "Codex",
-        home / "Documents" / "nanoMuse" / "Chats",
+        home / "Documents" / "Quanty" / "Chats",
         home / "Documents" / "Quanty" / "Chats",
     ):
         if path.is_relative_to(root):

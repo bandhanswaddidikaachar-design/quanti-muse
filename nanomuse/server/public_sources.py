@@ -289,7 +289,7 @@ async def fetch_public(kind: str, target: str, *, now: datetime) -> list[PublicI
     target = normalize_target(kind, target)
     now = now.astimezone(UTC)
     headers = {
-        "User-Agent": "nanoMuse/public-watch",
+        "User-Agent": "Quanty/public-watch",
         "Accept": "application/json",
         "Accept-Encoding": "identity",
     }

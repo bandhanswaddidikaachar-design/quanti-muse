@@ -224,7 +224,7 @@ def headers_for(token: Token) -> dict[str, str]:
         "chatgpt-account-id": token.account_id,
         "OpenAI-Beta": "responses=experimental",
         "originator": ORIGINATOR,
-        "User-Agent": f"nanoMuse/{__version__}",
+        "User-Agent": f"Quanty/{__version__}",
         "accept": "text/event-stream",
         "content-type": "application/json",
     }
@@ -684,7 +684,7 @@ class CodexLLM(BaseLLM):
         if self.settings.extra_body:
             codex_body.update(self.settings.extra_body)
         # a turn on the person's own sign-in: counted in its turn and, when the runtime is
-        # signed in to nanoMuse Cloud, sent up to the account's record afterwards
+        # signed in to Quanty Cloud, sent up to the account's record afterwards
         call = begin_call(None)
         try:
             async for attempt in AsyncRetrying(

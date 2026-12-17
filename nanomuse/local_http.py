@@ -4,7 +4,7 @@
 Windows, the registry), so a request meant for ``127.0.0.1`` went to whatever proxy the
 machine had set. The operator's bearer token and the bridge's call token rode along with it,
 a proxy that does not forward loopback broke the hands and the bridge outright, and
-``nanomuse serve`` called a running nanoMuse "another program". Everything that talks to a
+``nanomuse serve`` called a running Quanty "another program". Everything that talks to a
 loopback address goes through :func:`local_open` here.
 
 A remote host keeps the environment's proxy: that is what it is set for. Only our own server

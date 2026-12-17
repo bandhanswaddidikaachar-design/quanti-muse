@@ -86,7 +86,7 @@ def create_proxy_app(
         auth = Auth(TokenStore.in_dir(data_dir), proxy=proxy)
         client = GeminiOAuthClient(auth, proxy=proxy)
 
-    app = FastAPI(title="nanoMuse Gemini OAuth Proxy")
+    app = FastAPI(title="Quanty Gemini OAuth Proxy")
 
     def _check(request: Request) -> None:
         got = request.headers.get("authorization", "")

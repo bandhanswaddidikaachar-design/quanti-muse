@@ -41,7 +41,7 @@ def to_gemini_payload(
     max_tokens: int | None = None,
     temperature: float | None = None,
 ) -> dict[str, Any]:
-    """Translate nanoMuse :class:`Message` history & OpenAI-style tool schemas to Gemini JSON."""
+    """Translate Quanty :class:`Message` history & OpenAI-style tool schemas to Gemini JSON."""
     system_parts: list[str] = []
     contents: list[dict[str, Any]] = []
     tool_names: dict[str, str] = {}
@@ -303,7 +303,7 @@ def _map_finish_reason(reason: str) -> str:
 
 
 class GeminiOAuthLLM(BaseLLM):
-    """nanoMuse :class:`BaseLLM` backed by :class:`GeminiOAuthClient`."""
+    """Quanty :class:`BaseLLM` backed by :class:`GeminiOAuthClient`."""
 
     name = "gemini_oauth"
 

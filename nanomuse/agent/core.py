@@ -58,7 +58,7 @@ def _format_retry_summary(retries: list[dict[str, Any]]) -> str:
 class Incoming:
     """A user message on its way to the agent: the text, what was attached to it, the
     language of the client's screens (a BCP-47 tag, "" when the client did not say), and,
-    for *Use nanoMuse Cloud this time*, the model client this one turn runs on (``llm``)
+    for *Use Quanty Cloud this time*, the model client this one turn runs on (``llm``)
     and its id (``model``); None and "" for a turn on the configured model. ``run`` is what
     set the turn going, in the relay's word (``person``, ``schedule``, ``feed``, ``goal``,
     ``hub``; docs/cloud.md "Provenance")."""
@@ -240,7 +240,7 @@ class MuseAgent:
         if device is None:
             status = (
                 "- GUI operation is on, but no phone is connected right now: the `phone_*` tools "
-                "will fail until the user opens the nanoMuse app on the phone (or the MobileGym "
+                "will fail until the user opens the Quanty app on the phone (or the MobileGym "
                 "module). Say so if a step needs the phone."
             )
         else:
@@ -297,7 +297,7 @@ class MuseAgent:
         others = hub.others()
         if not getattr(hub, "client", None) or not hub.client.connected.is_set():
             status = (
-                "- This computer is not connected to the nanoMuse hub right now, so the other "
+                "- This computer is not connected to the Quanty hub right now, so the other "
                 "devices cannot be reached; say so if a step needs one."
             )
         elif not others:

@@ -1,4 +1,4 @@
-"""What this runtime tells nanoMuse Cloud about its turns beyond the requests themselves.
+"""What this runtime tells Quanty Cloud about its turns beyond the requests themselves.
 
 Two things, both for a signed-in account and nothing without one (docs/cloud.md, relay 0.31):
 
@@ -217,7 +217,7 @@ class Telemetry:
         headers = llm_session.relay_headers()
         # the provenance of the call under way is not that of the notes going up now
         return {
-            k: v for k, v in headers.items() if k in ("X-NanoMuse-Device", "X-NanoMuse-Platform")
+            k: v for k, v in headers.items() if k in ("X-Quanty-Device", "X-Quanty-Platform")
         }
 
     async def _send_turn(

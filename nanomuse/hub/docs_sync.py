@@ -1,5 +1,5 @@
 """Multi-device sync for living Markdown documents (``SOUL.md``, ``USER.md``, ``MEMORY.md``,
-``IDENTITY.md``, ``AGENTS.md``) via nanoMuse Cloud ``/v1/me/docs`` and Hub ``docs`` frames."""
+``IDENTITY.md``, ``AGENTS.md``) via Quanty Cloud ``/v1/me/docs`` and Hub ``docs`` frames."""
 
 from __future__ import annotations
 

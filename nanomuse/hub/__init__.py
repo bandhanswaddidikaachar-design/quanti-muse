@@ -1,4 +1,4 @@
-"""This device on the nanoMuse hub: the socket to the relay (`client`), what it does for the
+"""This device on the Quanty hub: the socket to the relay (`client`), what it does for the
 other devices (`actions`), and the service that bridges their tasks into side chats
 (`service`). Protocol: docs/hub.md; the shape of every device: docs/every-device.md."""
 

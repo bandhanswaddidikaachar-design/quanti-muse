@@ -31,7 +31,7 @@ DOC_FILENAMES: dict[str, str] = {
     "agents": "AGENTS.md",
 }
 
-# Byte limits matching nanoMuse Cloud `/v1/me/docs` caps.
+# Byte limits matching Quanty Cloud `/v1/me/docs` caps.
 DOC_MAX_BYTES: dict[str, int] = {
     "soul": 65_536,
     "user": 16_384,
@@ -138,7 +138,7 @@ class PersonaDocStore:
         self._listeners: list[Callable[[str], None]] = []
 
     def on_change(self, callback: Callable[[str], None]) -> Callable[[], None]:
-        """Subscribe to local document writes (used by nanoMuse Cloud docs sync)."""
+        """Subscribe to local document writes (used by Quanty Cloud docs sync)."""
         self._listeners.append(callback)
 
         def _unsubscribe() -> None:

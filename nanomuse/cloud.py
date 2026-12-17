@@ -1,4 +1,4 @@
-"""nanoMuse Cloud from the runtime: sign in with a code, look at the account, the models
+"""Quanty Cloud from the runtime: sign in with a code, look at the account, the models
 the relay offers, and the hub's address.
 
 The relay (``cloud/`` in this repository, ``docs/cloud.md``) is one more OpenAI-compatible
@@ -42,8 +42,8 @@ MESSAGES = {
     "allowance_exhausted": "The free allowance is used up. Invite a friend (the relay adds to both your allowances) or add your own model key; your sign-in and your devices keep working either way.",
     "daily_cap": "Today's token quota is used up; it comes back tomorrow.",
     "upstream": "The model provider did not answer.",
-    "upstream_unconfigured": "nanoMuse Cloud has no model key configured.",
-    "offline": "nanoMuse Cloud cannot be reached.",
+    "upstream_unconfigured": "Quanty Cloud has no model key configured.",
+    "offline": "Quanty Cloud cannot be reached.",
     "bad_credentials": "That address and password do not match.",
     "no_password": "This account has no password yet; sign in with a code and set one under Account.",
     "locked": "Too many wrong passwords; wait a while or sign in with a code.",
@@ -87,7 +87,7 @@ class CloudClient:
         self._client = httpx.AsyncClient(
             timeout=timeout,
             headers={
-                "User-Agent": f"nanoMuse/{__version__} ({platform.system()})",
+                "User-Agent": f"Quanty/{__version__} ({platform.system()})",
                 "Accept": "application/json",
             },
         )
@@ -222,7 +222,7 @@ class CloudClient:
     ) -> dict[str, Any]:
         """A turn this runtime ran on a key of the person's own, kept beside the Cloud ones
         (``POST /v1/turns``; docs/cloud.md "The record"). ``headers`` are the
-        ``X-NanoMuse-*`` of the call (the device; the platform the user agent would not say)."""
+        ``X-Quanty-*`` of the call (the device; the platform the user agent would not say)."""
         return await self._request("POST", "/v1/turns", turn, headers=headers)
 
     async def post_events(
